@@ -1,8 +1,3 @@
-document.querySelectorAll('.cloud').forEach(cloud => {
-  cloud.style.setProperty('--drift-x', (Math.random() * 10 - 5).toFixed(2) + 'vw');
-  cloud.style.setProperty('--drift-y', (Math.random() * 6 - 3).toFixed(2) + 'vh');
-});
-
 document.querySelectorAll('[data-lamp]').forEach(lamp => {
   lamp.addEventListener('click', () => {
     lamp.setAttribute('aria-pressed', String(lamp.getAttribute('aria-pressed') !== 'true'));

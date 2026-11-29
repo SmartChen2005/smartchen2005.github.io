@@ -23,23 +23,15 @@ body { margin: 0 }
 .cloud {
   position: absolute;
   display: block;
-  width: var(--size);
+  width: min(62vw, 870px);
   height: auto;
-  left: var(--left);
-  top: var(--top);
-  opacity: var(--alpha);
-  translate: var(--drift-x, 0) var(--drift-y, 0);
-  scale: var(--flip, 1) 1;
+  left: 50%;
+  top: 10%;
+  opacity: .66;
+  translate: -50%;
 }
-.cloud-west { --left: 5%; --top: 23%; --size: min(37vw, 520px); --alpha: .65 }
-.cloud-high { --left: 41%; --top: 6%; --size: min(28vw, 360px); --alpha: .49; --flip: -1 }
-.cloud-east { --left: 67%; --top: 23%; --size: min(34vw, 440px); --alpha: .72 }
-.cloud-far { --left: 46%; --top: 28%; --size: min(21vw, 290px); --alpha: .38; --flip: -1 }
 @media (max-aspect-ratio: 1/1) {
-  .cloud-west { --left: -8%; --top: 37%; --size: 56vw }
-  .cloud-high { --left: 37%; --top: 19%; --size: 46vw }
-  .cloud-east { --left: 57%; --top: 41%; --size: 55vw }
-  .cloud-far { --left: 37%; --top: 51%; --size: 39vw }
+  .cloud { width: 86vw; top: 23% }
 }
 @media (forced-colors: active) {
   .cloudscape { display: none }
