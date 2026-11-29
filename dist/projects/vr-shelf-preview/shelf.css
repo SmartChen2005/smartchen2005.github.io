@@ -173,7 +173,7 @@ iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border
 @media (max-aspect-ratio: 1/1) {
   .scene { width: min(136vw, 177.68svh); left: 46%; bottom: 12svh }
   .object { min-width: 44px; min-height: 44px }
-  .donut img { position: absolute; bottom: 0; left: 50%; width: 5.9cqw; height: 5.23cqw; translate: -50% }
+  .donut img { position: absolute; bottom: 0; left: 50%; width: 6.25cqw; height: 5.54cqw; translate: -50% }
   .donut::before { top: auto; bottom: 0; height: 6.2cqw; transform: translateX(-50%) }
   .can-stack { top: auto; height: 5.63cqw }
 }
