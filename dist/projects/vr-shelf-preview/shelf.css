@@ -10,30 +10,145 @@ body { margin: 0 }
   min-height: 100svh;
   position: relative;
   overflow: clip;
-  background: linear-gradient(#eae7ea 80%, #dedbdd);
+  isolation: isolate;
+  background: linear-gradient(112deg, #f2eeee, #e8e4e8);
 }
 .scene {
   position: absolute;
   bottom: 0;
   left: 50%;
   width: min(100%, 177.68svh);
+  aspect-ratio: 1672 / 941;
   transform: translateX(-50%);
 }
-.scene img { display: block; width: 100%; height: auto }
+.floor {
+  position: absolute;
+  left: 50%;
+  width: 120vw;
+  transform: translateX(-50%);
+  top: 94%;
+  bottom: 0;
+  background: linear-gradient(#d9d5da, #e6e1e6);
+}
+.rack { position: absolute; inset: 0; pointer-events: none }
+.board {
+  position: absolute;
+  left: 30%;
+  width: 40%;
+  top: var(--level);
+  height: max(2px, .88%);
+  background: linear-gradient(to bottom, #ffffff44, transparent 46%), var(--edge);
+  box-shadow: 0 5px 11px #322b3530;
+}
+.green { --level: 51.3%; --edge: #008742 }
+.blue { --level: 63.9%; --edge: #075cb7 }
+.yellow { --level: 76.5%; --edge: #efb709 }
+.red.board { --level: 89.1%; --edge: #bd1525 }
+.post {
+  position: absolute;
+  z-index: 1;
+  top: 45.6%;
+  height: 49.5%;
+  width: max(2px, .32%);
+  transform: translateX(-50%);
+  border-radius: 10px;
+  background: linear-gradient(90deg, #7a7779, #efedef 38%, #b8b5b8 65%, #666365);
+}
+.post.left { left: 40% }
+.post.right { left: 60% }
+.brace {
+  position: absolute;
+  left: 40%;
+  width: 20%;
+  top: 89.1%;
+  height: 6%;
+}
+.brace::before, .brace::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 101.4%;
+  height: 1px;
+  background: #898589;
+  transform-origin: left center;
+  transform: rotate(9.57deg);
+}
+.brace::after { top: 100%; transform: rotate(-9.57deg) }
 .object {
   position: absolute;
+  z-index: 2;
+  isolation: isolate;
   left: var(--x);
-  top: var(--y);
-  width: max(var(--w), 44px);
-  height: max(var(--h), 44px);
-  transform: translate(-50%, -50%);
+  bottom: calc(100% - var(--y));
+  width: var(--w);
+  height: var(--h);
+  transform: translateX(-50%);
+  padding: 0;
   border: 0;
-  border-radius: 14px;
   background: transparent;
   cursor: pointer;
 }
-.object:hover { background: rgb(255 255 255 / 10%) }
-.object:focus-visible { outline: 2px solid #244cc9; outline-offset: 2px }
+.object::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: auto 8% 0;
+  height: 3%;
+  border-radius: 50%;
+  background: #312b3840;
+  filter: blur(3px);
+}
+.object img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  filter: var(--lamp-image, brightness(1));
+  transition: filter 180ms ease;
+}
+.can-stack { display: block; position: absolute; inset: 0; pointer-events: none }
+.can-stack img { position: absolute; bottom: 2%; width: 25%; height: 96% }
+.can-stack img:nth-child(1) { left: 20% }
+.can-stack img:nth-child(2) { right: 20% }
+.can-stack img:nth-child(3) { left: 37.5%; bottom: 0; height: 100% }
+.object:hover img, .object:focus-visible img {
+  filter: var(--lamp-image, brightness(1)) drop-shadow(0 0 3px #33304488);
+}
+.object:focus-visible { outline: none }
+.object:focus-visible img {
+  filter: var(--lamp-image, brightness(1)) drop-shadow(0 0 2px #244cc9) drop-shadow(0 0 3px #244cc9);
+}
+.object[data-lamp]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: 50%;
+  top: var(--glow-top, 35%);
+  width: 185%;
+  height: var(--glow-height, 120%);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, var(--glow) 0%, transparent 69%);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.object[data-lamp][aria-pressed="true"]::before { opacity: .72 }
+.object[data-lamp][aria-pressed="false"] { --lamp-image: brightness(.77) saturate(.82) }
+.white { --glow: #ffd5a9; --glow-top: 6%; --glow-height: 38% }
+.mushroom { --glow: #ff9965; --glow-top: 41% }
+.donut { --glow: #ffcd53 }
+.plant { z-index: 1 }
+.wheel { z-index: 3 }
+@media (prefers-reduced-motion: reduce) {
+  .object img, .object::before { transition: none }
+}
+@media (forced-colors: active) {
+  .object:focus-visible { outline: 2px solid Highlight }
+}
 dialog {
   width: min(680px, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
@@ -56,6 +171,7 @@ button { font: inherit }
 a { color: #2345a3 }
 iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0 }
 @media (max-aspect-ratio: 1/1) {
-  .scene { width: min(136vw, 177.68svh); left: 46% }
-  .room { background: #ebe8eb }
+  .scene { width: min(136vw, 177.68svh); left: 46%; bottom: 12svh }
+  .floor { bottom: -12svh }
+  .object { min-width: 44px; min-height: 44px }
 }

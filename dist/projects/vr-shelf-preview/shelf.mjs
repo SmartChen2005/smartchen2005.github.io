@@ -1,3 +1,9 @@
+document.querySelectorAll('[data-lamp]').forEach(lamp => {
+  lamp.addEventListener('click', () => {
+    lamp.setAttribute('aria-pressed', String(lamp.getAttribute('aria-pressed') !== 'true'));
+  });
+});
+
 document.querySelectorAll('[data-open]').forEach(button => {
   const detail = document.getElementById(button.dataset.open);
   button.addEventListener('click', () => detail.showModal());
