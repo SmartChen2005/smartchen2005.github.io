@@ -77,7 +77,8 @@ const atlasCover = atlasCard.match(/<img class="gran-turismo-cover" src="([^"]+)
 assert(atlasCover && fs.existsSync(new URL(`dist/projects/${atlasCover}`, root)), 'Ship the cover locally with Projects');
 const projectPage=fs.readFileSync(new URL('dist/projects/gran-turismo/index.html',root),'utf8');
 assert(projectPage.includes('<title>Gran Turismo | World Atlas</title>'));
-assert(!/data-project-header|site\.css|site-cursor/.test(projectPage), 'Keep the imported atlas independent of the site shell');
+assert.match(projectPage, /data-project-header/, 'Show shared project navigation on the atlas');
+assert.match(projectPage, /site-cursor\.mjs/, 'Use the shared adaptive cursor on the atlas');
 const gameStills=fs.readFileSync(new URL('gran-turismo/index.html',gallery),'utf8');
 assert(gameStills.includes('Game Screenshots') && gameStills.includes('<h1>Gran Turismo</h1>'));
 assert(!/<img[^>]*class="(?:print|story-image)|class="story-body"/.test(gameStills), 'No invented screenshots or article copy');

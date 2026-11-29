@@ -788,6 +788,7 @@
       const marker = document.createElement('button');
       const [glyph, color] = markerArt[node.kind] || fallbackArt;
       marker.type = 'button'; marker.className = 'marker'; marker.dataset.contact = node.id;
+      marker.dataset.cursor = 'action';
       marker.dataset.glyph = glyph; marker.style.setProperty('--pin', node.tint || color);
       marker.title = displayName(node); marker.setAttribute('aria-label', marker.title);
       marker.setAttribute('aria-pressed', 'false');

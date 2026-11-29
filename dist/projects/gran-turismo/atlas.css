@@ -15,7 +15,7 @@
   --mono: 'Cascadia Mono', 'Consolas', monospace;
   --gutter: clamp(20px, 5.4vw, 84px);
   --flight-control-edge: max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right));
-  --flight-control-top: max(env(safe-area-inset-top), clamp(18px, 4vh, 42px));
+  --flight-control-top: calc(76px + max(8px, env(safe-area-inset-top)));
   --flight-control-height: 44px;
   --flight-control-font: 600 .8rem/1 var(--mono);
   scrollbar-color: var(--scroll-thumb) var(--space);
@@ -426,6 +426,10 @@ body > .music-toggle {
   .field-head { display: grid; grid-template-columns: 1fr minmax(0, 2fr); align-items: center; gap: 9px; }
   .field-head .eyebrow { margin: 0; }
   .plot { height: min(510px, 65svh); }
+}
+
+@media (max-width: 640px) {
+  :root { --flight-control-top: calc(68px + max(8px, env(safe-area-inset-top))); }
 }
 
 @media (max-width: 620px) {

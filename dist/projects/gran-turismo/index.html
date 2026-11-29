@@ -6,16 +6,29 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Explore the ruins of a lost home in the Gran Turismo interactive world atlas.">
   <title>Gran Turismo | World Atlas</title>
-  <link rel="stylesheet" href="atlas.css">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="stylesheet" href="atlas.css?v=project-navigation">
+  <link rel="stylesheet" href="../../project-header.css?v=20261027-aligned">
+  <link rel="stylesheet" href="../../gallery-entry.css?rev=20261024-shared-entry">
+  <script type="module" src="../../gallery-entry.mjs?rev=20261024-shared-entry"></script>
+  <link rel="stylesheet" href="../../site-cursor.css?rev=20261028-drag-axis">
+  <script type="module" src="../../site-cursor.mjs?rev=20261028-drag-axis"></script>
   <script src="music.js" defer></script>
   <script src="world-data.js" defer></script>
   <script src="atlas-history.js" defer></script>
   <script src="field-notes.js" defer></script>
   <script src="render.js" defer></script>
   <script src="throw-avatar.js" defer></script>
-  <script src="atlas.js" defer></script>
+  <script src="atlas.js?v=project-navigation" defer></script>
 </head>
 <body>
+  <header class="project-header project-header--dark project-header--overlay" data-project-header>
+    <nav class="project-header__nav" aria-label="Primary navigation">
+      <a href="../../">VegShark.com</a>
+      <a href="../">Projects</a>
+      <a class="project-header__gallery" href="../../gallery/"><span class="project-header__gallery-mark" aria-hidden="true"><img src="../../gallery/assets/mobius-outline.svg" width="164" height="55" alt="" decoding="async"></span><span>The Gallery</span></a>
+    </nav>
+  </header>
   <audio id="site-music" src="between-silent-suns.mp3" preload="none" loop></audio>
   <button type="button" id="music-toggle" class="music-toggle" aria-controls="site-music"
     title="Between Silent Suns" hidden>Play music</button>
@@ -35,7 +48,7 @@
         </div>
         <div class="flight-media" data-link>
           <div class="flight-player">
-            <a href="https://www.youtube.com/watch?v=OFylHWSwYDY" target="_blank" rel="noopener noreferrer">Watch Gameplay Demo <span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/watch?v=OFylHWSwYDY" target="_blank" rel="noopener noreferrer">Watch Gameplay Demo <span aria-hidden="true"><svg class="site-arrow" data-site-arrow="north-east" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 12 12" aria-hidden="true" focusable="false" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none;fill:none;stroke:currentColor;stroke-width:1.15"><path d="M2.5 9.5 9.5 2.5M3 2.5h6.5V9"/></svg></span></a>
             <iframe id="flight-video" title="Gran Turismo video on YouTube"
               data-src="https://www.youtube.com/embed/OFylHWSwYDY?playsinline=1"
               width="432" height="243" allow="encrypted-media; fullscreen; picture-in-picture"
