@@ -11,6 +11,7 @@
   }));
   const stoneCue = flightCues.find(({ element }) => element.id === 'star-stone-cue');
   const flightVideo = $('flight-video'), flightMedia = flightVideo.closest('.flight-media');
+  const musicToggle = $('music-toggle'), musicSlot = $('map-music-slot');
   const chapterNav = $('flight-chapters'), atlasTitle = $('atlas-title');
   const chapters = [...flightCues, { element: atlasTitle, start: Infinity }].map(({ element, start, end }) => {
     const item = document.createElement('li');
@@ -30,12 +31,6 @@
   const latest = {
     title: 'Current survey',
     summary: 'The World Tree, music stars, and Tavi encounters expanded the route.',
-  };
-  const blockoutNotes = {
-    checkpoint: ['Route marker', 'One of four Monoliths that divide the expedition into five legs.',
-      'These positions set the order and spacing of the route.'],
-    finish: ['Route endpoint', 'The final veil marks the end of the fifth leg.',
-      'The expedition leads from the departure point through the four Monoliths to this threshold.'],
   };
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 820px)');
@@ -65,6 +60,7 @@
   let flightProgress, lastFlightFrame, activeChapter;
   let controls = resetCamera(), panMode = false, drag, ignoreClick = false, etag = '', syncing = false;
   let currentMap = window.GRAND_TURISMO_MAP, milestoneIndex = currentIndex, historyFrame = 0;
+  let historical = false, currentContact;
   let stoneImpact, throwSetup, portal, tavi;
 
   function pointsOf(node) {
@@ -135,7 +131,7 @@
 
   function drawBackdrop(view, width, height, surveyOpacity) {
     drawSky(atlas, view, width, height);
-    if (!surveyOpacity) return;
+    if (!surveyOpacity || data.squidDemo) return;
     const back = atlas.sky.getContext('2d');
     back.globalAlpha = surveyOpacity;
     const { lo, hi } = world;
@@ -175,6 +171,41 @@
     }
     line(front, view, route, '#f2ebef94', 1.25, [5, 5]);
     return front;
+  }
+
+  function drawSquidDemo(ctx, view, width, height) {
+    const { field, hands, labels, ballTrail } = data.demoOverlay;
+    const faces = [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1],
+      [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]];
+    const corners = field.map(point => project(view, point));
+    for (const face of faces) {
+      const outline = face.map(i => corners[i]);
+      const [a, b, c] = outline;
+      const front = (b[0] - a[0]) * (c[1] - a[1]) > (b[1] - a[1]) * (c[0] - a[0]);
+      polygon(ctx, outline, front ? '#3ea8d919' : null, '#77d7f664');
+    }
+    line(ctx, view, hands, '#91c6dba3', 1.05, [2, 3]);
+    line(ctx, view, ballTrail, '#e8e5d2be', 1.4, [2, 3]);
+    ctx.font = '600 11px monospace';
+    const occupied = [];
+    for (const [label, point, side, above] of labels) {
+      const [x, y] = project(view, point);
+      if (x < 0 || x > width || y < 0 || y > height) continue;
+      const textWidth = ctx.measureText(label).width;
+      const lx = clamp(x + (side < 0 ? -textWidth - 17 : 17), 5, width - textWidth - 5);
+      let ly = y + (above ? -13 : 17);
+      while (occupied.some(box => lx < box.right + 5 && lx + textWidth > box.left - 5 && Math.abs(ly - box.y) < 15)) {
+        ly += above ? -15 : 15;
+      }
+      if (ly < 11 || ly > height - 6) continue;
+      occupied.push({ left: lx, right: lx + textWidth, y: ly });
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(side < 0 ? lx + textWidth + 3 : lx - 3, ly - 4);
+      ctx.strokeStyle = '#c2d7e177'; ctx.lineWidth = .8; ctx.stroke();
+      ctx.fillStyle = '#b8dce7';
+      ctx.strokeStyle = '#131017'; ctx.lineWidth = 3; ctx.strokeText(label, lx, ly); ctx.fillText(label, lx, ly);
+    }
   }
 
   function orbitPoint(center, angle, radius, rise) {
@@ -449,6 +480,12 @@
   }
 
   function setDocked(value) {
+    const musicParent = value ? musicSlot : document.body;
+    if (musicToggle.parentElement !== musicParent) {
+      const focused = document.activeElement === musicToggle;
+      musicParent.prepend(musicToggle);
+      if (focused) musicToggle.focus({ preventScroll: true });
+    }
     if (value === docked) return;
     docked = value;
     document.body.classList.toggle('site-flying', !value);
@@ -508,7 +545,8 @@
     const start = viewportHeight * .92;
     const finish = clamp(bounds.top - section.getBoundingClientRect().top + 8, viewportHeight * .26, viewportHeight * .64);
     const docking = clamp((start - bounds.top) / (start - finish), 0, 1);
-    if (motion.matches || docking >= 1 || viewportWidth < 1 || viewportHeight < 1) {
+    if (historical && section.getBoundingClientRect().top >= viewportHeight) showMilestone(currentIndex);
+    if (historical || motion.matches || docking >= 1 || viewportWidth < 1 || viewportHeight < 1) {
       updateChapters(1, 1, viewportHeight);
       updateFlightMedia(motion.matches ? 1 : 0, motion.matches);
       const changed = !docked;
@@ -518,7 +556,6 @@
     }
     setDocked(false);
     const approachBounds = approach.getBoundingClientRect();
-    if (milestoneIndex !== currentIndex && approachBounds.bottom > viewportHeight) showMilestone(currentIndex);
     const flightEnd = flightScrollDistance(viewportHeight);
     const target = clamp(-approachBounds.top / flightEnd, 0, 1);
     const elapsed = Math.min(time - (lastFlightFrame ?? time - 16), 40);
@@ -567,20 +604,33 @@
     if (width < 1 || height < 1) return;
     mapView = atlasCamera(width, height);
     const ctx = drawMapWorld(mapView, width, height);
+    hitSurfaces = [];
+    if (data.squidDemo) {
+      drawSquidDemo(ctx, mapView, width, height);
+      return;
+    }
     ctx.font = '600 11px monospace';
     const labels = [];
-    hitSurfaces = [];
     const sortPriority = node => node === selected ? 0 : ['ship', 'checkpoint', 'finish', 'WorldTree'].includes(node.kind) ? 1 : 2;
     for (const node of contacts.slice().sort((a, b) => sortPriority(a) - sortPriority(b))) {
       const [x, y] = project(mapView, node.p);
       const button = markers.get(node.id);
-      button.hidden = x < 10 || x > width - 10 || y < 10 || y > height - 10;
-      button.style.transform = `translate(${x - 12.5}px, ${y - 12.5}px)`;
-      if (node.bounds.length && pointsOf(node).some(p => {
-        const [px, py] = project(mapView, p);
-        return px >= 0 && px <= width && py >= 0 && py <= height;
-      })) hitSurfaces.push({ node, path: hull(node.bounds.map(p => project(mapView, p))) });
-      if (button.hidden || (!node.code && node.kind !== 'WorldTree' && node !== selected)) continue;
+      const outside = x < 10 || x > width - 10 || y < 10 || y > height - 10;
+      if (button) {
+        button.hidden = outside;
+        button.style.transform = `translate(${x - 12.5}px, ${y - 12.5}px)`;
+        if (node.bounds.length && pointsOf(node).some(p => {
+          const [px, py] = project(mapView, p);
+          return px >= 0 && px <= width && py >= 0 && py <= height;
+        })) hitSurfaces.push({ node, path: hull(node.bounds.map(p => project(mapView, p))) });
+      }
+      if (outside) continue;
+      const [glyph, color] = markerArt[node.kind] || fallbackArt;
+      if (!button) {
+        ctx.fillStyle = node.tint || color;
+        ctx.fillText(glyph, x - 3, y + 4);
+      }
+      if (!node.code && node.kind !== 'WorldTree' && node !== selected) continue;
       const label = node.kind === 'WorldTree' ? 'World Tree' : node.code || node.title;
       const labelWidth = ctx.measureText(label).width;
       const lx = x + 13 + labelWidth <= width - 9 ? x + 13 : x - 13 - labelWidth;
@@ -588,7 +638,7 @@
       if (labels.some(box => lx < box.x + box.w + 6 && lx + labelWidth + 6 > box.x && Math.abs(ly - box.y) < 14)) continue;
       labels.push({ x: lx, y: ly, w: labelWidth });
       ctx.strokeStyle = '#10191e'; ctx.lineWidth = 3; ctx.strokeText(label, lx, ly);
-      ctx.fillStyle = node.tint || (markerArt[node.kind] || fallbackArt)[1]; ctx.fillText(label, lx, ly);
+      ctx.fillStyle = node.tint || color; ctx.fillText(label, lx, ly);
     }
     hitSurfaces.sort((a, b) => dot(mapView.depth, a.node.p) - dot(mapView.depth, b.node.p));
     const [sx, sy] = project(mapView, data.spawn);
@@ -627,13 +677,15 @@
   }
 
   function select(id, moveFocus = false) {
+    if (historical) return;
     const node = byId.get(id);
     if (!node || !notes[node.kind]) return;
     if (selected) markers.get(selected.id)?.setAttribute('aria-pressed', 'false');
     selected = node;
+    currentContact = node.id;
     markers.get(node.id)?.setAttribute('aria-pressed', 'true');
     picker.value = id;
-    const [category, use, lore] = data.blockout ? blockoutNotes[node.kind] : notes[node.kind];
+    const [category, use, lore] = notes[node.kind];
     $('record-code').textContent = node.code || `Contact ${node.id}`;
     $('record-category').textContent = category;
     $('record-title').textContent = node.title;
@@ -665,12 +717,12 @@
     update({ map: true, record: true });
   }
 
-  function apply(next) {
+  function apply(next, entry) {
     if (!next?.models || !next.nodes?.length || next.nodes.some(node => node.kind !== 'debris' &&
-        (!notes[node.kind] || (node.kind === 'finish' ? !node.veil : !node.parts?.length)))) {
+        ((!entry && !notes[node.kind]) || (node.kind === 'finish' ? !node.veil : !node.parts?.length)))) {
       throw new Error('Invalid atlas data');
     }
-    const previous = selected?.id;
+    historical = Boolean(entry);
     data = next;
     byId = new Map(data.nodes.map(node => [node.id, node]));
     stoneImpact = findStoneImpact();
@@ -681,7 +733,7 @@
     const tree = contacts.find(node => node.kind === 'WorldTree') || ship || contacts[0];
     treeCenter = span(pointsOf(tree)).center;
     portal = contacts.find(node => node.kind === 'finish');
-    route = data.prototype ? [] : [data.spawn, ...data.route.map(id => byId.get(id).p), portal.p];
+    route = data.prototype || data.squidDemo ? [] : [data.spawn, ...data.route.map(id => byId.get(id).p), portal.p];
     tavi = null;
     if (portal?.veil && data.flightTavi && data.models.TaviSphere) {
       // Stage Tavi beside the wall, outside both its aperture and the close orbit.
@@ -693,10 +745,11 @@
     }
     section.toggleAttribute('data-prototype', Boolean(data.prototype));
     section.toggleAttribute('data-blockout', Boolean(data.blockout));
-    worldPoints = [...data.nodes.flatMap(pointsOf), ...(data.blockout ? [data.spawn] : [])];
+    section.toggleAttribute('data-squid-demo', Boolean(data.squidDemo));
+    worldPoints = [...data.nodes.flatMap(pointsOf), ...(data.demoOverlay?.field || []), ...(data.blockout ? [data.spawn] : [])];
     world = span(worldPoints);
     const scenery = terrain.filter(node => node.scenery).map(node => ({ ...node, parts: [node.scenery] }));
-    const fallbackContacts = contacts.filter(node => data.prototype || data.blockout || node === tree || node === ship || node.veil);
+    const fallbackContacts = contacts.filter(node => data.prototype || data.blockout || data.squidDemo || node === tree || node === ship || node.veil);
     const departure = ship?.p || data.spawn;
     const sceneTerrain = atlas.renderer.gpu ? scenery : scenery.map(node => ({ node, distance: Math.min(
       Math.hypot(...node.p.map((value, i) => value - treeCenter[i])),
@@ -707,6 +760,23 @@
     document.body.classList.add('has-flythrough');
 
     markers.clear(); $('map-markers').replaceChildren(); picker.replaceChildren();
+    selected = study = null;
+    $('field-head').hidden = $('record').hidden = historical;
+    $('stage-notes').hidden = !historical;
+    $('stage-notes').closest('aside').setAttribute('aria-labelledby', historical ? 'stage-label' : 'field-label');
+    $('stage-title').textContent = entry?.title || '';
+    $('stage-rationale').textContent = entry?.rationale || '';
+    picker.disabled = historical;
+    plot.dataset.ready = 'true';
+    plot.setAttribute('aria-label', data.squidDemo ?
+      'Interactive 3D preview of the SquidGame shuttle, tethered player, baseball bat, floating ball, handheld thruster, Chrono Field, black hole, and Sanctuary' :
+      'Interactive three-dimensional survey map');
+    document.querySelectorAll('.projection-options button, .map-actions button').forEach(button => { button.disabled = false; });
+    $('map-status').hidden = true; $('retry-map').hidden = true;
+    if (historical) {
+      update({ map: true, fly: true });
+      return;
+    }
     const groups = new Map();
     for (const node of contacts) {
       const groupName = notes[node.kind][0];
@@ -723,11 +793,7 @@
       marker.setAttribute('aria-pressed', 'false');
       markers.set(node.id, marker); $('map-markers').append(marker);
     }
-    selected = null;
-    picker.disabled = false; plot.dataset.ready = 'true';
-    document.querySelectorAll('.projection-options button, .map-actions button').forEach(button => { button.disabled = false; });
-    $('map-status').hidden = true; $('retry-map').hidden = true;
-    select(byId.has(previous) && notes[byId.get(previous).kind] ? previous : (ship || byId.get(data.route[0])).id);
+    select(byId.has(currentContact) && notes[byId.get(currentContact).kind] ? currentContact : (ship || byId.get(data.route[0])).id);
     update({ map: true, fly: true, record: true });
   }
 
@@ -746,7 +812,7 @@
       models: Object.fromEntries(Object.entries(entry.modelKeys).map(([name, key]) => [name, history.models[key]])),
     };
     Object.assign(controls, { target: null, pan: [0, 0], zoom: 1 });
-    apply(next);
+    apply(next, index === currentIndex ? null : entry);
     milestoneIndex = index;
     describeMilestone(index, entry);
   }
@@ -882,7 +948,7 @@
   window.addEventListener('pointerup', stopDrag);
   window.addEventListener('pointercancel', stopDrag);
   plot.addEventListener('click', event => {
-    if (!data || (ignoreClick && event.detail) || event.target.closest('.retry')) return;
+    if (!data || historical || (ignoreClick && event.detail) || event.target.closest('.retry')) return;
     const marker = event.target.closest('[data-contact]');
     if (marker) { select(marker.dataset.contact, true); return; }
     const rect = plot.getBoundingClientRect();

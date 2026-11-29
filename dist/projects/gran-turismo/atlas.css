@@ -14,6 +14,10 @@
   --body: 'Segoe UI', system-ui, sans-serif;
   --mono: 'Cascadia Mono', 'Consolas', monospace;
   --gutter: clamp(20px, 5.4vw, 84px);
+  --flight-control-edge: max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right));
+  --flight-control-top: max(env(safe-area-inset-top), clamp(18px, 4vh, 42px));
+  --flight-control-height: 44px;
+  --flight-control-font: 600 .8rem/1 var(--mono);
   scrollbar-color: var(--scroll-thumb) var(--space);
   scrollbar-width: auto;
 }
@@ -44,6 +48,30 @@ a:hover { color: var(--signal); }
 }
 .eyebrow { color: var(--signal); margin: 0 0 1rem; }
 .beacon { display: inline-block; width: 7px; height: 7px; margin-inline-end: 8px; background: var(--signal); vertical-align: 1px; }
+
+.music-toggle {
+  min-height: 44px;
+  padding: 0 10px;
+  font: 600 .875rem/1.2 var(--mono);
+  white-space: nowrap;
+}
+body > .music-toggle {
+  position: fixed;
+  z-index: 8;
+  inset: var(--flight-control-top) auto auto var(--flight-control-edge);
+  min-height: var(--flight-control-height);
+  font: var(--flight-control-font);
+  color: #fff;
+}
+.music-toggle:focus-visible { outline-offset: 2px; }
+#map-music-slot { margin-inline: auto 8px; }
+#map-music-slot:empty { display: none; }
+#map-music-slot .music-toggle { min-height: 36px; }
+@media (max-width: 480px) {
+  .console-head:has(#map-music-slot:not(:empty)) { flex-wrap: wrap; row-gap: 2px; }
+  #map-music-slot { margin-inline-end: 4px; }
+  #map-music-slot .music-toggle { min-height: 44px; padding-inline: 6px; font-size: .75rem; }
+}
 
 .approach { background: #150f15; }
 .flight-copy {
@@ -112,13 +140,12 @@ a:hover { color: var(--signal); }
   --video-width: clamp(220px, 28vw, 432px);
   --video-height: max(200px, calc(var(--video-width) * .5625));
   --link-width: 190px;
-  --link-height: 44px;
   --video-opening: 0;
   justify-self: end;
   width: var(--video-width);
   max-width: 100%;
 }
-.flight-player {
+.flight-player, body > .music-toggle {
   background: #150f15eb;
   border: 1px solid #ffffff66;
 }
@@ -136,12 +163,12 @@ a:hover { color: var(--signal); }
   justify-content: center;
   gap: .55rem;
   width: var(--link-width);
-  min-height: var(--link-height);
+  min-height: var(--flight-control-height);
   color: #fff;
-  font: 600 .8rem/1 var(--mono);
+  font: var(--flight-control-font);
   white-space: nowrap;
 }
-.flight-player:has(a:hover) { border-color: #fff; }
+.flight-player:has(a:hover), body > .music-toggle:hover:enabled { border-color: #fff; background: #150f15eb; }
 .flight-media .flight-arrival {
   margin-top: .6rem;
   font-size: clamp(1rem, 2vw, 1.9rem);
@@ -163,17 +190,16 @@ a:hover { color: var(--signal); }
   }
   .has-flythrough.site-flying .flight-copy { position: fixed; inset: 0; }
   .has-flythrough .flight-media {
-    --link-top: max(env(safe-area-inset-top), clamp(18px, 4vh, 42px));
     --arrival-space: clamp(90px, 20svh, 178px);
-    --arrival-top: max(var(--link-top), calc(100dvh - var(--video-height) - var(--arrival-space)));
+    --arrival-top: max(var(--flight-control-top), calc(100dvh - var(--video-height) - var(--arrival-space)));
     position: absolute;
-    top: calc(var(--link-top) + (var(--arrival-top) - var(--link-top)) * var(--video-opening));
-    right: var(--gutter);
+    top: calc(var(--flight-control-top) + (var(--arrival-top) - var(--flight-control-top)) * var(--video-opening));
+    right: var(--flight-control-edge);
     width: calc(var(--link-width) + (var(--video-width) - var(--link-width)) * var(--video-opening));
   }
   .has-flythrough .flight-player {
     position: relative;
-    height: calc(var(--link-height) + (var(--video-height) - var(--link-height)) * var(--video-opening));
+    height: calc(var(--flight-control-height) + (var(--video-height) - var(--flight-control-height)) * var(--video-opening));
     overflow: hidden;
     pointer-events: auto;
   }
@@ -296,6 +322,7 @@ a:hover { color: var(--signal); }
 .atlas[data-prototype] .legend-target { display: list-item; }
 .atlas[data-prototype] :is(.legend-monolith, .legend-star, .legend-fuel, .legend-oxygen) { display: none; }
 .atlas[data-blockout] :is(.legend-portal, .legend-star, .legend-fuel, .legend-oxygen, .legend-well) { display: none; }
+.atlas[data-squid-demo] :is(.legend, .plot-coordinates) { display: none; }
 .legend-portal { color: #d6bdfc; }
 .legend-fuel { color: #8abeff; }
 .legend-oxygen { color: #9bedd7; }
@@ -323,6 +350,10 @@ a:hover { color: var(--signal); }
 .record-body > p:not(.record-category) { font-size: .85rem; color: var(--muted); margin: 0; }
 .record-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
 .record-actions button { color: var(--signal); }
+.stage-notes { padding: clamp(16px, 2.4vw, 28px); }
+.stage-notes h3 { margin: .8rem 0 0; font: 650 clamp(1.35rem, 2.15vw, 2.25rem)/1.05 var(--display); letter-spacing: -.035em; }
+.stage-notes p { margin: 1rem 0 0; font-size: .88rem; line-height: 1.55; color: var(--muted); white-space: pre-line; }
+.stage-notes p:empty { display: none; }
 
 @media (min-width: 821px) and (orientation: landscape) {
   .atlas {
@@ -403,6 +434,12 @@ a:hover { color: var(--signal); }
   .plot { height: min(480px, 62svh); min-height: 320px; }
   .map-actions button, .projection-options button { min-height: 42px; }
   .legend { gap: 4px 10px; }
+}
+
+@media (max-width: 360px) {
+  :root { --flight-control-font: 600 .75rem/1 var(--mono); }
+  body > .music-toggle { padding-inline: 6px; }
+  .flight-media { --link-width: 164px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

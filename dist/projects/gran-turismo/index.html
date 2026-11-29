@@ -7,6 +7,7 @@
   <meta name="description" content="Explore the ruins of a lost home in the Gran Turismo interactive world atlas.">
   <title>Gran Turismo | World Atlas</title>
   <link rel="stylesheet" href="atlas.css">
+  <script src="music.js" defer></script>
   <script src="world-data.js" defer></script>
   <script src="atlas-history.js" defer></script>
   <script src="field-notes.js" defer></script>
@@ -15,6 +16,9 @@
   <script src="atlas.js" defer></script>
 </head>
 <body>
+  <audio id="site-music" src="between-silent-suns.mp3" preload="none" loop></audio>
+  <button type="button" id="music-toggle" class="music-toggle" aria-controls="site-music"
+    title="Between Silent Suns" hidden>Play music</button>
   <main>
     <section class="approach" id="approach" aria-label="Opening flythrough">
       <div class="flight-copy">
@@ -59,6 +63,7 @@
       <div class="console">
         <div class="console-head">
           <div><span class="beacon"></span> SURVEY MAP</div>
+          <div id="map-music-slot"></div>
           <div class="projection-options" aria-label="Map view">
             <button type="button" data-view="orbit" aria-pressed="true" disabled>Orbit</button>
             <button type="button" data-view="top" aria-pressed="false" disabled>Top</button>
@@ -99,7 +104,7 @@
           </div>
 
           <aside class="field-log" aria-labelledby="field-label">
-            <header class="field-head">
+            <header class="field-head" id="field-head">
               <h2 id="field-label" class="eyebrow">Field log</h2>
               <div class="contact-picker"><label for="contact">Select a contact</label><select id="contact" disabled><option value="">Choose a contact</option></select></div>
             </header>
@@ -120,6 +125,11 @@
                   <button type="button" id="paired" hidden disabled></button>
                 </div>
               </div>
+            </article>
+            <article class="stage-notes" id="stage-notes" hidden>
+              <h2 class="eyebrow" id="stage-label">Design rationale</h2>
+              <h3 id="stage-title"></h3>
+              <p id="stage-rationale"></p>
             </article>
           </aside>
         </div>
