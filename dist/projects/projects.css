@@ -284,26 +284,33 @@ html:has(.projects-directory)::-webkit-scrollbar-track { background: var(--proje
   padding: 0;
 }
 .vr-card-stage {
+  position: relative;
+  flex: 1;
+  min-height: calc(clamp(11.5rem, 19vw, 14rem) + clamp(1.5125rem, 3.3vw, 2.475rem) + 25px);
   overflow: hidden;
+  background: #f0edef;
+  border-radius: inherit;
   pointer-events: none;
 }
 .vr-card-stage img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
 }
-#vr-card-title {
-  margin: 0;
-  padding: 14px clamp(16px, 3vw, 26px) 21px;
-  font-size: clamp(1.375rem, 3vw, 2.25rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -.055em;
-  text-align: center;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
+@media screen and (forced-colors: none) {
+  #vr-card-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    margin: 0;
+  }
 }
-
 .projects-main .project-card--battlefront {
   --battlefront-paper: #f1f0ea;
   --battlefront-ink: #181916;
