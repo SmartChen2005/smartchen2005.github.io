@@ -27,7 +27,6 @@ body { margin: 0 }
   height: auto;
   left: 50%;
   top: 10%;
-  opacity: .66;
   translate: -50%;
 }
 @media (max-aspect-ratio: 1/1) {
