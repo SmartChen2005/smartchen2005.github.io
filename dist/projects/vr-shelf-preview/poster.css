@@ -1,0 +1,27 @@
+.cloudscape { z-index: 2 }
+.scene { z-index: 4; pointer-events: none }
+.scene .object { pointer-events: auto }
+.poster-text { position: absolute; inset: 0; pointer-events: none }
+.poster-text > * { position: absolute; left: var(--x); top: var(--y); margin: 0; color: var(--ink); font-size: var(--size); text-align: var(--align); translate: var(--anchor); line-height: 1.05; font-weight: 800; letter-spacing: -.045em; white-space: pre; z-index: var(--layer) }
+@font-face { font-family: 'Poster Script'; src: local('Bickham Script Pro 3 Regular'), local('BickhamScriptPro3-Regular'), url('../../assets/fonts/great-vibes-regular.ttf') format('truetype'); font-display: swap }
+.poster-script { font-family: 'Poster Script', cursive; font-weight: 400; letter-spacing: normal }
+.poster-0 { --x: 26.7%; --y: 53.5%; --size: 91px; --ink: #000000; --align: left; --anchor: 0%; --layer: 1 }
+.poster-1 { --x: 8.7%; --y: 67.3%; --size: 77px; --ink: #000000; --align: left; --anchor: 0%; --layer: 1 }
+.poster-2 { --x: 52%; --y: 0%; --size: 217px; --ink: #000000; --align: right; --anchor: -100%; --layer: 1 }
+.poster-3 { --x: 70.7%; --y: 27.2%; --size: 130px; --ink: #000000; --align: left; --anchor: 0%; --layer: 1 }
+@media (max-aspect-ratio: 1/1) {
+  .poster-0 { --x: 8%; --y: 10%; --size: 32px; }
+  .poster-1 { --x: 8%; --y: 15.5%; --size: 22px; }
+  .poster-2 { --x: 92%; --y: 24%; --size: 17px; }
+  .poster-3 { --x: 9%; --y: 59%; --size: 22px; }
+}
+.poster-guide {
+  position: absolute;
+  z-index: 5;
+  left: 7%;
+  bottom: 2.5%;
+  margin: 0;
+  color: #363238;
+  font-size: clamp(11px, 1vw, 14px);
+  pointer-events: none;
+}
