@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.55 system-ui, sans-serif;
+  background: #ebe8eb;
+  color: #232323;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+.room {
+  min-height: 100svh;
+  position: relative;
+  overflow: clip;
+  background: linear-gradient(#eae7ea 80%, #dedbdd);
+}
+.scene {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 177.68svh);
+  transform: translateX(-50%);
+}
+.scene img { display: block; width: 100%; height: auto }
+.object {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: max(var(--w), 44px);
+  height: max(var(--h), 44px);
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+}
+.object:hover { background: rgb(255 255 255 / 10%) }
+.object:focus-visible { outline: 2px solid #244cc9; outline-offset: 2px }
+dialog {
+  width: min(680px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  border: 1px solid #b9b5b3;
+  border-radius: 10px;
+  background: #f8f6f4;
+  padding: clamp(22px, 5vw, 42px);
+  box-shadow: 0 16px 65px #34303940;
+}
+dialog::backdrop { background: #27242d52 }
+dialog h2 { font-size: clamp(26px, 5vw, 42px); line-height: 1.1; padding-right: 45px; margin: 0 0 18px }
+button { font: inherit }
+.close, .play { cursor: pointer }
+.close {
+  position: absolute; top: 12px; right: 12px; width: 44px; height: 44px;
+  background: #ebe7e4; border: 0; border-radius: 50%; font-size: 24px;
+}
+.play { background: #292729; color: white; border: 0; padding: 10px 14px }
+.links { display: flex; flex-wrap: wrap; gap: 12px 24px }
+a { color: #2345a3 }
+iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0 }
+@media (max-aspect-ratio: 1/1) {
+  .scene { width: min(144vw, 177.68svh); left: 45.5% }
+  .room { background: #ebe8eb }
+}

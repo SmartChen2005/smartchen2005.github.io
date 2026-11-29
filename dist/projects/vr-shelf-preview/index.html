@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>VR Shelf Preview</title>
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="stylesheet" href="shelf.css">
+  <script defer src="shelf.mjs"></script>
+</head>
+<body>
+  <main class="room" aria-label="VR collection shelf">
+    <div class="scene">
+      <img src="shelf.webp" width="1672" height="941" alt="">
+      <button type="button" class="object" data-open="white" aria-label="White floor lamp" aria-haspopup="dialog" aria-controls="white" style="--x:24.880%;--y:70.351%;--w:6.459%;--h:49.628%"></button>
+      <button type="button" class="object" data-open="donut" aria-label="Yellow donut lamp" aria-haspopup="dialog" aria-controls="donut" style="--x:65.072%;--y:58.023%;--w:7.057%;--h:11.265%"></button>
+      <button type="button" class="object" data-open="quest" aria-label="Meta Quest 3" aria-haspopup="dialog" aria-controls="quest" style="--x:49.163%;--y:70.988%;--w:13.517%;--h:9.033%"></button>
+      <button type="button" class="object" data-open="paint" aria-label="TAG! — Graffiti spray cans" aria-haspopup="dialog" aria-controls="paint" style="--x:34.689%;--y:84.166%;--w:8.014%;--h:9.139%"></button>
+      <button type="button" class="object" data-open="wheel" aria-label="Wheel Removal Training" aria-haspopup="dialog" aria-controls="wheel" style="--x:73.445%;--y:84.060%;--w:11.722%;--h:21.785%"></button>
+      <button type="button" class="object" data-open="red" aria-label="Red floor lamp" aria-haspopup="dialog" aria-controls="red" style="--x:82.536%;--y:80.340%;--w:5.502%;--h:28.905%"></button>
+    </div>
+  </main>
+  <dialog id="white" aria-labelledby="white-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="white-title">White floor lamp</h2><p>A slim metal floor lamp with an opal-white capsule bulb and a round base.</p></dialog>
+  <dialog id="donut" aria-labelledby="donut-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="donut-title">Yellow donut lamp</h2><p>A yellow ring lamp on a low metal stand.</p></dialog>
+  <dialog id="quest" aria-labelledby="quest-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="quest-title">Meta Quest 3</h2><p>The headset and its two controllers.</p><p><a href="../vr-for-skill-learning/">Explore VR for Skill Learning</a></p></dialog>
+  <dialog id="paint" aria-labelledby="paint-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="paint-title">TAG! — Graffiti spray cans</h2><p>Learn the art of graffiti in VR through recorded gestures.</p><p><a href="https://slides.vegshark.com/vr-graffiti/">Open the concept presentation</a></p></dialog>
+  <dialog id="wheel" aria-labelledby="wheel-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="wheel-title">Wheel Removal Training</h2><p>A VR procedural training experience that teaches the sequence of removing a vehicle wheel through direct interaction with tools, guided actions, and immediate feedback.</p><p>Wall-mounted instructions and object highlights guide each action. Step gates keep the procedure in order; corrective messages explain what to do next while preserving valid progress.</p><button class="play" type="button" data-video="oPTZlXH334Q" data-start="17">Play demonstration</button><p class="links"><a href="https://www.youtube.com/watch?v=oPTZlXH334Q&amp;t=17s">Watch on YouTube</a><a href="../vr-for-skill-learning/files/A1_VR_Wheel_Removal_Training.pdf">Open original PDF</a></p></dialog>
+  <dialog id="red" aria-labelledby="red-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="red-title">Red floor lamp</h2><p>A red sculptural shade on a slender chrome stem with a pull chain.</p></dialog>
+</body>
+</html>
