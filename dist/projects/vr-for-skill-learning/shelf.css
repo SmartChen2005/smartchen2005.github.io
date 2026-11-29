@@ -12,15 +12,16 @@ body {
   min-height: 100svh;
   display: grid;
   grid-template-rows: auto 1fr;
+  background:
+    radial-gradient(circle, #7c777b65 .85px, transparent 1.4px) 8px 8px / 29px 29px,
+    linear-gradient(112deg, #f5f3f3, #eeebef);
 }
+.project-header.project-header--light { border-bottom-color: transparent }
 .room {
   min-height: 0;
   position: relative;
   overflow: clip;
   isolation: isolate;
-  background:
-    radial-gradient(circle, #7c777b65 .85px, transparent 1.4px) 8px 8px / 29px 29px,
-    linear-gradient(112deg, #f5f3f3, #eeebef);
 }
 .cloudscape {
   position: absolute;
@@ -33,11 +34,11 @@ body {
   width: min(62vw, 870px);
   height: auto;
   left: 50%;
-  top: 10%;
+  top: 7%;
   translate: -50%;
 }
 @media (max-aspect-ratio: 1/1) {
-  .cloud { width: 86vw; top: 23% }
+  .cloud { width: 86vw; top: 20% }
 }
 @media (forced-colors: active) {
   .cloudscape { display: none }
