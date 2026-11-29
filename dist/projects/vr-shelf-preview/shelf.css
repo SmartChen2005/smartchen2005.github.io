@@ -111,7 +111,7 @@ body { margin: 0 }
   transition: filter 180ms ease;
 }
 .can-stack { display: block; position: absolute; inset: 0; pointer-events: none }
-.can-stack img { position: absolute; bottom: 2%; width: 25%; height: 96% }
+.can-stack img { position: absolute; bottom: 0; width: 25%; height: 96% }
 .can-stack img:nth-child(1) { left: 20% }
 .can-stack img:nth-child(2) { right: 20% }
 .can-stack img:nth-child(3) { left: 37.5%; bottom: 0; height: 100% }
@@ -137,12 +137,17 @@ body { margin: 0 }
   transition: opacity 180ms ease;
 }
 .object[data-lamp][aria-pressed="true"]::before { opacity: .72 }
-.object[data-lamp][aria-pressed="false"] { --lamp-image: brightness(.77) saturate(.82) }
 .white { --glow: #ffd5a9; --glow-top: 6%; --glow-height: 38% }
 .mushroom { --glow: #ff9965; --glow-top: 41% }
-.donut { --glow: #ffcd53 }
+.donut { --glow: #ffae54; --lamp-image: hue-rotate(-14deg) }
 .plant { z-index: 1 }
 .wheel { z-index: 3 }
+.wheel::after {
+  inset: auto 4% -2% 14%;
+  height: 6%;
+  background: radial-gradient(ellipse, #2f263468, #2f263428 53%, transparent 75%);
+  filter: blur(2px);
+}
 @media (prefers-reduced-motion: reduce) {
   .object img, .object::before { transition: none }
 }
