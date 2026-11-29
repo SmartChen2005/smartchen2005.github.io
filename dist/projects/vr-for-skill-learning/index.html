@@ -7,9 +7,9 @@
   <link rel="canonical" href="https://www.vegshark.com/projects/vr-for-skill-learning/">
   <title>VR for Skill Learning | Smart Chen</title>
   <link rel="icon" href="../../favicon.ico">
-  <link rel="stylesheet" href="shelf.css?v=continuous-grid">
+  <link rel="stylesheet" href="shelf.css?v=fixed-composition">
   <script defer src="shelf.mjs?v=hover-sound"></script>
-  <link rel="stylesheet" href="poster.css?v=tighter-top">
+  <link rel="stylesheet" href="poster.css?v=fixed-composition">
   <link rel="stylesheet" href="../../project-header.css?v=20261027-aligned">
   <link rel="stylesheet" href="../../gallery-entry.css?rev=20261024-shared-entry">
   <script type="module" src="../../gallery-entry.mjs?rev=20261024-shared-entry"></script>
@@ -23,38 +23,40 @@
     </nav>
   </header>
   <main id="main" class="room" aria-label="VR collection shelf">
-    <div class="cloudscape" aria-hidden="true">
-      <img class="cloud" src="cloud-solid.webp" alt="" draggable="false">
-    </div>
-    <div class="scene">
-      <div class="rack" aria-hidden="true">
-        <i class="brace"></i>
-        <i class="board green"></i><i class="board blue"></i>
-        <i class="board yellow"></i><i class="board red"></i>
-        <i class="post left"></i><i class="post right"></i>
+    <div class="poster-canvas">
+      <div class="cloudscape" aria-hidden="true">
+        <img class="cloud" src="cloud-solid.webp" alt="" draggable="false">
       </div>
-      <button type="button" class="object white" data-lamp aria-pressed="true" aria-label="White floor lamp" style="--x:24.9%;--y:95%;--w:6.5%;--h:49.7%"><img src="objects/white.webp?v=side-elevation" alt="" draggable="false"><span class="object-tip" aria-hidden="true"><span class="lamp-tip-off">Turn off</span><span class="lamp-tip-on">Turn on</span></span></button>
-      <button type="button" class="object mushroom" data-lamp aria-pressed="true" aria-label="Orange mushroom lamp" style="--x:36.4%;--y:51.3%;--w:7.3%;--h:10.8%"><img src="objects/mushroom.webp" alt="" draggable="false"><span class="object-tip" aria-hidden="true"><span class="lamp-tip-off">Turn off</span><span class="lamp-tip-on">Turn on</span></span></button>
-      <button type="button" aria-describedby="tip-tent" class="object tent" data-open="tent" aria-haspopup="dialog" aria-controls="tent" aria-label="Pitch Together" style="--x:53.5%;--y:51.3%;--w:12.75%;--h:11.9%"><img src="objects/tent.webp" alt="" draggable="false"><span id="tip-tent" class="object-tip">Learn to pitch a tent together in a two-player VR experience.</span></button>
-      <button type="button" class="object donut" data-lamp aria-pressed="true" aria-label="Orange donut lamp" style="--x:65.1%;--y:63.9%;--w:6.25%;--h:9.85%"><img src="objects/donut.webp" alt="" draggable="false"><span class="object-tip" aria-hidden="true"><span class="lamp-tip-off">Turn off</span><span class="lamp-tip-on">Turn on</span></span></button>
-      <button type="button" aria-describedby="tip-quest" class="object quest" data-open="quest" aria-haspopup="dialog" aria-controls="quest" aria-label="Meta Quest 3" style="--x:49.1%;--y:76.5%;--w:12.24%;--h:9.63%"><img src="objects/quest.webp?v=soft-shading" alt="" draggable="false"><span id="tip-quest" class="object-tip">Explore the VR headset and its controllers.</span></button>
-      <button type="button" aria-describedby="tip-paint" class="object paint" data-open="paint" aria-haspopup="dialog" aria-controls="paint" aria-label="TAG! — Graffiti spray cans" style="--x:34.5%;--w:7.1%;--h:10%"><span class="can-stack" aria-hidden="true"><img src="objects/can-3.webp?v=minimal-2d" alt="" draggable="false"><img src="objects/can-11.webp?v=minimal-2d" alt="" draggable="false"><img src="objects/can-24.webp?v=minimal-2d" alt="" draggable="false"></span><span id="tip-paint" class="object-tip">Practice the gestures behind graffiti lettering.</span></button>
-      <button type="button" aria-describedby="tip-toolbox" class="object toolbox" data-open="toolbox" aria-haspopup="dialog" aria-controls="toolbox" aria-label="Garage Ready" style="--x:50%;--w:15%;--h:11.5%"><img src="objects/toolbox.webp" alt="" draggable="false"><span id="tip-toolbox" class="object-tip">Find supplies and prepare your workspace in VR.</span></button>
-      <button type="button" aria-describedby="tip-wheel" class="object wheel" data-open="wheel" aria-haspopup="dialog" aria-controls="wheel" aria-label="Wheel Removal Training" style="--x:73.4%;--y:95%;--w:12.0%;--h:22%"><img src="objects/wheel.webp?v=minimal-2d" alt="" draggable="false"><span id="tip-wheel" class="object-tip">Practice removing a wheel in the right sequence.</span></button>
-      <button type="button" class="object plant" data-open="plant" aria-haspopup="dialog" aria-controls="plant" aria-label="Broadleaf plant" style="--x:80.0%;--y:95%;--w:18.7%;--h:57%"><img src="objects/plant.webp?v=side-elevation" alt="" draggable="false"></button>
-    </div>
-    <div class="poster-text">
-      <h1 class="poster-0" lang="zh-CN">构建的世界</h1>
-      <p class="poster-1">A CONSTRUCTED
+      <div class="scene">
+        <div class="rack" aria-hidden="true">
+          <i class="brace"></i>
+          <i class="board green"></i><i class="board blue"></i>
+          <i class="board yellow"></i><i class="board red"></i>
+          <i class="post left"></i><i class="post right"></i>
+        </div>
+        <button type="button" class="object white" data-lamp aria-pressed="true" aria-label="White floor lamp" style="--x:24.9%;--y:95%;--w:6.5%;--h:49.7%"><img src="objects/white.webp?v=side-elevation" alt="" draggable="false"><span class="object-tip" aria-hidden="true"><span class="lamp-tip-off">Turn off</span><span class="lamp-tip-on">Turn on</span></span></button>
+        <button type="button" class="object mushroom" data-lamp aria-pressed="true" aria-label="Orange mushroom lamp" style="--x:36.4%;--y:51.3%;--w:7.3%;--h:10.8%"><img src="objects/mushroom.webp" alt="" draggable="false"><span class="object-tip" aria-hidden="true"><span class="lamp-tip-off">Turn off</span><span class="lamp-tip-on">Turn on</span></span></button>
+        <button type="button" aria-describedby="tip-tent" class="object tent" data-open="tent" aria-haspopup="dialog" aria-controls="tent" aria-label="Pitch Together" style="--x:53.5%;--y:51.3%;--w:12.75%;--h:11.9%"><img src="objects/tent.webp" alt="" draggable="false"><span id="tip-tent" class="object-tip">Learn to pitch a tent together in a two-player VR experience.</span></button>
+        <button type="button" class="object donut" data-lamp aria-pressed="true" aria-label="Orange donut lamp" style="--x:65.1%;--y:63.9%;--w:6.25%;--h:9.85%"><img src="objects/donut.webp" alt="" draggable="false"><span class="object-tip" aria-hidden="true"><span class="lamp-tip-off">Turn off</span><span class="lamp-tip-on">Turn on</span></span></button>
+        <button type="button" aria-describedby="tip-quest" class="object quest" data-open="quest" aria-haspopup="dialog" aria-controls="quest" aria-label="Meta Quest 3" style="--x:49.1%;--y:76.5%;--w:12.24%;--h:9.63%"><img src="objects/quest.webp?v=soft-shading" alt="" draggable="false"><span id="tip-quest" class="object-tip">Explore the VR headset and its controllers.</span></button>
+        <button type="button" aria-describedby="tip-paint" class="object paint" data-open="paint" aria-haspopup="dialog" aria-controls="paint" aria-label="TAG! — Graffiti spray cans" style="--x:34.5%;--w:7.1%;--h:10%"><span class="can-stack" aria-hidden="true"><img src="objects/can-3.webp?v=minimal-2d" alt="" draggable="false"><img src="objects/can-11.webp?v=minimal-2d" alt="" draggable="false"><img src="objects/can-24.webp?v=minimal-2d" alt="" draggable="false"></span><span id="tip-paint" class="object-tip">Practice the gestures behind graffiti lettering.</span></button>
+        <button type="button" aria-describedby="tip-toolbox" class="object toolbox" data-open="toolbox" aria-haspopup="dialog" aria-controls="toolbox" aria-label="Garage Ready" style="--x:50%;--w:15%;--h:11.5%"><img src="objects/toolbox.webp" alt="" draggable="false"><span id="tip-toolbox" class="object-tip">Find supplies and prepare your workspace in VR.</span></button>
+        <button type="button" aria-describedby="tip-wheel" class="object wheel" data-open="wheel" aria-haspopup="dialog" aria-controls="wheel" aria-label="Wheel Removal Training" style="--x:72%;--y:95%;--w:12.0%;--h:22%"><img src="objects/wheel.webp?v=minimal-2d" alt="" draggable="false"><span id="tip-wheel" class="object-tip">Practice removing a wheel in the right sequence.</span></button>
+        <button type="button" class="object plant" data-open="plant" aria-haspopup="dialog" aria-controls="plant" aria-label="Broadleaf plant" style="--x:80.0%;--y:95%;--w:18.7%;--h:57%"><img src="objects/plant.webp?v=side-elevation" alt="" draggable="false"></button>
+      </div>
+      <div class="poster-text">
+        <h1 class="poster-0" lang="zh-CN">构建的世界</h1>
+        <p class="poster-1">A CONSTRUCTED
 WORLD</p>
-      <p class="poster-2">VR FOR
+        <p class="poster-2">VR FOR
 SKILL
 LEARNING</p>
-      <p class="poster-3 poster-script"><img src="scafolding.png" alt="Scafolding"></p>
-      <p class="poster-4">Select an object to explore</p>
-      <p class="poster-5" lang="zh-CN">虚拟</p>
+        <p class="poster-3 poster-script"><img src="scafolding.png" alt="Scafolding"></p>
+        <p class="poster-4">Select an object to explore</p>
+        <p class="poster-5" lang="zh-CN">虚拟</p>
+      </div>
+      <a class="poster-archive" href="../vr-for-skill-learning-archive/">Original project archive</a>
     </div>
-    <a class="poster-archive" href="../vr-for-skill-learning-archive/">Original project archive</a>
   </main>
   <dialog id="quest" aria-labelledby="quest-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="quest-title">Meta Quest 3</h2><p>The headset and its two controllers.</p><p><a href="../vr-for-skill-learning-archive/">Explore VR for Skill Learning</a></p></dialog>
   <dialog id="paint" aria-labelledby="paint-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="paint-title">TAG! — Graffiti spray cans</h2><p>Learn the art of graffiti in VR through recorded gestures.</p><p><a href="https://slides.vegshark.com/vr-graffiti/">Open the concept presentation</a></p></dialog>

@@ -124,6 +124,8 @@ All six shared-header routes (the Projects directory and five local project land
 
 The project at `/projects/vr-for-skill-learning/` presents the shelf and its collection as a minimal two-dimensional composition on a continuous light backdrop. Each object balances recognizable materials with simplified forms and soft shading. Use a straight-on elevation with horizontal bases and no visible top planes. Shelf edges are level and equally spaced. Match the lower edge of each shelf object to its supporting board.
 
+On desktop, the cloud, lettering, shelf and objects share the same fixed-aspect canvas. Scale the canvas as a unit to keep their relative positions intact. The shared header sits above the canvas on the continuous dot-grid background. Phones retain their own layout.
+
 Use individual transparent cutouts. Keep lighting local to each lamp, with a separate halo that switches off while the body retains its own color. Pointer and keyboard feedback follows the silhouette. The shelf is scenery, lamps toggle, and other objects open their details.
 
 ## VR for Skill Learning — illustrated chapters (2026-11-12)

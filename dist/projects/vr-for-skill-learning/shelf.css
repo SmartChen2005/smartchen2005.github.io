@@ -37,7 +37,7 @@ body {
   top: 7%;
   translate: -50%;
 }
-@media (max-aspect-ratio: 1/1) {
+@media (max-width: 700px) {
   .cloud { width: 86vw; top: 20% }
 }
 @media (forced-colors: active) {
@@ -200,7 +200,7 @@ button { font: inherit }
 .links { display: flex; flex-wrap: wrap; gap: 12px 24px }
 a { color: #2345a3 }
 iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0 }
-@media (max-aspect-ratio: 1/1) {
+@media (max-width: 700px) {
   .scene { width: min(136vw, 177.68svh); left: 46%; bottom: 12svh }
   .object { min-width: 44px; min-height: 44px }
   .donut img { position: absolute; bottom: 0; left: 50%; width: 6.25cqw; height: 5.54cqw; translate: -50% }
@@ -232,3 +232,27 @@ iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border
 .object.white .object-tip { left: 0; translate: none }
 [data-lamp][aria-pressed="true"] .lamp-tip-on,
 [data-lamp][aria-pressed="false"] .lamp-tip-off { display: none }
+
+.poster-canvas { display: contents }
+@media (width > 700px) {
+  .room { container-type: size }
+  .poster-canvas {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(100cqw, calc(100cqh * 787 / 447));
+    aspect-ratio: 787 / 447;
+    translate: -50% -50%;
+    container-type: inline-size;
+  }
+  .poster-canvas .scene {
+    inset: 4% 0 auto;
+    width: 100%;
+    height: 98%;
+    transform: none;
+  }
+  .poster-canvas .cloud { width: 62%; top: 8% }
+  .poster-canvas .board { height: .88% }
+  .poster-canvas .post { width: .32% }
+}
