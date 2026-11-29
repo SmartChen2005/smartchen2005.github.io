@@ -1,38 +1,153 @@
+import { wheelMotion, mapMotion } from '../assets/vr-study-motion.mjs';
+import studyData from '../vr-for-skill-learning-archive/interaction-data.mjs';
+
 document.querySelectorAll('[data-lamp]').forEach(lamp => {
   lamp.addEventListener('click', () => {
     lamp.setAttribute('aria-pressed', String(lamp.getAttribute('aria-pressed') !== 'true'));
   });
 });
 
-const tent = document.querySelector('.object.tent');
-const room = tent.closest('.room');
-const dismissTentPreview = () => delete room.dataset.tentPreview;
+const main = document.querySelector('.shelf-main');
+const room = main.querySelector('.room');
+const preview = room.querySelector('.project-preview');
+const reading = main.querySelector('.project-reading');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const entries = new Map();
+let previewEntry, currentProject, previewTimeout;
+let returningToShelf = false;
 
-tent.addEventListener('pointerenter', event => {
-  if (event.pointerType !== 'touch') room.dataset.tentPreview = 'pointer';
-});
-tent.addEventListener('pointerleave', () => {
-  if (room.dataset.tentPreview === 'pointer') dismissTentPreview();
-});
-tent.addEventListener('focus', () => {
-  if (tent.matches(':focus-visible')) room.dataset.tentPreview = 'keyboard';
-});
-tent.addEventListener('blur', () => {
-  if (room.dataset.tentPreview === 'keyboard') dismissTentPreview();
-});
+function queuePreviewDismissal() {
+  clearTimeout(previewTimeout);
+  previewTimeout = setTimeout(dismissPreview, 140);
+}
+
+function showPreview(entry, input) {
+  if (currentProject) return;
+  clearTimeout(previewTimeout);
+  previewEntry = entry;
+  preview.children[0].textContent = entry.title.textContent;
+  preview.children[1].textContent = entry.summary.textContent;
+  main.dataset.projectPreview = input;
+}
+
+function dismissPreview() {
+  clearTimeout(previewTimeout);
+  previewEntry = null;
+  delete main.dataset.projectPreview;
+}
+
+function animateHeading(entry, from) {
+  if (reducedMotion.matches || !entry.title.animate) return;
+  [entry.title, entry.summary].forEach((element, index) => {
+    let transform = 'translateY(24px)';
+    if (from) {
+      const start = from[index];
+      const end = element.getBoundingClientRect();
+      const x = start.x + start.width / 2 - end.x - end.width / 2;
+      const y = start.y - end.y;
+      transform = `translate(${x}px, ${y}px) scale(${start.height / end.height})`;
+    }
+    element.animate([
+      { transform },
+      { transform: 'none' }
+    ], { duration: 380, easing: 'cubic-bezier(.22, .75, .27, 1)' });
+  });
+}
+
+function showProject(entry) {
+  if (currentProject === entry) return;
+  const from = previewEntry === entry && preview.offsetWidth &&
+    [...preview.children].map(element => element.getBoundingClientRect());
+  const previous = currentProject;
+  if (previous) {
+    previous.article.hidden = true;
+    previous.button.setAttribute('aria-expanded', 'false');
+    previous.article.querySelector('.project-player iframe')?.remove();
+    const play = previous.article.querySelector('[data-video]');
+    if (play) play.hidden = false;
+    const embeddedStudy = previous.article.querySelector('.project-study-embed');
+    if (embeddedStudy) {
+      embeddedStudy.removeAttribute('src');
+      embeddedStudy.hidden = true;
+      previous.article.querySelector('[data-study-play]').hidden = false;
+    }
+  }
+  currentProject = entry;
+  dismissPreview();
+  room.inert = Boolean(entry);
+  reading.hidden = !entry;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (!entry) {
+    delete main.dataset.projectOpen;
+    returningToShelf = true;
+    previous?.button.focus({ preventScroll: true });
+    returningToShelf = false;
+    return;
+  }
+  document.querySelector('dialog[open]')?.close();
+  main.dataset.projectOpen = entry.article.id;
+  entry.article.hidden = false;
+  entry.button.setAttribute('aria-expanded', 'true');
+  entry.title.focus({ preventScroll: true });
+  animateHeading(entry, from);
+  const study = entry.article.querySelector('[data-study]');
+  if (study && !study.hasAttribute('data-ready')) connectProjectStudy(study);
+}
+
+function openProject(entry) {
+  history.pushState({ shelfProject: true }, '', '#' + entry.article.id);
+  showProject(entry);
+}
+
+function closeProject() {
+  if (returningToShelf) return;
+  if (history.state?.shelfProject) {
+    returningToShelf = true;
+    history.back();
+  } else {
+    history.replaceState(history.state, '', location.pathname + location.search);
+    showProject(null);
+  }
+}
+
+for (const button of room.querySelectorAll('[data-project]')) {
+  const article = document.getElementById(button.dataset.project);
+  const entry = { button, article, title: article.querySelector('h2'), summary: article.querySelector('.project-summary') };
+  entries.set(article.id, entry);
+  button.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch') showPreview(entry, 'pointer');
+  });
+  button.addEventListener('pointerleave', () => {
+    if (previewEntry === entry && main.dataset.projectPreview === 'pointer') queuePreviewDismissal();
+  });
+  button.addEventListener('focus', () => {
+    if (!returningToShelf && button.matches(':focus-visible')) showPreview(entry, 'keyboard');
+  });
+  button.addEventListener('blur', () => {
+    if (previewEntry === entry && main.dataset.projectPreview === 'keyboard') dismissPreview();
+  });
+  button.addEventListener('click', () => openProject(entry));
+}
+
+preview.addEventListener('pointerenter', () => clearTimeout(previewTimeout));
+preview.addEventListener('pointerleave', queuePreviewDismissal);
+reading.querySelector('.shelf-back').addEventListener('click', closeProject);
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') dismissTentPreview();
+  if (event.key !== 'Escape') return;
+  if (currentProject) closeProject();
+  else dismissPreview();
 });
+
+function syncProjectFromLocation() {
+  showProject(entries.get(location.hash.slice(1)) ?? null);
+}
+window.addEventListener('popstate', syncProjectFromLocation);
+window.addEventListener('hashchange', syncProjectFromLocation);
 
 document.querySelectorAll('[data-open]').forEach(button => {
   const detail = document.getElementById(button.dataset.open);
   button.addEventListener('click', () => detail.showModal());
-  detail.addEventListener('close', () => {
-    detail.querySelector('iframe')?.remove();
-    const play = detail.querySelector('[data-video]');
-    if (play) play.hidden = false;
-    button.focus({ preventScroll: true });
-  });
+  detail.addEventListener('close', () => button.focus({ preventScroll: true }));
 });
 
 document.querySelectorAll('[data-video]').forEach(button => {
@@ -40,7 +155,7 @@ document.querySelectorAll('[data-video]').forEach(button => {
     const player = document.createElement('iframe');
     player.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(button.dataset.video) +
       '?start=' + encodeURIComponent(button.dataset.start) + '&autoplay=1';
-    player.title = button.closest('dialog').querySelector('h2').textContent + ' demonstration';
+    player.title = button.closest('article').querySelector('h2').textContent + ' demonstration';
     player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     player.allowFullscreen = true;
     player.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -50,24 +165,51 @@ document.querySelectorAll('[data-video]').forEach(button => {
   });
 });
 
-const projectAnchors = new Map([
-  ['wheel-removal-training', 'wheel'],
-  ['garage-ready', 'toolbox'],
-  ['pitch-together', 'tent'],
-  ['tag', 'paint'],
-]);
+document.querySelectorAll('[data-study-play]').forEach(button => {
+  button.addEventListener('click', () => {
+    const frame = document.getElementById(button.getAttribute('aria-controls'));
+    frame.src = frame.dataset.src;
+    frame.hidden = false;
+    button.hidden = true;
+    frame.focus({ preventScroll: true });
+  });
+});
 
-function openLinkedProject() {
-  const id = projectAnchors.get(location.hash.slice(1));
-  if (!id) return;
-  const project = document.getElementById(id);
-  if (project.open) return;
-  document.querySelector('dialog[open]')?.close();
-  project.showModal();
+function connectProjectStudy(study) {
+  const wheel = study.dataset.study === 'wheel';
+  const motion = wheel ? wheelMotion(study, studyData) : mapMotion(study);
+  const endpoints = wheel ? [.14, .48, .78, 1] : [0, .5, 1];
+  const buttons = [...study.querySelectorAll('[data-study-step]')];
+  const notes = [...study.querySelectorAll('.study-notes p')];
+  let current = 0, frame = 0;
+
+  function select(index) {
+    cancelAnimationFrame(frame);
+    for (const [i, button] of buttons.entries()) {
+      button.setAttribute('aria-pressed', String(i === index));
+      notes[i].hidden = i !== index;
+    }
+    if (!wheel) study.dataset.space = studyData.journey[index].space;
+    const target = endpoints[index];
+    const start = current;
+    const startTime = performance.now();
+    function tick(time) {
+      const progress = Math.min(1, (time - startTime) / 530);
+      current = start + (target - start) * (1 - (1 - progress) ** 3);
+      motion(current);
+      if (progress < 1 && !study.closest('article').hidden) frame = requestAnimationFrame(tick);
+    }
+    if (reducedMotion.matches) {
+      current = target;
+      motion(target);
+    } else frame = requestAnimationFrame(tick);
+  }
+  buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+  study.setAttribute('data-ready', '');
+  motion(0);
 }
 
-window.addEventListener('hashchange', openLinkedProject);
-openLinkedProject();
+syncProjectFromLocation();
 
 const AudioEngine = window.AudioContext || window.webkitAudioContext;
 if (AudioEngine) {

@@ -105,6 +105,11 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-11-29 — Expand the VR shelf into in-page project details
+
+- Use the four project records in `tools/vr-source/content.json` for shelf titles, summaries, descriptions and media links. `node tools/render-vr.mjs` updates the marked project detail section and the archive.
+- The live shelf and archive share the wheel and garage diagram artwork, styles and motion. The shelf uses compact step controls, and the archive retains its scroll-driven interaction. Verify with `node tools/test-vr.mjs`, `node tools/validate-site.mjs` and browser checks on both routes.
+
 ### 2026-11-25 — Unroll the homepage when returning from Projects
 
 - Play the homepage entrance's paper curl in reverse from the Projects directory's VegShark.com link. Share the curl geometry and shading in `dist/home-paper.mjs`. Regenerate the Projects directory with `node tools/render-projects.mjs`.

@@ -57,6 +57,12 @@ assert(card.includes('assets/vr-shelf-screenshot.webp') && fs.existsSync('dist/p
 const live = 'dist/projects/vr-for-skill-learning';
 const liveHtml = fs.readFileSync(path.join(live, 'index.html'), 'utf8');
 assert(liveHtml.includes('href="../vr-for-skill-learning-archive/"'));
+for (const record of [...source.assignments, source.concept]) {
+  assert(liveHtml.includes(`data-project="${record.id}" aria-controls="${record.id}"`));
+  const detail = liveHtml.split(`class="project-detail" id="${record.id}"`)[1]?.split('</article>')[0] ?? '';
+  assert(detail.includes(`${record.title}</h2>`));
+  assert(detail.includes(`id="${record.id}-summary">${record.summary}</p>`));
+}
 for (const record of source.assignments) {
   assert(liveHtml.includes(`data-video="${record.video}" data-start="${record.start}"`));
   assert(liveHtml.includes(`href="files/${record.pdf}"`));

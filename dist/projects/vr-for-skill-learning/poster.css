@@ -32,7 +32,7 @@
   font-size: 12px;
   color: #353235;
 }
-.tent-preview-title { display: none }
+.project-preview { display: none }
 
 @media (width > 700px) {
   .poster-0 { --y: 55%; --size: 6.32cqw }
@@ -42,7 +42,6 @@
   .poster-4 { --y: 4.8%; --size: 3.54cqw }
   .poster-5 { --y: 8.7%; --size: 7.85cqw }
 
-  .poster-canvas { --poster-ease: cubic-bezier(.22, .75, .27, 1) }
   :is(.poster-text > *, .poster-archive, .cloud) {
     --exit-x: -78cqw;
     transition: transform 320ms var(--poster-ease), opacity 240ms ease-out;
@@ -52,49 +51,59 @@
     transition-property: transform, opacity, visibility;
     transition-duration: 320ms, 240ms, 0s;
   }
-  [data-tent-preview] :is(.poster-text > *, .poster-archive, .cloud) {
+  :is([data-project-preview], [data-project-open]) :is(.poster-text > *, .poster-archive, .cloud) {
     transform: translateX(var(--exit-x));
     opacity: 0;
   }
-  [data-tent-preview] .poster-archive {
+  :is([data-project-preview], [data-project-open]) .poster-archive {
     visibility: hidden;
     pointer-events: none;
     transition-delay: 0s, 0s, 320ms;
   }
 
-  .tent.object .object-tip {
-    bottom: 100%;
-    max-width: none;
-    padding: 0 0 2.5cqw;
-    border-radius: 0;
-    background: transparent;
+  .project-preview {
+    display: block;
+    position: absolute;
+    z-index: 5;
+    left: 53.5%;
+    bottom: 61.8%;
+    translate: -50%;
+    width: max-content;
+    max-width: 86%;
+    text-align: center;
     color: #000;
-    font: italic 400 2.45cqw/1.15 'Poster Serif', Georgia, serif;
     opacity: 0;
-    visibility: hidden;
+    pointer-events: none;
     transform: translateY(.9cqw);
-    transition: transform 200ms var(--poster-ease), opacity 140ms ease-out, visibility 0s 200ms;
+    transition: transform 200ms var(--poster-ease), opacity 140ms ease-out;
   }
-  .tent-preview-title {
+  .project-preview > span:first-child {
     display: block;
     margin-bottom: .65cqw;
     font: 800 7.2cqw/.97 system-ui, sans-serif;
     letter-spacing: -.055em;
   }
-  [data-tent-preview] .tent.object .object-tip {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition-delay: 80ms, 80ms, 0s;
+  .project-preview > span:last-child {
+    display: block;
+    font: italic 400 2.45cqw/1.15 'Poster Serif', Georgia, serif;
   }
-  [data-tent-preview="pointer"] .tent .object-tip { pointer-events: auto }
-  [data-tent-preview="keyboard"] :is(.poster-text > *, .poster-archive, .cloud, .tent.object .object-tip) {
+  [data-project-preview] .project-preview {
+    opacity: 1;
+    transform: none;
+    transition-delay: 80ms;
+  }
+  [data-project-preview="pointer"] .project-preview { pointer-events: auto }
+  [data-project-open] .project-preview { opacity: 0; transition: none }
+  [data-project-preview="keyboard"] :is(.poster-text > *, .poster-archive, .cloud, .project-preview) {
     transition: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :is(.poster-text > *, .poster-archive, .cloud, .tent.object .object-tip),
-    [data-tent-preview] .tent.object .object-tip { transition: none }
-    [data-tent-preview] :is(.poster-text > *, .poster-archive, .cloud) { transform: none }
+    :is(.poster-text > *, .poster-archive, .cloud, .project-preview) { transition: none }
+    :is([data-project-preview], [data-project-open]) :is(.poster-text > *, .poster-archive, .cloud) { transform: none }
   }
+}
+
+@media (max-width: 700px) {
+  [data-project-open] :is(.poster-text, .poster-archive, .cloudscape) { visibility: hidden }
 }

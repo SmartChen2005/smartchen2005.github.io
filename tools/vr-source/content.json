@@ -9,6 +9,7 @@
       "assignment": "Assignment 1",
       "topic": "Procedural Task Training",
       "title": "Wheel Removal Training",
+      "summary": "Learn the sequence for removing a vehicle wheel in VR.",
       "setting": "Home Garage",
       "theme": "garage",
       "icon": "🛞",
@@ -46,6 +47,7 @@
       "assignment": "Assignment 2",
       "topic": "Spatial Navigation, Teleportation and Scene Switching",
       "title": "Garage Ready",
+      "summary": "Practice finding supplies and preparing a garage workspace in VR.",
       "setting": "Auto Parts Store",
       "theme": "shop",
       "icon": "🛒",
@@ -94,6 +96,7 @@
       "assignment": "Assignment 3",
       "topic": "Multiuser Design",
       "title": "Pitch Together",
+      "summary": "Learn to pitch a tent together in a two-player VR experience.",
       "setting": "Forest Camp",
       "theme": "camp",
       "icon": "⛺",
@@ -112,8 +115,14 @@
     "id": "tag",
     "icon": "🎨",
     "title": "TAG!",
+    "summary": "Explore graffiti lettering through recorded spray gestures in VR.",
     "topic": "Concept Presentation",
     "description": "Learn the art of graffiti in VR through recorded gestures.",
+    "note": "The concept takes learners from observing an expert stroke to tracing and reproducing it on their own. The spray study compares how distance, hand speed, and angle affect the line.",
+    "study": {
+      "title": "Practicing Stroke Techniques",
+      "url": "https://slides.vegshark.com/vr-graffiti/#slide-8"
+    },
     "presentation": "https://slides.vegshark.com/vr-graffiti/"
   },
   "closing": "A sequence to follow. A space to remember. A task to share.",
