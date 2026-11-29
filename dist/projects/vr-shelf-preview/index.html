@@ -7,7 +7,7 @@
   <title>VR Shelf Preview</title>
   <link rel="icon" href="../../favicon.ico">
   <link rel="stylesheet" href="shelf.css?v=stronger-lamps">
-  <script defer src="shelf.mjs?v=single-cloud"></script>
+  <script defer src="shelf.mjs?v=pitch-together"></script>
   <link rel="stylesheet" href="poster.css?v=export-2">
 </head>
 <body>
@@ -24,6 +24,7 @@
       </div>
       <button type="button" class="object white" data-lamp aria-pressed="true" aria-label="White floor lamp" style="--x:24.9%;--y:95%;--w:6.5%;--h:49.7%"><img src="objects/white.webp?v=side-elevation" alt="" draggable="false"></button>
       <button type="button" class="object mushroom" data-lamp aria-pressed="true" aria-label="Orange mushroom lamp" style="--x:36.4%;--y:51.3%;--w:7.3%;--h:10.8%"><img src="objects/mushroom.webp" alt="" draggable="false"></button>
+      <button type="button" class="object tent" data-open="tent" aria-haspopup="dialog" aria-controls="tent" aria-label="Pitch Together" style="--x:58%;--y:51.3%;--w:15%;--h:14%"><img src="objects/tent.webp" alt="" draggable="false"></button>
       <button type="button" class="object donut" data-lamp aria-pressed="true" aria-label="Orange donut lamp" style="--x:65.1%;--y:63.9%;--w:6.25%;--h:9.85%"><img src="objects/donut.webp" alt="" draggable="false"></button>
       <button type="button" class="object quest" data-open="quest" aria-haspopup="dialog" aria-controls="quest" aria-label="Meta Quest 3" style="--x:49.1%;--y:76.5%;--w:12.24%;--h:9.63%"><img src="objects/quest.webp?v=soft-shading" alt="" draggable="false"></button>
       <button type="button" class="object paint" data-open="paint" aria-haspopup="dialog" aria-controls="paint" aria-label="TAG! — Graffiti spray cans" style="--x:34.5%;--w:7.1%;--h:10%"><span class="can-stack" aria-hidden="true"><img src="objects/can-3.webp?v=minimal-2d" alt="" draggable="false"><img src="objects/can-11.webp?v=minimal-2d" alt="" draggable="false"><img src="objects/can-24.webp?v=minimal-2d" alt="" draggable="false"></span></button>
@@ -42,6 +43,14 @@ WORLD</p>
   <dialog id="quest" aria-labelledby="quest-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="quest-title">Meta Quest 3</h2><p>The headset and its two controllers.</p><p><a href="../vr-for-skill-learning/">Explore VR for Skill Learning</a></p></dialog>
   <dialog id="paint" aria-labelledby="paint-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="paint-title">TAG! — Graffiti spray cans</h2><p>Learn the art of graffiti in VR through recorded gestures.</p><p><a href="https://slides.vegshark.com/vr-graffiti/">Open the concept presentation</a></p></dialog>
   <dialog id="wheel" aria-labelledby="wheel-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="wheel-title">Wheel Removal Training</h2><p>A VR procedural training experience that teaches the sequence of removing a vehicle wheel through direct interaction with tools, guided actions, and immediate feedback.</p><p>Wall-mounted instructions and object highlights guide each action. Step gates keep the procedure in order; corrective messages explain what to do next while preserving valid progress.</p><button class="play" type="button" data-video="oPTZlXH334Q" data-start="17">Play demonstration</button><p class="links"><a href="https://www.youtube.com/watch?v=oPTZlXH334Q&amp;t=17s">Watch on YouTube</a><a href="../vr-for-skill-learning/files/A1_VR_Wheel_Removal_Training.pdf">Open original PDF</a></p></dialog>
+  <dialog id="tent" aria-labelledby="tent-title">
+    <form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form>
+    <h2 id="tent-title">Pitch Together</h2>
+    <p>A two-player VR lesson in pitching a tent in a forest clearing. Either player can place the tent body. Each then assembles a pole, helps raise the frame, secures their side, and completes a final inspection.</p>
+    <p>Tracked head and hand movements make a partner’s gestures visible. A shared progress board, matching part markings, placement cues, and a Signal partner control help the pair agree on what to do next.</p>
+    <button class="play" type="button" data-video="dZAPvBlLmd4" data-start="0">Play demonstration</button>
+    <p class="links"><a href="https://www.youtube.com/watch?v=dZAPvBlLmd4">Watch on YouTube</a><a href="../vr-for-skill-learning/files/Pitch_Together_Design_Document.pdf">Open original PDF</a></p>
+  </dialog>
   <dialog id="plant" aria-labelledby="plant-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="plant-title">Broadleaf plant</h2><p>Dark green leaves with pale stripes rise from a white pot behind the wheel.</p></dialog>
 </body>
 </html>

@@ -20,7 +20,7 @@ document.querySelectorAll('[data-video]').forEach(button => {
     const player = document.createElement('iframe');
     player.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(button.dataset.video) +
       '?start=' + encodeURIComponent(button.dataset.start) + '&autoplay=1';
-    player.title = 'Wheel Removal Training demonstration';
+    player.title = button.closest('dialog').querySelector('h2').textContent + ' demonstration';
     player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     player.allowFullscreen = true;
     player.referrerPolicy = 'strict-origin-when-cross-origin';
