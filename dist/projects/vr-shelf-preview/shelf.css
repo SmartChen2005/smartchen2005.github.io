@@ -125,7 +125,7 @@ body { margin: 0 }
   filter: var(--lamp-image, brightness(1));
   transition: filter 180ms ease;
 }
-.paint { --y: var(--red-level) }
+.paint, .toolbox { --y: var(--red-level) }
 .paint::after { display: none }
 .can-stack { display: block; position: absolute; inset: 0; pointer-events: none }
 .can-stack img { position: absolute; bottom: 0; width: 25%; height: 96% }
