@@ -21,24 +21,6 @@ body { margin: 0 }
   aspect-ratio: 1672 / 941;
   transform: translateX(-50%);
 }
-.floor {
-  position: absolute;
-  left: 50%;
-  width: 120vw;
-  transform: translateX(-50%);
-  top: 94%;
-  bottom: 0;
-  background: #b28e65;
-}
-.floor::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(to bottom, #4b331d38, transparent 45%), url('oak-floor.webp');
-  background-size: cover, 100% max(170px, 100%);
-  background-position: center top, center 62%;
-  background-repeat: no-repeat;
-}
 .rack { position: absolute; inset: 0; pointer-events: none }
 .board {
   position: absolute;
@@ -151,12 +133,7 @@ body { margin: 0 }
 .donut { --glow: #ffae54; --lamp-image: hue-rotate(-14deg) }
 .plant { z-index: 1 }
 .wheel { z-index: 3 }
-.wheel::after {
-  inset: auto 4% -2% 14%;
-  height: 6%;
-  background: radial-gradient(ellipse, #2f263468, #2f263428 53%, transparent 75%);
-  filter: blur(2px);
-}
+.white::after, .wheel::after, .plant::after { display: none }
 @media (prefers-reduced-motion: reduce) {
   .object img, .object::before { transition: none }
 }
@@ -186,6 +163,5 @@ a { color: #2345a3 }
 iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0 }
 @media (max-aspect-ratio: 1/1) {
   .scene { width: min(136vw, 177.68svh); left: 46%; bottom: 12svh }
-  .floor { bottom: -12svh }
   .object { min-width: 44px; min-height: 44px }
 }
