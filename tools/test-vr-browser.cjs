@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const origin = process.env.VR_PREVIEW_URL || 'http://127.0.0.1:4174';
 const output = process.env.VR_QA_OUTPUT;
-const route = '/projects/vr-for-skill-learning/';
+const route = '/projects/vr-for-skill-learning-archive/';
 const content = require('./vr-source/content.json');
 if (output) fs.mkdirSync(output, { recursive: true });
 
@@ -138,7 +138,7 @@ if (output) fs.mkdirSync(output, { recursive: true });
     await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'no-preference' });
     await page.goto(origin + '/projects/');
     await page.getByRole('link').filter({ hasText: 'VR for Skill Learning' }).click();
-    assert.equal(new URL(page.url()).pathname, route);
+    assert.equal(new URL(page.url()).pathname, '/projects/vr-for-skill-learning/');
     await page.goto(origin + '/projects/multiverse-all-star-battlefront/');
     assert.equal(await page.locator('header a[href="../"]').count(), 1, 'Sibling uses the same Projects navigation');
     const nojs = await browser.newContext({ javaScriptEnabled: false });

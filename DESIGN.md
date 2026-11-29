@@ -6,7 +6,7 @@ The English research study uses a white surface, black type, and grayscale game 
 
 ## Projects — VR and Battlefront covers (2026-11-16)
 
-VR for Skill Learning follows Figures of Speech and occupies its right-hand slot in the two-column grid. Its artwork is a connected paper map of the garage, auto parts store, forest camp, and graffiti wall. Four slices of the same ImageGen illustration meet at alternating folds. The map unfolds on entry, bends and tilts with a fine pointer, and settles open when the pointer leaves. Reduced motion and no JavaScript show the complete map at rest. The collection title names the native link, and the chapter emoji remain on the collection page.
+VR for Skill Learning follows Figures of Speech in the Projects grid. Its card shows a screenshot of the current shelf poster and links to the permanent project URL.
 
 Opening the VR collection from Projects uses the site's native cross-document transition. The destination reveals its first screen through two soft-edged optical openings that merge into a full view over 620ms. The destination selects the effect only for forward navigation from Projects, so direct links and history keep their usual behavior. Reduced motion or forced colors skip the optical animation.
 
@@ -120,15 +120,15 @@ All six shared-header routes (the Projects directory and five local project land
 
 `tools/project-header.mjs` owns the static markup; `dist/project-header.css` owns spacing, 13px Helvetica navigation, 56px link targets, responsive gutters and focus treatment. The Gallery mark has a 100×56px frame: trim only the source SVG's empty horizontal margins, center the complete 164px-wide image vertically and preserve every contour. Its visible width defines the gap, avoiding extra invisible link padding. Adjacent navigation items have equal 32px desktop gaps, reducing together to 12px on phones and 10px below 360px. Render the contour white on dark pages and black on light pages. Light pages map to their existing ink/focus variables, dark pages to their existing white/yellow variables. VR and Battlefront render the shared fragment directly; `tools/render-project-headers.mjs` synchronizes the directory, Music Station and Polaroid landing pages. Headers remain in normal flow except the existing Music Station overlay and Polaroid's desktop room composition; the phone room header flows above its title. The user explicitly rejects a solid or rectangular navigation backing on the room photograph. Keep the navigation transparent; use only soft, local text shadows and contour-shaped logo drop shadows to improve readability. Never reintroduce a header panel or a rectangular vignette. Internal document contents and exhibition view controls retain their contextual navigation.
 
-## VR equipment shelf preview
+## VR equipment shelf
 
-The independent preview at `/projects/vr-shelf-preview/` presents the shelf and its collection as a minimal two-dimensional composition on a continuous light backdrop. Each object balances recognizable materials with simplified forms and soft shading. Use a straight-on elevation with horizontal bases and no visible top planes. Shelf edges are level and equally spaced. Match the lower edge of each shelf object to its supporting board.
+The project at `/projects/vr-for-skill-learning/` presents the shelf and its collection as a minimal two-dimensional composition on a continuous light backdrop. Each object balances recognizable materials with simplified forms and soft shading. Use a straight-on elevation with horizontal bases and no visible top planes. Shelf edges are level and equally spaced. Match the lower edge of each shelf object to its supporting board.
 
 Use individual transparent cutouts. Keep lighting local to each lamp, with a separate halo that switches off while the body retains its own color. Pointer and keyboard feedback follows the silhouette. The shelf is scenery, lamps toggle, and other objects open their details.
 
 ## VR for Skill Learning — illustrated chapters (2026-11-12)
 
-Route: `/projects/vr-for-skill-learning/`. This ongoing collection contains Wheel Removal Training, Garage Ready, Pitch Together, and the TAG! concept presentation. The opening uses large Archivo type, system body type, and direct chapter links. Assignment links preview their cover palettes and setting labels. TAG! uses a compact concept section with a link to the hosted slide deck.
+Archived route: `/projects/vr-for-skill-learning-archive/`. This collection contains Wheel Removal Training, Garage Ready, Pitch Together, and the TAG! concept presentation. The opening uses large Archivo type, system body type, and direct chapter links. Assignment links preview their cover palettes and setting labels. TAG! uses a compact concept section with a link to the hosted slide deck.
 
 The route's `vr.css` owns type, diagrams, media and scrollbars. `vr-scenes.css` owns the chapter surfaces and locally sets the shared paper, ink, accent, rule, and wash variables. Home Garage pairs graphite and warm orange with a sectional door, perforated tool wall, steel workbench, tire and wrench. Auto Parts Store uses slate blue and amber with an illustrated aisle of stocked metal shelves, oil jugs, filters and tires. Forest Camp uses deep greens and amber with faceted pines, ridgelines, a tent and a fire.
 

@@ -284,47 +284,17 @@ html:has(.projects-directory)::-webkit-scrollbar-track { background: var(--proje
   padding: 0;
 }
 .vr-card-stage {
-  display: grid;
-  flex: 1;
-  place-items: center;
-  min-height: clamp(11.5rem, 19vw, 14rem);
-  padding: 18px clamp(10px, 2vw, 24px) 0;
-  perspective: 42rem;
+  overflow: hidden;
   pointer-events: none;
 }
-.vr-card-map {
-  position: relative;
-  width: min(100%, 33rem);
-  aspect-ratio: 1320 / 512;
-  transform-origin: 50% 65%;
+.vr-card-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-.vr-card-folds {
-  /* Each seam follows a crease in the artwork. */
-  --vr-seam-1: .28;
-  --vr-seam-2: .50;
-  --vr-seam-3: .744;
-  position: absolute;
-  inset: 0;
-  display: flex;
-}
-.vr-card-panel {
-  --vr-panel-start: 0;
-  --vr-panel-end: var(--vr-seam-1);
-  --vr-panel-width: calc(var(--vr-panel-end) - var(--vr-panel-start));
-  --vr-fold-side: 1;
-  --vr-fold-shade: .1;
-  flex: 0 0 calc(100% * var(--vr-panel-width));
-  background: url("assets/vr-folding-map.webp") no-repeat;
-  background-size: calc(100% / var(--vr-panel-width)) 100%;
-  background-position: calc(100% * var(--vr-panel-start) / (1 - var(--vr-panel-width))) center;
-}
-.vr-card-panel:nth-child(2) { --vr-panel-start: var(--vr-seam-1); --vr-panel-end: var(--vr-seam-2); }
-.vr-card-panel:nth-child(3) { --vr-panel-start: var(--vr-seam-2); --vr-panel-end: var(--vr-seam-3); }
-.vr-card-panel:nth-child(4) { --vr-panel-start: var(--vr-seam-3); --vr-panel-end: 1; }
-.vr-card-panel:nth-child(even) { --vr-fold-side: -1; --vr-fold-shade: .4; }
 #vr-card-title {
   margin: 0;
-  padding: 4px clamp(16px, 3vw, 26px) 21px;
+  padding: 14px clamp(16px, 3vw, 26px) 21px;
   font-size: clamp(1.375rem, 3vw, 2.25rem);
   font-weight: 600;
   line-height: 1.1;
@@ -332,33 +302,6 @@ html:has(.projects-directory)::-webkit-scrollbar-track { background: var(--proje
   text-align: center;
   text-wrap: balance;
   overflow-wrap: anywhere;
-}
-
-@property --vr-map-fold {
-  syntax: "<angle>";
-  inherits: true;
-  initial-value: 0deg;
-}
-@supports (scale: cos(1deg)) {
-  .vr-card-folds {
-    --vr-fold-angle: clamp(-6deg, calc(var(--vr-map-fold, 0deg) + var(--vr-map-curl, 0deg)), 56deg);
-    scale: cos(var(--vr-fold-angle)) 1;
-  }
-  .vr-card-panel {
-    --vr-panel-skew: atan(tan(calc(.46 * var(--vr-fold-angle))) * .25 / var(--vr-panel-width));
-    transform: skewY(calc(var(--vr-fold-side) * var(--vr-panel-skew)));
-    filter: brightness(calc(1 - var(--vr-fold-shade) * sin(var(--vr-fold-angle))));
-  }
-  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    .vr-card-stage.is-in-view .vr-card-folds {
-      animation: vr-map-unfold 1080ms cubic-bezier(.22,.73,.25,1);
-    }
-  }
-}
-@keyframes vr-map-unfold {
-  from { --vr-map-fold: 54deg; translate: 0 10%; }
-  70% { --vr-map-fold: -5deg; translate: 0 -2%; }
-  to { --vr-map-fold: 0deg; translate: 0 0; }
 }
 
 .projects-main .project-card--battlefront {

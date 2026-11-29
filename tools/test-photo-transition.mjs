@@ -236,7 +236,7 @@ assert(app.sources[2].inert, 'Back must preserve a host element that was already
 assert(app.sources.every(source => !source.hasAttribute('data-photo-source')));
 assert((await app.click()).prevented, 'A restored Projects page can enter the Gallery again');
 
-for (const route of ['', 'polaroid-of-yesterday/', 'world-sensing-music-station/', 'multiverse-all-star-battlefront/', 'vr-for-skill-learning/']) {
+for (const route of ['', 'polaroid-of-yesterday/', 'world-sensing-music-station/', 'multiverse-all-star-battlefront/', 'vr-for-skill-learning-archive/']) {
   const html = fs.readFileSync(new URL(`../dist/projects/${route}index.html`, import.meta.url), 'utf8');
   for (const asset of ['gallery-entry.css', 'gallery-entry.mjs']) {
     assert.equal(html.split(asset).length - 1, 1, `${route || 'Projects'} must include the shared ${asset} exactly once`);

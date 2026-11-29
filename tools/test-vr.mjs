@@ -4,7 +4,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
-const root = 'dist/projects/vr-for-skill-learning';
+const root = 'dist/projects/vr-for-skill-learning-archive';
 const source = JSON.parse(fs.readFileSync('tools/vr-source/content.json', 'utf8'));
 const html = fs.readFileSync(`${root}/index.html`, 'utf8');
 const data = fs.readFileSync(`${root}/interaction-data.mjs`, 'utf8');
@@ -53,9 +53,17 @@ const chapterIcons = [...html.matchAll(/class="chapter-icon" aria-hidden="true">
 assert.deepEqual(chapterIcons, [...source.assignments, source.concept].map(({ icon }) => icon));
 const card = projects.match(/<a class="directory-link" href="vr-for-skill-learning\/"[\s\S]*?<\/a>/)?.[0] ?? '';
 assert(card.includes('aria-labelledby="vr-card-title"') && card.includes(`<h2 id="vr-card-title">${source.title}</h2>`));
-assert(card.includes('class="vr-card-stage" data-project-effect="vr" aria-hidden="true"'));
-assert.equal((card.match(/class="vr-card-panel"/g) ?? []).length, 4, 'The map uses four connected folds');
-assert(fs.existsSync('dist/projects/assets/vr-folding-map.webp'), 'The local map artwork ships with the cover');
+assert(card.includes('assets/vr-shelf-screenshot.webp') && fs.existsSync('dist/projects/assets/vr-shelf-screenshot.webp'));
+const live = 'dist/projects/vr-for-skill-learning';
+const liveHtml = fs.readFileSync(path.join(live, 'index.html'), 'utf8');
+assert(liveHtml.includes('href="../vr-for-skill-learning-archive/"'));
+for (const record of source.assignments) {
+  assert(liveHtml.includes(`data-video="${record.video}" data-start="${record.start}"`));
+  assert(liveHtml.includes(`href="files/${record.pdf}"`));
+  assert.equal(createHash('sha256').update(fs.readFileSync(path.join(live, 'files', record.pdf))).digest('hex'),
+    assets.documents.find(document => document.file === record.pdf).sha256);
+}
+assert(liveHtml.includes(source.concept.presentation));
 for (const assignment of source.assignments) {
   const studyItems = assignment.steps ?? assignment.journey ?? [];
   for (const item of studyItems) {

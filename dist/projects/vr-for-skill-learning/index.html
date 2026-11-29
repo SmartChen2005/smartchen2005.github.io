@@ -1,144 +1,70 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page-cursor="native">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f6f2">
-  <meta name="description" content="Exploring how virtual reality can support practical skill learning through physical interaction, procedural guidance, and spatial exploration.">
-  <link rel="icon" type="image/x-icon" href="../../favicon.ico?rev=20261028-white">
+  <meta name="description" content="Four VR projects exploring how people practice real-world skills in a constructed world.">
+  <link rel="canonical" href="https://www.vegshark.com/projects/vr-for-skill-learning/">
   <title>VR for Skill Learning | Smart Chen</title>
-  <link rel="canonical" href="https://smartchen2005.github.io/projects/vr-for-skill-learning/">
-  <link rel="stylesheet" href="vr.css?v=stereo-entry">
-  <link rel="stylesheet" href="vr-scenes.css?v=3">
-  <link rel="stylesheet" href="../../project-header.css?v=20261027-aligned">
-  <link rel="stylesheet" href="../../gallery-entry.css?rev=20261024-shared-entry">
-  <script type="module" src="../../gallery-entry.mjs?rev=20261024-shared-entry"></script>
-  <link rel="stylesheet" href="../../site-cursor.css?rev=20261028-drag-axis">
-  <script type="module" src="../../site-cursor.mjs?rev=20261028-drag-axis"></script>
-  <script>
-    window.addEventListener('pagereveal', ({ viewTransition }) => {
-      const activation = window.navigation?.activation;
-      if (!viewTransition?.types || activation?.navigationType !== 'push' || !activation.from?.url) return;
-      if (!matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)').matches) return;
-
-      const from = new URL(activation.from.url);
-      const projects = new URL('../', location.href);
-      if (from.origin === projects.origin && [projects.pathname, projects.pathname + 'index.html'].includes(from.pathname)) {
-        viewTransition.types.add('vr-project-entry');
-      }
-    });
-  </script>
-  <script type="module" src="vr.mjs?v=chapter-scenes"></script>
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="stylesheet" href="shelf.css?v=front-posts">
+  <script defer src="shelf.mjs?v=public-shelf"></script>
+  <link rel="stylesheet" href="poster.css?v=public-shelf">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="project-header project-header--light" data-project-header>
-    <nav class="project-header__nav" aria-label="Primary navigation">
-      <a href="../../">VegShark.com</a>
-      <a href="../">Projects</a>
-      <a class="project-header__gallery" href="../../gallery/"><span class="project-header__gallery-mark" aria-hidden="true"><img src="../../gallery/assets/mobius-outline.svg" width="164" height="55" alt="" decoding="async"></span><span>The Gallery</span></a>
-    </nav>
-  </header>
-  <main id="main">
-    <section class="hero wrap" aria-labelledby="page-title">
-      <div class="hero-top utility"><span>VR / Interaction Design</span><span>2026 — Ongoing</span></div>
-      <div class="hero-composition"><h1 id="page-title"><span>VR for</span> <span>Skill Learning.</span></h1><p>Exploring how virtual reality can support practical skill learning through physical interaction, procedural guidance, and spatial exploration.</p></div>
-      <nav class="chapter-links" aria-label="Project chapters"><a data-theme="garage" href="#wheel-removal-training"><span class="chapter-icon" aria-hidden="true">🛞</span><span><strong>Wheel Removal Training</strong><small>Home Garage</small></span><span class="chapter-arrow" aria-hidden="true">↓</span></a><a data-theme="shop" href="#garage-ready"><span class="chapter-icon" aria-hidden="true">🛒</span><span><strong>Garage Ready</strong><small>Auto Parts Store</small></span><span class="chapter-arrow" aria-hidden="true">↓</span></a><a data-theme="camp" href="#pitch-together"><span class="chapter-icon" aria-hidden="true">⛺</span><span><strong>Pitch Together</strong><small>Forest Camp</small></span><span class="chapter-arrow" aria-hidden="true">↓</span></a><a data-theme="tag" href="#tag"><span class="chapter-icon" aria-hidden="true">🎨</span><span><strong>TAG!</strong><small>Concept Presentation</small></span><span class="chapter-arrow" aria-hidden="true">↓</span></a></nav>
-    </section>
-    <section class="assignment" data-theme="garage" id="wheel-removal-training" aria-labelledby="wheel-removal-training-title"><div class="wrap">
-    <div class="scene-cover">
-    <div class="scene-copy"><p class="scene-setting">A1 <span aria-hidden="true">·</span> Home Garage</p><h2 id="wheel-removal-training-title">Wheel Removal Training</h2><p class="scene-topic">Procedural Task Training</p></div>
-    <div class="scene-art" aria-hidden="true"><span class="garage-door"></span><span class="garage-pegboard"></span><span class="garage-bench"></span><span class="scene-prop prop-tire">🛞</span><span class="scene-prop prop-wrench">🔧</span></div>
-  </div>
-    <div class="study procedure" data-procedure data-step="0">
-    <div class="study-top"><h3>One action leads to the next.</h3></div>
-    <div class="study-stage"><div class="study-visual"><div class="diagram-figure"><svg viewBox="0 0 840 520" aria-hidden="true" class="wheel-diagram">
-  <defs><pattern id="wheel-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" class="drawing-grid"/></pattern></defs>
-  <rect x="20" y="30" width="800" height="450" fill="url(#wheel-grid)"/>
-  <path class="drawing-ground" d="M30 440H810"/>
-  <g class="vehicle-lift">
-    <path class="vehicle-frame" d="M40 235V185L150 167L197 104H401L460 171H492V350H453M167 350H40V235M165 290A145 145 0 0 1 455 290M206 112L171 163H435L391 112ZM315 113V160M62 209H136M462 207H483M48 330H167"/>
-    <path class="suspension" d="M310 180V238M280 197H340M283 209H337M286 222H334"/>
-    <g class="brake-hub"><circle cx="310" cy="290" r="83"/><circle cx="310" cy="290" r="66"/><circle cx="310" cy="290" r="22"/><circle cx="310" cy="231" r="5"/><circle cx="366.11233446141404" cy="271.7679973318781" r="5"/><circle cx="344.6793298852559" cy="337.7320026681219" r="5"/><circle cx="275.3206701147441" cy="337.7320026681219" r="5"/><circle cx="253.88766553858594" cy="271.76799733187806" r="5"/></g>
-  </g>
-  <g class="rack"><path d="M612 294V437H802V294M606 437H808M625 418H790M637 418V440M777 418V440"/><path class="rack-slot" d="M656 418L671 365H751L766 418"/></g>
-  <path class="wheel-route" d="M410 278C505 218 592 219 680 287" pathLength="1"/>
-  <g class="wheel">
-    <circle class="tire" cx="310" cy="290" r="138"/><circle class="tread" cx="310" cy="290" r="128"/><circle class="rim" cx="310" cy="290" r="108"/>
-    <path class="spoke" d="M303 268.76L300 195.6L320 195.6L317 268.76Z"/><path class="spoke" d="M323.20044040610907 283.4364790394761L389.7797351382625 260.828795731005L409.7797351382625 260.828795731005L337.20044040610907 283.4364790394761Z"/><path class="spoke" d="M315.4845587586921 307.1835209605239L355.4869278164095 366.37120426899503L375.4869278164095 366.37120426899503L329.4845587586921 307.1835209605239Z"/><path class="spoke" d="M290.5154412413079 307.1835209605239L244.5130721835905 366.37120426899503L264.5130721835905 366.37120426899503L304.5154412413079 307.1835209605239Z"/><path class="spoke" d="M282.79955959389093 283.4364790394761L210.2202648617375 260.8287957310049L230.2202648617375 260.8287957310049L296.79955959389093 283.4364790394761Z"/>
-    <circle class="hub" cx="310" cy="290" r="31"/>
-    <path class="star" d="M310 231L344.6793298852559 337.7320026681219L253.88766553858594 271.76799733187806L366.11233446141404 271.7679973318781L275.3206701147441 337.7320026681219Z" pathLength="1"/>
-    <g class="lug" data-lug="0"><circle class="nut-halo" cx="310" cy="231" r="17"/><path class="nut" d="M319 231L314.5 238.79422863405995L305.5 238.79422863405995L301 231L305.5 223.20577136594005L314.5 223.20577136594005Z"/><circle class="socket" cx="310" cy="231" r="4"/></g><g class="lug" data-lug="1"><circle class="nut-halo" cx="366.11233446141404" cy="271.7679973318781" r="17"/><path class="nut" d="M375.11233446141404 271.7679973318781L370.61233446141404 279.56222596593807L361.61233446141404 279.56222596593807L357.11233446141404 271.7679973318781L361.61233446141404 263.9737686978182L370.61233446141404 263.9737686978182Z"/><circle class="socket" cx="366.11233446141404" cy="271.7679973318781" r="4"/></g><g class="lug" data-lug="2"><circle class="nut-halo" cx="344.6793298852559" cy="337.7320026681219" r="17"/><path class="nut" d="M353.6793298852559 337.7320026681219L349.1793298852559 345.5262313021818L340.1793298852559 345.5262313021818L335.6793298852559 337.7320026681219L340.1793298852559 329.93777403406193L349.1793298852559 329.93777403406193Z"/><circle class="socket" cx="344.6793298852559" cy="337.7320026681219" r="4"/></g><g class="lug" data-lug="3"><circle class="nut-halo" cx="275.3206701147441" cy="337.7320026681219" r="17"/><path class="nut" d="M284.3206701147441 337.7320026681219L279.8206701147441 345.5262313021818L270.8206701147441 345.5262313021818L266.3206701147441 337.7320026681219L270.8206701147441 329.93777403406193L279.8206701147441 329.93777403406193Z"/><circle class="socket" cx="275.3206701147441" cy="337.7320026681219" r="4"/></g><g class="lug" data-lug="4"><circle class="nut-halo" cx="253.88766553858594" cy="271.76799733187806" r="17"/><path class="nut" d="M262.8876655385859 271.76799733187806L258.38766553858596 279.562225965938L249.38766553858594 279.562225965938L244.88766553858594 271.76799733187806L249.38766553858594 263.9737686978181L258.38766553858596 263.9737686978181Z"/><circle class="socket" cx="253.88766553858594" cy="271.76799733187806" r="4"/></g>
-  </g>
-  <path class="jack-target" d="M109 438H181M117 433L145 350L174 433M130 350H160"/>
-  <g class="jack-position"><path class="jack-base" d="M105 436H185L181 427H109Z"/><path class="jack-saddle" d="M132 348H158V355H132Z"/><path class="jack-arms" d="M115 427L174 352M176 427L116 352M115 390H176"/><circle class="jack-pivot" cx="145" cy="390" r="5"/><path class="jack-handle" d="M178 414L219 378L244 378"/></g>
-  <g class="wrench"><path class="wrench-body" d="M0 -10H47L65 3V24H38L34 65H13L17 14H0Z"/><path class="wrench-metal" d="M-15 -7H2V7H-15ZM35 65H11V78H35Z"/><path class="wrench-trigger" d="M35 25H44V44H33"/><path class="wrench-detail" d="M12 -2H39M21 52H30"/></g>
-  <g class="technical-labels"><text x="40" y="60">DIRECT INTERACTION / FOUR ACTIONS</text><text x="615" y="469">WHEEL RACK</text><text x="42" y="469">JACK PLACEMENT TARGET</text><path d="M142 455V441M703 455V441"/><text x="565" y="100">ALIGN</text><text x="565" y="123">LOOSEN</text><text x="565" y="146">LIFT</text><text x="565" y="169">STORE</text><path d="M546 86V173"/></g>
-</svg><span class="utility diagram-label">Interaction study / Sequence, tools &amp; feedback</span></div><div class="study-progress" aria-hidden="true"><span></span></div><p class="study-caption" id="procedure-caption" aria-live="off">Position the jack</p></div>
-    <div class="story-stops" role="group" aria-label="Explore the wheel removal sequence"><div class="story-stop" data-scroll-stop><button type="button" disabled data-step-button="0" aria-pressed="true" aria-controls="procedure-caption"><span class="step-index">01</span><span>Position the jack</span><span class="step-arrow" aria-hidden="true"><svg class="site-arrow" data-site-arrow="north-east" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 12 12" aria-hidden="true" focusable="false" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none;fill:none;stroke:currentColor;stroke-width:1.15"><path d="M2.5 9.5 9.5 2.5M3 2.5h6.5V9"/></svg></span></button><p>Align the jack with its highlighted target beneath the car, keeping the base grounded.</p></div><div class="story-stop" data-scroll-stop><button type="button" disabled data-step-button="1" aria-pressed="false" aria-controls="procedure-caption"><span class="step-index">02</span><span>Loosen the five lug nuts</span><span class="step-arrow" aria-hidden="true"><svg class="site-arrow" data-site-arrow="north-east" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 12 12" aria-hidden="true" focusable="false" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none;fill:none;stroke:currentColor;stroke-width:1.15"><path d="M2.5 9.5 9.5 2.5M3 2.5h6.5V9"/></svg></span></button><p>Slightly loosen every nut while the wheel is on the ground. The green highlight suggests the next nut in a star pattern.</p></div><div class="story-stop" data-scroll-stop><button type="button" disabled data-step-button="2" aria-pressed="false" aria-controls="procedure-caption"><span class="step-index">03</span><span>Raise the vehicle</span><span class="step-arrow" aria-hidden="true"><svg class="site-arrow" data-site-arrow="north-east" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 12 12" aria-hidden="true" focusable="false" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none;fill:none;stroke:currentColor;stroke-width:1.15"><path d="M2.5 9.5 9.5 2.5M3 2.5h6.5V9"/></svg></span></button><p>Pump the jack handle to lift the vehicle. This step unlocks after all five nuts have been loosened.</p></div><div class="story-stop" data-scroll-stop><button type="button" disabled data-step-button="3" aria-pressed="false" aria-controls="procedure-caption"><span class="step-index">04</span><span>Remove and store the wheel</span><span class="step-arrow" aria-hidden="true"><svg class="site-arrow" data-site-arrow="north-east" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 12 12" aria-hidden="true" focusable="false" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none;fill:none;stroke:currentColor;stroke-width:1.15"><path d="M2.5 9.5 9.5 2.5M3 2.5h6.5V9"/></svg></span></button><p>Fully remove the nuts, pull off the wheel, and secure it in the designated rack to complete training.</p></div></div></div>
-  </div>
-    <p class="description">A VR procedural training experience that teaches the sequence of removing a vehicle wheel through direct interaction with tools, guided actions, and immediate feedback.</p>
-    <div class="project-body"><div class="project-media"><figure class="video"><iframe width="960" height="540" src="https://www.youtube-nocookie.com/embed/oPTZlXH334Q?start=17&amp;rel=0" title="Wheel Removal Training — demonstration" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe><figcaption><span class="utility">01 / Project demonstration</span><a href="https://www.youtube.com/watch?v=oPTZlXH334Q&amp;t=17s" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true"><svg class="site-arrow" data-site-arrow="north-east" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 12 12" aria-hidden="true" focusable="false" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none;fill:none;stroke:currentColor;stroke-width:1.15"><path d="M2.5 9.5 9.5 2.5M3 2.5h6.5V9"/></svg></span></a></figcaption></figure>
-    </div><aside class="project-notes"><div class="focus-note"><p class="utility">The learning focus</p><h3>Learning a sequence</h3><p>Wall-mounted instructions and object highlights guide each action. Step gates keep the procedure in order; corrective messages explain what to do next while preserving valid progress.</p></div>
-    <a class="document-link" href="files/A1_VR_Wheel_Removal_Training.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M3 1H21L29 9V39H3ZM21 1V10H29M9 20H23M9 26H23M9 32H18"/></svg><span><span class="utility">A1 / Design document</span><span>Read the original <span aria-hidden="true"><svg class="site-arrow" data-site-arrow="north-east" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 12 12" aria-hidden="true" focusable="false" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none;fill:none;stroke:currentColor;stroke-width:1.15"><path d="M2.5 9.5 9.5 2.5M3 2.5h6.5V9"/></svg></span></span><small>PDF · 2 pages · opens in a new tab</small></span></a>
-    <details><summary>Guidance through interaction</summary><p>Snap targets reduce placement precision, while the wrench still requires socket alignment. The next suggested lug nut glows green in a star pattern; the remaining nuts glow blue. After 18 seconds without progress, required highlights become brighter and pulse faster.</p></details></aside></div>
-  </div></section>
-<section class="assignment" data-theme="shop" id="garage-ready" aria-labelledby="garage-ready-title"><div class="wrap">
-    <div class="scene-cover">
-    <div class="scene-copy"><p class="scene-setting">A2 <span aria-hidden="true">·</span> Auto Parts Store</p><h2 id="garage-ready-title">Garage Ready</h2><p class="scene-topic">Spatial Navigation, Teleportation and Scene Switching</p></div>
-    <div class="scene-art" aria-hidden="true"><img class="shop-interior" src="assets/auto-parts-store.webp" alt="" loading="lazy" decoding="async"><span class="scene-prop prop-cart">🛒</span><span class="scene-prop prop-toolbox">🧰</span></div>
-  </div>
-    <div class="study navigation-study" data-navigation data-space="garage">
-    <div class="study-top"><h3>Two spaces. One preparation loop.</h3></div>
-    <div class="study-stage"><div class="study-visual"><div class="diagram-figure"><svg viewBox="0 0 840 520" aria-hidden="true" class="space-diagram">
-  <defs><pattern id="map-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" class="drawing-grid"/></pattern></defs>
-  <g class="map-garage"><path class="room-fill" d="M24 84H364V243H348V300H364V438H24Z"/><path class="room-outline" d="M364 243V84H24V438H364V300"/>
-    <rect x="32" y="92" width="324" height="338" fill="url(#map-grid)"/>
-    <g class="workbench"><path d="M90 116H279V169H90ZM102 169V185M267 169V185"/><path class="tool-drawing" d="M131 135L151 155M127 128L134 128L139 135L133 141L125 136ZM188 126V156M180 126H196M233 129L214 151M211 154L218 159"/></g>
-    <g class="storage"><path d="M45 214H128V290H45ZM45 239H128M45 265H128"/><path d="M70 226H103M70 252H103M70 278H103"/></g>
-    <g class="arrivals"><path d="M97 322H258V374H97ZM108 374V390M247 374V390"/><path class="snap-zone" d="M117 332H155V363H117ZM168 332H205V363H168ZM218 332H245V363H218Z"/></g>
-    <g class="task-board"><path d="M294 110H341V180H294Z"/><path d="M303 127L307 131L314 122M303 145L307 149L314 140M303 163L307 167L314 158M321 127H331M321 145H331M321 163H331"/></g>
-    <text class="floor-label" x="90" y="105">WORKBENCH</text><text class="floor-label" x="45" y="204">STORAGE</text><text class="floor-label" x="97" y="410">ARRIVALS TABLE</text>
-  </g>
-  <g class="map-store"><path class="room-fill" d="M479 84H816V438H479V300H496V243H479Z"/><path class="room-outline" d="M479 243V84H816V438H479V300"/>
-    <rect x="487" y="92" width="321" height="338" fill="url(#map-grid)"/>
-    <g class="department" data-department="0"><rect x="507" y="119" width="107" height="52"/><path d="M507 132H614M525 142V161M546 142V161M569 142V161M593 142V161"/><text x="510" y="112">01</text></g><g class="department" data-department="1"><rect x="681" y="119" width="107" height="52"/><path d="M681 132H788M699 142V161M720 142V161M743 142V161M767 142V161"/><text x="684" y="112">02</text></g><g class="department" data-department="2"><rect x="507" y="202" width="107" height="52"/><path d="M507 215H614M525 225V244M546 225V244M569 225V244M593 225V244"/><text x="510" y="195">03</text></g><g class="department" data-department="3"><rect x="681" y="202" width="107" height="52"/><path d="M681 215H788M699 225V244M720 225V244M743 225V244M767 225V244"/><text x="684" y="195">04</text></g><g class="department" data-department="4"><rect x="507" y="285" width="107" height="52"/><path d="M507 298H614M525 308V327M546 308V327M569 308V327M593 308V327"/><text x="510" y="278">05</text></g><g class="department" data-department="5"><rect x="681" y="285" width="107" height="52"/><path d="M681 298H788M699 308V327M720 308V327M743 308V327M767 308V327"/><text x="684" y="278">06</text></g>
-    <g class="directory-board"><path d="M674 377H784V415H674Z"/><path d="M683 386H713M683 395H727M742 386H772M742 395H772"/></g><text class="floor-label" x="674" y="430">DIRECTORY</text>
-  </g>
-  <path class="connection" d="M190 347H415V272H645V191"/><path class="travel-path" d="M190 347H415V272H645V191" pathLength="1"/>
-  <path class="reuse-path" d="M130 253H174V185H217" pathLength="1"/>
-  <g class="location"><circle class="location-ring" cx="190" cy="347" r="19"/><circle class="location-core" cx="190" cy="347" r="7"/><path d="M179 357Q190 365 201 357"/></g>
-  <g class="supply-crate"><path d="M-12 -10H12V12H-12ZM-12 -10L0 -16L12 -10M0 -16V6M-12 -10L0 -4L12 -10"/></g>
-  <g class="ready-tool"><path d="M189 127L207 148M188 126L182 127L179 135L187 142L194 137M203 145L210 151"/></g>
-  <g class="technical-labels"><text x="24" y="56">HOME GARAGE</text><text x="479" y="56">AUTO PARTS STORE</text><text x="24" y="482">STORE PURCHASES / REUSE TOOLS</text><text x="479" y="482">SIX SIGNED DEPARTMENTS</text><path d="M411 76V44M403 55L411 44L419 55"/><text x="406" y="33">N</text></g>
-</svg><span class="utility diagram-label">Interaction study / Linked scenes &amp; persistent inventory</span></div><div class="study-progress" aria-hidden="true"><span></span></div><p class="study-caption" id="space-caption" aria-live="off">Find what's missing</p></div>
-    <div class="story-stops" role="group" aria-label="Explore the preparation loop"><div class="story-stop" data-scroll-stop><button type="button" disabled data-journey-button="0" aria-pressed="true" aria-controls="space-caption"><span class="step-index">01</span><span>Find what's missing</span><span class="step-arrow" aria-hidden="true"><svg class="site-arrow" data-site-arrow="north-east" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 12 12" aria-hidden="true" focusable="false" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none;fill:none;stroke:currentColor;stroke-width:1.15"><path d="M2.5 9.5 9.5 2.5M3 2.5h6.5V9"/></svg></span></button><span class="utility scene-name">Home Garage</span><p>Start at the Home Garage task board. Tire care, wiper care, and oil service preparation each call for different supplies and reusable tools.</p></div><div class="story-stop" data-scroll-stop><button type="button" disabled data-journey-button="1" aria-pressed="false" aria-controls="space-caption"><span class="step-index">02</span><span>Collect the supplies</span><span class="step-arrow" aria-hidden="true"><svg class="site-arrow" data-site-arrow="north-east" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 12 12" aria-hidden="true" focusable="false" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none;fill:none;stroke:currentColor;stroke-width:1.15"><path d="M2.5 9.5 9.5 2.5M3 2.5h6.5V9"/></svg></span></button><span class="utility scene-name">Auto Parts Store</span><p>Travel to the Auto Parts Store. Use six signed departments, the directory, and the left-hand map and checklist to locate the missing supplies.</p></div><div class="story-stop" data-scroll-stop><button type="button" disabled data-journey-button="2" aria-pressed="false" aria-controls="space-caption"><span class="step-index">03</span><span>Store, retrieve, prepare</span><span class="step-arrow" aria-hidden="true"><svg class="site-arrow" data-site-arrow="north-east" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 12 12" aria-hidden="true" focusable="false" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none;fill:none;stroke:currentColor;stroke-width:1.15"><path d="M2.5 9.5 9.5 2.5M3 2.5h6.5V9"/></svg></span></button><span class="utility scene-name">Home Garage</span><p>Return to the Home Garage. Store new purchases, retrieve saved tools, and bring reusable tools to the workbench before confirming readiness.</p></div></div></div>
-  </div>
-    <p class="description">A VR learning experience where users navigate between a home garage and an auto parts store, locate supplies, organize equipment, and reuse tools across multiple preparation tasks.</p>
-    <div class="project-body"><div class="project-media"><figure class="video"><iframe width="960" height="540" src="https://www.youtube-nocookie.com/embed/BIA2i71Cy2g?start=11&amp;rel=0" title="Garage Ready — demonstration" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe><figcaption><span class="utility">02 / Project demonstration</span><a href="https://www.youtube.com/watch?v=BIA2i71Cy2g&amp;t=11s" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true"><svg class="site-arrow" data-site-arrow="north-east" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 12 12" aria-hidden="true" focusable="false" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none;fill:none;stroke:currentColor;stroke-width:1.15"><path d="M2.5 9.5 9.5 2.5M3 2.5h6.5V9"/></svg></span></a></figcaption></figure>
-    </div><aside class="project-notes"><div class="focus-note"><p class="utility">The learning focus</p><h3>Learning across spaces</h3><p>Three tasks cover tire care, wiper care, and oil service preparation. Inventory and storage locations persist between scenes during the session, so earlier purchases can become tools for later tasks.</p></div>
-    <a class="document-link" href="files/A2_Design_Document.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M3 1H21L29 9V39H3ZM21 1V10H29M9 20H23M9 26H23M9 32H18"/></svg><span><span class="utility">A2 / Design document</span><span>Read the original <span aria-hidden="true"><svg class="site-arrow" data-site-arrow="north-east" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 12 12" aria-hidden="true" focusable="false" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none;fill:none;stroke:currentColor;stroke-width:1.15"><path d="M2.5 9.5 9.5 2.5M3 2.5h6.5V9"/></svg></span></span><small>PDF · 1 page · opens in a new tab</small></span></a>
-    <details><summary>Movement and wayfinding</summary><p>Teleportation, continuous movement, and 45-degree snap turning are available together. Overhead signs, a store directory, north-up maps, and a left-hand checklist support wayfinding. Labeled exit doors switch scenes with a fade and a short arrival sound. Headset comfort still needs evaluation.</p></details></aside></div>
-  </div></section>
-<section class="assignment" data-theme="camp" id="pitch-together" aria-labelledby="pitch-together-title"><div class="wrap">
-    <div class="scene-cover">
-    <div class="scene-copy"><p class="scene-setting">A3 <span aria-hidden="true">·</span> Forest Camp</p><h2 id="pitch-together-title">Pitch Together</h2><p class="scene-topic">Multiuser Design</p></div>
-    <div class="scene-art" aria-hidden="true"><span class="camp-moon"></span><span class="camp-ridge"></span><span class="camp-ground"></span><span class="camp-pine" style="--x:1%;--width:16%;--height:86%"></span><span class="camp-pine" style="--x:10%;--width:11%;--height:61%"></span><span class="camp-pine" style="--x:18%;--width:10%;--height:55%"></span><span class="camp-pine" style="--x:27%;--width:11%;--height:59%"></span><span class="camp-pine" style="--x:68%;--width:14%;--height:61%"></span><span class="camp-pine" style="--x:78%;--width:16%;--height:78%"></span><span class="camp-pine" style="--x:89%;--width:16%;--height:94%"></span><span class="camp-pine" style="--x:96%;--width:13%;--height:77%"></span><span class="camp-glow"></span><span class="scene-prop prop-tent">⛺</span><span class="scene-prop prop-tree">🌲</span><span class="scene-prop prop-fire">🔥</span></div>
-  </div>
-    <p class="description">A two-player VR lesson in pitching a tent in a forest clearing. Either player can place the tent body. Each then assembles a pole, helps raise the frame, secures their side, and completes a final inspection.</p>
-    <div class="project-body"><div class="project-media"><figure class="video"><iframe width="960" height="540" src="https://www.youtube-nocookie.com/embed/dZAPvBlLmd4?start=0&amp;rel=0" title="Pitch Together — demonstration" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe><figcaption><span class="utility">03 / Project demonstration</span><a href="https://www.youtube.com/watch?v=dZAPvBlLmd4&amp;t=0s" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true"><svg class="site-arrow" data-site-arrow="north-east" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 12 12" aria-hidden="true" focusable="false" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none;fill:none;stroke:currentColor;stroke-width:1.15"><path d="M2.5 9.5 9.5 2.5M3 2.5h6.5V9"/></svg></span></a></figcaption></figure>
-    </div><aside class="project-notes"><div class="focus-note"><p class="utility">The learning focus</p><h3>Learning to coordinate</h3><p>Tracked head and hand movements make a partner’s gestures visible. A shared progress board, matching part markings, placement cues, and a Signal partner control help the pair agree on what to do next.</p></div>
-    <a class="document-link" href="files/Pitch_Together_Design_Document.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M3 1H21L29 9V39H3ZM21 1V10H29M9 20H23M9 26H23M9 32H18"/></svg><span><span class="utility">A3 / Design document</span><span>Read the original <span aria-hidden="true"><svg class="site-arrow" data-site-arrow="north-east" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 12 12" aria-hidden="true" focusable="false" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none;fill:none;stroke:currentColor;stroke-width:1.15"><path d="M2.5 9.5 9.5 2.5M3 2.5h6.5V9"/></svg></span></span><small>PDF · 2 pages · opens in a new tab</small></span></a>
-    <details><summary>Networking and shared state</summary><p>One player hosts a two-player session over the local network. The host validates task order and grants each object to the first valid grab request. Player poses, object state, and progress stay synchronized. A late joiner receives the current state. If a client leaves, held objects reset and completed progress remains. The session ends when the host leaves.</p></details></aside></div>
-  </div></section>
-    <section class="assignment concept-chapter" data-theme="tag" id="tag" aria-labelledby="tag-title"><div class="wrap">
-      <div class="concept-panel">
-        <div><p class="scene-setting">Concept Presentation</p><h2 id="tag-title">TAG!</h2><p>Learn the art of graffiti in VR through recorded gestures.</p></div>
-        <a class="concept-link" href="https://slides.vegshark.com/vr-graffiti/">Open concept presentation <span aria-hidden="true"><svg class="site-arrow" data-site-arrow="north-east" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 12 12" aria-hidden="true" focusable="false" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none;fill:none;stroke:currentColor;stroke-width:1.15"><path d="M2.5 9.5 9.5 2.5M3 2.5h6.5V9"/></svg></span></a>
+  <main id="main" class="room" aria-label="VR collection shelf">
+    <div class="cloudscape" aria-hidden="true">
+      <img class="cloud" src="cloud-solid.webp" alt="" draggable="false">
+    </div>
+    <div class="scene">
+      <div class="rack" aria-hidden="true">
+        <i class="brace"></i>
+        <i class="board green"></i><i class="board blue"></i>
+        <i class="board yellow"></i><i class="board red"></i>
+        <i class="post left"></i><i class="post right"></i>
       </div>
-    </div></section>
-    <section class="closing wrap" aria-labelledby="closing-title"><h2 id="closing-title">A sequence to follow. A space to remember. A task to share.</h2><div><p>These projects explore procedural guidance, spatial familiarity, and coordination with a partner. The collection will grow as new assignments explore other skills and interaction systems. Learning benefits remain design goals.</p><a class="return-link" href="../">All projects <span aria-hidden="true"><svg class="site-arrow" data-site-arrow="north-east" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 12 12" aria-hidden="true" focusable="false" style="display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex:none;fill:none;stroke:currentColor;stroke-width:1.15"><path d="M2.5 9.5 9.5 2.5M3 2.5h6.5V9"/></svg></span></a></div></section>
+      <button type="button" class="object white" data-lamp aria-pressed="true" aria-label="White floor lamp" style="--x:24.9%;--y:95%;--w:6.5%;--h:49.7%"><img src="objects/white.webp?v=side-elevation" alt="" draggable="false"></button>
+      <button type="button" class="object mushroom" data-lamp aria-pressed="true" aria-label="Orange mushroom lamp" style="--x:36.4%;--y:51.3%;--w:7.3%;--h:10.8%"><img src="objects/mushroom.webp" alt="" draggable="false"></button>
+      <button type="button" class="object tent" data-open="tent" aria-haspopup="dialog" aria-controls="tent" aria-label="Pitch Together" style="--x:53.5%;--y:51.3%;--w:12.75%;--h:11.9%"><img src="objects/tent.webp" alt="" draggable="false"></button>
+      <button type="button" class="object donut" data-lamp aria-pressed="true" aria-label="Orange donut lamp" style="--x:65.1%;--y:63.9%;--w:6.25%;--h:9.85%"><img src="objects/donut.webp" alt="" draggable="false"></button>
+      <button type="button" class="object quest" data-open="quest" aria-haspopup="dialog" aria-controls="quest" aria-label="Meta Quest 3" style="--x:49.1%;--y:76.5%;--w:12.24%;--h:9.63%"><img src="objects/quest.webp?v=soft-shading" alt="" draggable="false"></button>
+      <button type="button" class="object paint" data-open="paint" aria-haspopup="dialog" aria-controls="paint" aria-label="TAG! — Graffiti spray cans" style="--x:34.5%;--w:7.1%;--h:10%"><span class="can-stack" aria-hidden="true"><img src="objects/can-3.webp?v=minimal-2d" alt="" draggable="false"><img src="objects/can-11.webp?v=minimal-2d" alt="" draggable="false"><img src="objects/can-24.webp?v=minimal-2d" alt="" draggable="false"></span></button>
+      <button type="button" class="object toolbox" data-open="toolbox" aria-haspopup="dialog" aria-controls="toolbox" aria-label="Garage Ready" style="--x:50%;--w:15%;--h:11.5%"><img src="objects/toolbox.webp" alt="" draggable="false"></button>
+      <button type="button" class="object wheel" data-open="wheel" aria-haspopup="dialog" aria-controls="wheel" aria-label="Wheel Removal Training" style="--x:73.4%;--y:95%;--w:12.0%;--h:22%"><img src="objects/wheel.webp?v=minimal-2d" alt="" draggable="false"></button>
+      <button type="button" class="object plant" data-open="plant" aria-haspopup="dialog" aria-controls="plant" aria-label="Broadleaf plant" style="--x:80.0%;--y:95%;--w:18.7%;--h:57%"><img src="objects/plant.webp?v=side-elevation" alt="" draggable="false"></button>
+    </div>
+    <div class="poster-text">
+      <h1 class="poster-0" lang="zh-CN">构建的世界</h1>
+      <p class="poster-1">A CONSTRUCTED
+WORLD</p>
+      <p class="poster-2">VR FOR
+SKILL
+LEARNING</p>
+      <p class="poster-3 poster-script"><img src="scafolding.png" alt="Scafolding"></p>
+      <p class="poster-4">Select an object to explore</p>
+      <p class="poster-5" lang="zh-CN">虚拟</p>
+    </div>
+    <a class="poster-archive" href="../vr-for-skill-learning-archive/">Original project archive</a>
   </main>
-  <footer class="footer wrap"><a href="../../">Smart Chen</a><span>VR for Skill Learning</span><a href="#main">Back to top ↑</a></footer>
+  <dialog id="quest" aria-labelledby="quest-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="quest-title">Meta Quest 3</h2><p>The headset and its two controllers.</p><p><a href="../vr-for-skill-learning-archive/">Explore VR for Skill Learning</a></p></dialog>
+  <dialog id="paint" aria-labelledby="paint-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="paint-title">TAG! — Graffiti spray cans</h2><p>Learn the art of graffiti in VR through recorded gestures.</p><p><a href="https://slides.vegshark.com/vr-graffiti/">Open the concept presentation</a></p></dialog>
+  <dialog id="toolbox" aria-labelledby="toolbox-title">
+    <form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form>
+    <h2 id="toolbox-title">Garage Ready</h2>
+    <p>A VR learning experience where users navigate between a home garage and an auto parts store, locate supplies, organize equipment, and reuse tools across multiple preparation tasks.</p>
+    <p>Three tasks cover tire care, wiper care, and oil service preparation. Inventory and storage locations persist between scenes during the session, so earlier purchases can become tools for later tasks.</p>
+    <button class="play" type="button" data-video="BIA2i71Cy2g" data-start="11">Play demonstration</button>
+    <p class="links"><a href="https://www.youtube.com/watch?v=BIA2i71Cy2g&amp;t=11s">Watch on YouTube</a><a href="files/A2_Design_Document.pdf">Open original PDF</a></p>
+  </dialog>
+  <dialog id="wheel" aria-labelledby="wheel-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="wheel-title">Wheel Removal Training</h2><p>A VR procedural training experience that teaches the sequence of removing a vehicle wheel through direct interaction with tools, guided actions, and immediate feedback.</p><p>Wall-mounted instructions and object highlights guide each action. Step gates keep the procedure in order; corrective messages explain what to do next while preserving valid progress.</p><button class="play" type="button" data-video="oPTZlXH334Q" data-start="17">Play demonstration</button><p class="links"><a href="https://www.youtube.com/watch?v=oPTZlXH334Q&amp;t=17s">Watch on YouTube</a><a href="files/A1_VR_Wheel_Removal_Training.pdf">Open original PDF</a></p></dialog>
+  <dialog id="tent" aria-labelledby="tent-title">
+    <form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form>
+    <h2 id="tent-title">Pitch Together</h2>
+    <p>A two-player VR lesson in pitching a tent in a forest clearing. Either player can place the tent body. Each then assembles a pole, helps raise the frame, secures their side, and completes a final inspection.</p>
+    <p>Tracked head and hand movements make a partner’s gestures visible. A shared progress board, matching part markings, placement cues, and a Signal partner control help the pair agree on what to do next.</p>
+    <button class="play" type="button" data-video="dZAPvBlLmd4" data-start="0">Play demonstration</button>
+    <p class="links"><a href="https://www.youtube.com/watch?v=dZAPvBlLmd4">Watch on YouTube</a><a href="files/Pitch_Together_Design_Document.pdf">Open original PDF</a></p>
+  </dialog>
+  <dialog id="plant" aria-labelledby="plant-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="plant-title">Broadleaf plant</h2><p>Dark green leaves with pale stripes rise from a white pot behind the wheel.</p></dialog>
 </body>
 </html>
