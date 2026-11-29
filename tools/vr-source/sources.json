@@ -1,27 +1,26 @@
 {
-  "imported": "2026-10-19",
+  "imported": "2026-11-29",
   "documents": [
     {
       "file": "A1_VR_Wheel_Removal_Training.pdf",
-      "source": "User-supplied PDF in Downloads",
+      "source": "User-supplied Wheel_Removal_Training_Design_Document.pdf",
       "pages": 2,
-      "bytes": 77441,
-      "sha256": "eebcadc5a6dd80b5a29f4109b7a8c6b468493d59acc36df90039886153d0e94d"
+      "bytes": 119652,
+      "sha256": "fca8391aab341449babce76342649b16e1a77a9aef8254afe943bba31d3c8cce"
     },
     {
       "file": "A2_Design_Document.pdf",
-      "source": "User-supplied PDF in Downloads",
+      "source": "User-supplied Garage_Ready_Design_Document.pdf",
       "pages": 1,
-      "bytes": 75419,
-      "sha256": "03f36ceb655e29573d9656b682c84f4b6d75a2b2d45cf6d9bb07ee880f01e614"
+      "bytes": 87616,
+      "sha256": "a975713142f3f97ece1760ca44e9bc779e196d4ebddd14ea4e02780cc1acce46"
     },
     {
       "file": "Pitch_Together_Design_Document.pdf",
-      "source": "User-supplied PDF attachment",
-      "imported": "2026-11-12",
+      "source": "User-supplied Pitch_Together_Design_Document.pdf",
       "pages": 2,
-      "bytes": 112517,
-      "sha256": "1068b78bbedff1212366f6938fb1ba69a53c39ce09d54f26c2910561359a6fec"
+      "bytes": 110790,
+      "sha256": "3804f1c3de092fe20f5ea02a5d54ca46a4cfe1bc50fb2cf3a33b54abde529aa0"
     }
   ]
 }

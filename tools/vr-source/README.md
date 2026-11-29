@@ -4,11 +4,13 @@ Imported 2026-10-19 from the user's two original PDFs and portfolio brief. PDFs 
 
 - `content.json`: concise project copy, assignment metadata and interaction descriptions, based on the PDFs. The user supplies the collection title, ongoing status, assignment names, visual brief and demonstration links.
 - `brief.md`: original user-supplied portfolio-page brief. No separate reference image was attached; its written art direction owns the abstract geometric treatment.
-- `A1_VR_Wheel_Removal_Training.txt` and `A2_Design_Document.txt`: extracted text for source review. The original PDFs are authoritative where extraction misreads punctuation.
+- `A1_VR_Wheel_Removal_Training.txt` and `A2_Design_Document.txt`: extracted text from the 2026-10-19 versions, retained for historical source review.
 - `sources.json`: source filenames, page counts and SHA-256 checksums of the byte-for-byte public PDFs in `dist/projects/vr-for-skill-learning/files/`.
 - YouTube mapping is confirmed by each PDF's demo URL: A1 `oPTZlXH334Q`; A2 `BIA2i71Cy2g`. Playback starts at the timestamps in the user's supplied links, 17s and 11s. Each embed also has a direct watch link.
 
 On 2026-11-12, the user supplied the original two-page Pitch Together design document for A3 / Multiuser Design. Its demo link maps to `dZAPvBlLmd4` and starts at the beginning. The later themed redesign replaces the collaboration diagram with a forest camp cover and gives all three assignments their own settings. The scene markup lives in `tools/render-vr.mjs` and its styles in the route's `vr-scenes.css`.
+
+On 2026-11-29, the user supplied updated design documents for all three assignments. The shelf and archive serve byte-for-byte copies at the existing PDF URLs. The new input filenames and checksums are recorded in `sources.json`.
 
 The Auto Parts Store backdrop was generated on 2026-11-12 using built-in ImageGen and encoded at its original 1536 × 1024 dimensions as `dist/projects/vr-for-skill-learning/assets/auto-parts-store.webp`. The prompt called for a slate-blue auto-parts aisle with stocked metal shelves, oil jugs, stacked tires, yellow shelf accents and directional lighting.
 
