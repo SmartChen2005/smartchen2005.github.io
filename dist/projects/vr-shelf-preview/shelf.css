@@ -56,6 +56,6 @@ button { font: inherit }
 a { color: #2345a3 }
 iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0 }
 @media (max-aspect-ratio: 1/1) {
-  .scene { width: min(144vw, 177.68svh); left: 45.5% }
+  .scene { width: min(136vw, 177.68svh); left: 46% }
   .room { background: #ebe8eb }
 }
