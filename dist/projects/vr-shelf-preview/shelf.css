@@ -28,7 +28,16 @@ body { margin: 0 }
   transform: translateX(-50%);
   top: 94%;
   bottom: 0;
-  background: linear-gradient(#d9d5da, #e6e1e6);
+  background: #b28e65;
+}
+.floor::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to bottom, #4b331d38, transparent 45%), url('oak-floor.webp');
+  background-size: cover, 100% max(170px, 100%);
+  background-position: center top, center 62%;
+  background-repeat: no-repeat;
 }
 .rack { position: absolute; inset: 0; pointer-events: none }
 .board {
