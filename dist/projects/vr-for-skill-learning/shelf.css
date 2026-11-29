@@ -222,6 +222,5 @@ iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border
   .object:hover .object-tip { visibility: visible }
 }
 .object.white .object-tip { left: 0; translate: none }
-.object.plant .object-tip { right: 0; left: auto; translate: none }
 [data-lamp][aria-pressed="true"] .lamp-tip-on,
 [data-lamp][aria-pressed="false"] .lamp-tip-off { display: none }
