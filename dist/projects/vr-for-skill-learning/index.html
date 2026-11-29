@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-page-cursor="native">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,10 +10,12 @@
   <link rel="stylesheet" href="shelf.css?v=project-details">
   <script type="module" src="shelf.mjs?v=project-details"></script>
   <link rel="stylesheet" href="poster.css?v=project-details">
-  <link rel="stylesheet" href="details.css?v=project-details">
+  <link rel="stylesheet" href="details.css?v=clean-resource-links">
   <link rel="stylesheet" href="../../project-header.css?v=20261027-aligned">
   <link rel="stylesheet" href="../../gallery-entry.css?rev=20261024-shared-entry">
   <script type="module" src="../../gallery-entry.mjs?rev=20261024-shared-entry"></script>
+  <link rel="stylesheet" href="../../site-cursor.css?rev=20261028-drag-axis">
+  <script type="module" src="../../site-cursor.mjs?rev=20261028-drag-axis"></script>
 </head>
 <body>
   <header class="project-header project-header--light" data-project-header>
@@ -64,7 +66,7 @@ LEARNING</p>
       </div>
     </section>
     <div class="project-reading" hidden>
-      <button type="button" class="shelf-back"><span aria-hidden="true">←</span> Back to shelf</button>
+      <button type="button" class="shelf-back"><span aria-hidden="true">←</span><span class="shelf-back-label">Back to shelf</span></button>
       <!-- project-details:start -->
       <article class="project-detail" id="wheel-removal-training" aria-labelledby="wheel-removal-training-name" hidden>
         <header class="project-heading">

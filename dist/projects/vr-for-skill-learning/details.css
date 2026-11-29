@@ -24,7 +24,7 @@
   font-size: 14px;
   cursor: pointer;
 }
-.shelf-back:hover { text-decoration: underline; text-underline-offset: 4px }
+.shelf-back:hover .shelf-back-label { text-decoration: underline; text-underline-offset: 4px }
 .project-heading { text-align: center; color: #000; margin: 0 auto clamp(26px, 6vh, 60px) }
 .project-title {
   margin: 0;
@@ -86,7 +86,7 @@
   border-bottom: 1px solid #34303955;
   color: #232323;
   font-size: 14px;
-  text-underline-offset: 4px;
+  text-decoration: none;
 }
 .project-resource:hover { color: var(--blue) }
 .project-document { font-weight: 600 }

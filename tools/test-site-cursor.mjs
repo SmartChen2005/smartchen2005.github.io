@@ -8,7 +8,11 @@ let shared = 0, excluded = 0;
 for (const relative of files) {
   const file = path.join('dist', relative), html = fs.readFileSync(file, 'utf8');
   const references = [...html.matchAll(/(?:src|href)="([^"]*(?:site|home)-cursor\.(?:css|mjs)[^"]*)"/g)].map(match => match[1]);
-  if (hasDedicatedPointer(file, html)) {
+  const dedicated = hasDedicatedPointer(file, html);
+  if (relative.replaceAll('\\', '/') === 'projects/vr-for-skill-learning/index.html') {
+    assert(!dedicated, 'The VR shelf and its project details use the shared site cursor');
+  }
+  if (dedicated) {
     assert.equal(references.length, 0, `Dedicated/frozen pointer must be preserved: ${relative}`);
     excluded++;
   } else {
