@@ -216,9 +216,7 @@ const projectRoutes = [...directoryHtml.matchAll(/class="directory-link" href="(
   .map(match => match[1])
   .filter(route => !/^https?:\/\//i.test(route));
 for (const route of ['', ...projectRoutes]) {
-  // The shelf uses its own canvas; the original shared navigation lives in its archive.
-  const headerRoute = route === 'vr-for-skill-learning/' ? 'vr-for-skill-learning-archive/' : route;
-  const file = path.join(root, 'dist/projects', headerRoute, 'index.html');
+  const file = path.join(root, 'dist/projects', route, 'index.html');
   const page = fs.readFileSync(file, 'utf8');
   if (isStandalonePage(file)) {
     if (page.includes('data-project-header')) failures.push(`Unexpected shared header on standalone project: ${route}`);
