@@ -149,15 +149,15 @@ body { margin: 0 }
   width: 185%;
   height: var(--glow-height, 120%);
   transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse, var(--glow) 0%, transparent 69%);
+  background: radial-gradient(ellipse, var(--glow) 0%, transparent 76%);
   opacity: 0;
   transition: opacity 180ms ease;
 }
-.object[data-lamp][aria-pressed="true"]::before { opacity: .72 }
-.white { --glow: #ffd5a9; --glow-top: 6%; --glow-height: 38% }
-.mushroom { --glow: #ff9965; --glow-top: 41% }
+.object[data-lamp][aria-pressed="true"]::before { opacity: .96 }
+.white { --glow: #ffca8e; --glow-top: 6%; --glow-height: 38% }
+.mushroom { --glow: #ff8850; --glow-top: 41% }
 .donut {
-  --glow: #ffae54;
+  --glow: #ff9f35;
   --glow-top: 50%;
   --glow-height: 118%;
   --lamp-image: hue-rotate(-14deg);
