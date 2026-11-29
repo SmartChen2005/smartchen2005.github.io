@@ -128,6 +128,8 @@ On desktop, the cloud, lettering, shelf and objects share the same fixed-aspect 
 
 Use individual transparent cutouts. Keep lighting local to each lamp, with a separate halo that switches off while the body retains its own color. Pointer and keyboard feedback follows the silhouette. The shelf is scenery, lamps toggle, and other objects open their details.
 
+On desktop, hovering over the tent slides the cloud and opening type to opposite sides. The Pitch Together title and one-line summary appear directly above the tent on the same canvas. Keep the shelf in place and allow the motion to reverse as soon as the pointer leaves. Keyboard focus and reduced-motion settings swap the text without the slide.
+
 ## VR for Skill Learning — illustrated chapters (2026-11-12)
 
 Archived route: `/projects/vr-for-skill-learning-archive/`. This collection contains Wheel Removal Training, Garage Ready, Pitch Together, and the TAG! concept presentation. The opening uses large Archivo type, system body type, and direct chapter links. Assignment links preview their cover palettes and setting labels. TAG! uses a compact concept section with a link to the hosted slide deck.

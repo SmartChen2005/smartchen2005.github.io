@@ -8,8 +8,8 @@
   <title>VR for Skill Learning | Smart Chen</title>
   <link rel="icon" href="../../favicon.ico">
   <link rel="stylesheet" href="shelf.css?v=fixed-composition">
-  <script defer src="shelf.mjs?v=hover-sound"></script>
-  <link rel="stylesheet" href="poster.css?v=fixed-composition">
+  <script defer src="shelf.mjs?v=pitch-preview"></script>
+  <link rel="stylesheet" href="poster.css?v=pitch-preview">
   <link rel="stylesheet" href="../../project-header.css?v=20261027-aligned">
   <link rel="stylesheet" href="../../gallery-entry.css?rev=20261024-shared-entry">
   <script type="module" src="../../gallery-entry.mjs?rev=20261024-shared-entry"></script>
@@ -36,7 +36,10 @@
         </div>
         <button type="button" class="object white" data-lamp aria-pressed="true" aria-label="White floor lamp" style="--x:24.9%;--y:95%;--w:6.5%;--h:49.7%"><img src="objects/white.webp?v=side-elevation" alt="" draggable="false"><span class="object-tip" aria-hidden="true"><span class="lamp-tip-off">Turn off</span><span class="lamp-tip-on">Turn on</span></span></button>
         <button type="button" class="object mushroom" data-lamp aria-pressed="true" aria-label="Orange mushroom lamp" style="--x:36.4%;--y:51.3%;--w:7.3%;--h:10.8%"><img src="objects/mushroom.webp" alt="" draggable="false"><span class="object-tip" aria-hidden="true"><span class="lamp-tip-off">Turn off</span><span class="lamp-tip-on">Turn on</span></span></button>
-        <button type="button" aria-describedby="tip-tent" class="object tent" data-open="tent" aria-haspopup="dialog" aria-controls="tent" aria-label="Pitch Together" style="--x:53.5%;--y:51.3%;--w:12.75%;--h:11.9%"><img src="objects/tent.webp" alt="" draggable="false"><span id="tip-tent" class="object-tip">Learn to pitch a tent together in a two-player VR experience.</span></button>
+        <button type="button" aria-describedby="tip-tent" class="object tent" data-open="tent" aria-haspopup="dialog" aria-controls="tent" aria-label="Pitch Together" style="--x:53.5%;--y:51.3%;--w:12.75%;--h:11.9%">
+          <img src="objects/tent.webp" alt="" draggable="false">
+          <span class="object-tip"><span class="tent-preview-title" aria-hidden="true">Pitch Together</span><span id="tip-tent">Learn to pitch a tent together in a two-player VR experience.</span></span>
+        </button>
         <button type="button" class="object donut" data-lamp aria-pressed="true" aria-label="Orange donut lamp" style="--x:65.1%;--y:63.9%;--w:6.25%;--h:9.85%"><img src="objects/donut.webp" alt="" draggable="false"><span class="object-tip" aria-hidden="true"><span class="lamp-tip-off">Turn off</span><span class="lamp-tip-on">Turn on</span></span></button>
         <button type="button" aria-describedby="tip-quest" class="object quest" data-open="quest" aria-haspopup="dialog" aria-controls="quest" aria-label="Meta Quest 3" style="--x:49.1%;--y:76.5%;--w:12.24%;--h:9.63%"><img src="objects/quest.webp?v=soft-shading" alt="" draggable="false"><span id="tip-quest" class="object-tip">Explore the VR headset and its controllers.</span></button>
         <button type="button" aria-describedby="tip-paint" class="object paint" data-open="paint" aria-haspopup="dialog" aria-controls="paint" aria-label="TAG! — Graffiti spray cans" style="--x:34.5%;--w:7.1%;--h:10%"><span class="can-stack" aria-hidden="true"><img src="objects/can-3.webp?v=minimal-2d" alt="" draggable="false"><img src="objects/can-11.webp?v=minimal-2d" alt="" draggable="false"><img src="objects/can-24.webp?v=minimal-2d" alt="" draggable="false"></span><span id="tip-paint" class="object-tip">Practice the gestures behind graffiti lettering.</span></button>

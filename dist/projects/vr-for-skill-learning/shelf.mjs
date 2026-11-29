@@ -4,6 +4,26 @@ document.querySelectorAll('[data-lamp]').forEach(lamp => {
   });
 });
 
+const tent = document.querySelector('.object.tent');
+const room = tent.closest('.room');
+const dismissTentPreview = () => delete room.dataset.tentPreview;
+
+tent.addEventListener('pointerenter', event => {
+  if (event.pointerType !== 'touch') room.dataset.tentPreview = 'pointer';
+});
+tent.addEventListener('pointerleave', () => {
+  if (room.dataset.tentPreview === 'pointer') dismissTentPreview();
+});
+tent.addEventListener('focus', () => {
+  if (tent.matches(':focus-visible')) room.dataset.tentPreview = 'keyboard';
+});
+tent.addEventListener('blur', () => {
+  if (room.dataset.tentPreview === 'keyboard') dismissTentPreview();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') dismissTentPreview();
+});
+
 document.querySelectorAll('[data-open]').forEach(button => {
   const detail = document.getElementById(button.dataset.open);
   button.addEventListener('click', () => detail.showModal());
