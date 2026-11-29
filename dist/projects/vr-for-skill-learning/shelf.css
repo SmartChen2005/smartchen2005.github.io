@@ -199,3 +199,29 @@ iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border
   .donut::before { top: auto; bottom: 0; height: 6.2cqw; transform: translateX(-50%) }
   .can-stack { top: auto; height: 5.63cqw }
 }
+
+.object-tip {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50%;
+  width: max-content;
+  max-width: min(190px, 49vw);
+  padding: 6px 9px;
+  border-radius: 4px;
+  background: #242226;
+  color: #fff;
+  font: 500 12px/1.35 system-ui, sans-serif;
+  text-align: center;
+  pointer-events: none;
+  visibility: hidden;
+}
+.object:focus-visible .object-tip { visibility: visible }
+@media (hover: hover) {
+  .object:hover .object-tip { visibility: visible }
+}
+.object.white .object-tip { left: 0; translate: none }
+.object.plant .object-tip { right: 0; left: auto; translate: none }
+[data-lamp][aria-pressed="true"] .lamp-tip-on,
+[data-lamp][aria-pressed="false"] .lamp-tip-off { display: none }
