@@ -224,35 +224,26 @@ syncProjectFromLocation();
 const AudioEngine = window.AudioContext || window.webkitAudioContext;
 if (AudioEngine) {
   let audio;
-  let lastCue = -1;
-  const enableAudio = () => {
+  room.addEventListener('click', async event => {
+    if (!event.target.closest('.object')) return;
     audio ??= new AudioEngine();
-    if (audio.state === 'suspended') audio.resume().catch(() => {});
-  };
-  // A trusted interaction unlocks audio on browsers with autoplay restrictions.
-  document.addEventListener('pointerdown', enableAudio, { passive: true });
-  document.addEventListener('keydown', enableAudio);
-  document.querySelectorAll('.object').forEach(object => {
-    object.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'touch' || audio?.state !== 'running') return;
-      const now = audio.currentTime;
-      if (now - lastCue < .065) return;
-      lastCue = now;
-      const tone = audio.createOscillator();
-      const envelope = audio.createGain();
-      tone.type = 'sine';
-      tone.frequency.setValueAtTime(620, now);
-      tone.frequency.exponentialRampToValueAtTime(850, now + .038);
-      envelope.gain.setValueAtTime(.0001, now);
-      envelope.gain.exponentialRampToValueAtTime(.052, now + .008);
-      envelope.gain.exponentialRampToValueAtTime(.0001, now + .105);
-      tone.connect(envelope).connect(audio.destination);
-      tone.addEventListener('ended', () => {
-        tone.disconnect();
-        envelope.disconnect();
-      }, { once: true });
-      tone.start(now);
-      tone.stop(now + .11);
-    }, { passive: true });
+    if (audio.state !== 'running') await audio.resume().catch(() => {});
+    if (audio.state !== 'running') return;
+    const now = audio.currentTime;
+    const tone = audio.createOscillator();
+    const envelope = audio.createGain();
+    tone.type = 'sine';
+    tone.frequency.setValueAtTime(620, now);
+    tone.frequency.exponentialRampToValueAtTime(850, now + .038);
+    envelope.gain.setValueAtTime(.0001, now);
+    envelope.gain.exponentialRampToValueAtTime(.052, now + .008);
+    envelope.gain.exponentialRampToValueAtTime(.0001, now + .105);
+    tone.connect(envelope).connect(audio.destination);
+    tone.addEventListener('ended', () => {
+      tone.disconnect();
+      envelope.disconnect();
+    }, { once: true });
+    tone.start(now);
+    tone.stop(now + .11);
   });
 }
