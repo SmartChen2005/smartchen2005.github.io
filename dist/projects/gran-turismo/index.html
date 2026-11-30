@@ -7,7 +7,7 @@
   <meta name="description" content="Explore the ruins of a lost home in the Gran Turismo interactive world atlas.">
   <title>Gran Turismo | World Atlas</title>
   <link rel="icon" href="../../favicon.ico">
-  <link rel="stylesheet" href="atlas.css?v=header-no-divider">
+  <link rel="stylesheet" href="atlas.css?v=squid-game-origin">
   <link rel="stylesheet" href="../../project-header.css?v=20261027-aligned">
   <link rel="stylesheet" href="../../gallery-entry.css?rev=20261024-shared-entry">
   <script type="module" src="../../gallery-entry.mjs?rev=20261024-shared-entry"></script>
@@ -19,7 +19,7 @@
   <script src="field-notes.js" defer></script>
   <script src="render.js" defer></script>
   <script src="throw-avatar.js" defer></script>
-  <script src="atlas.js?v=project-navigation" defer></script>
+  <script src="atlas.js?v=squid-game-origin" defer></script>
 </head>
 <body>
   <header class="project-header project-header--dark project-header--overlay" data-project-header>
@@ -73,7 +73,24 @@
         </div>
       </header>
 
-      <div class="console">
+      <article class="origin-slide" id="origin-slide" aria-labelledby="origin-title" hidden>
+        <figure class="origin-cover">
+          <img src="watchmen-cover.webp" width="768" height="979" alt="Watchmen comic cover with Rorschach in front of the other Watchmen characters" loading="lazy">
+          <figcaption><cite>Watchmen</cite> · Alan Moore and Dave Gibbons, DC</figcaption>
+        </figure>
+        <div class="origin-story">
+          <h2 id="origin-title">A “Squid Game”</h2>
+          <p>I’m a huge fan of <cite>Watchmen</cite>. This project started when I decided to code my own take on the disaster at the end of the comic, inspired by the rain of alien squid in the HBO series.</p>
+          <p>The idea was a VR combat game where you’d look up and fight off the alien squid as they fell from the sky.</p>
+          <figure>
+            <img src="watchmen-squid-rain.webp" width="1280" height="706" alt="Alien squid tumbling through a gray sky in the Watchmen TV series" loading="lazy">
+            <figcaption>Squid rain in HBO’s <cite>Watchmen</cite></figcaption>
+          </figure>
+          <div class="origin-music" id="origin-music-slot"></div>
+        </div>
+      </article>
+
+      <div class="console" id="survey-console">
         <div class="console-head">
           <div><span class="beacon"></span> SURVEY MAP</div>
           <div id="map-music-slot"></div>

@@ -27,11 +27,14 @@
     return { element, start, stop: Number(stop), button };
   });
   const timeline = $('map-history'), history = window.GRAND_TURISMO_HISTORY;
-  const currentIndex = history?.milestones.length ?? 0;
+  const originSlide = $('origin-slide'), surveyConsole = $('survey-console');
+  const origin = { title: $('origin-title').textContent, summary: 'The Watchmen inspiration behind the first VR concept.' };
   const latest = {
     title: 'Current survey',
     summary: 'The World Tree, music stars, and Tavi encounters expanded the route.',
   };
+  const milestones = [origin, ...(history?.milestones ?? []), latest];
+  const currentIndex = milestones.length - 1;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 820px)');
   const markerArt = {
@@ -480,7 +483,7 @@
   }
 
   function setDocked(value) {
-    const musicParent = value ? musicSlot : document.body;
+    const musicParent = value ? (originSlide.hidden ? musicSlot : $('origin-music-slot')) : document.body;
     if (musicToggle.parentElement !== musicParent) {
       const focused = document.activeElement === musicToggle;
       musicParent.prepend(musicToggle);
@@ -545,7 +548,16 @@
     const start = viewportHeight * .92;
     const finish = clamp(bounds.top - section.getBoundingClientRect().top + 8, viewportHeight * .26, viewportHeight * .64);
     const docking = clamp((start - bounds.top) / (start - finish), 0, 1);
-    if (historical && section.getBoundingClientRect().top >= viewportHeight) showMilestone(currentIndex);
+    if (milestoneIndex !== currentIndex && section.getBoundingClientRect().top >= viewportHeight) {
+      showMilestone(currentIndex);
+      return true;
+    }
+    if (!originSlide.hidden) {
+      updateChapters(1, 1, viewportHeight);
+      updateFlightMedia(0, false);
+      setDocked(true);
+      return false;
+    }
     if (historical || motion.matches || docking >= 1 || viewportWidth < 1 || viewportHeight < 1) {
       updateChapters(1, 1, viewportHeight);
       updateFlightMedia(motion.matches ? 1 : 0, motion.matches);
@@ -807,7 +819,16 @@
 
   function showMilestone(index) {
     if (index === milestoneIndex) return;
-    const entry = index === currentIndex ? latest : history.milestones[index];
+    const entry = milestones[index];
+    const showOrigin = entry === origin;
+    originSlide.hidden = !showOrigin;
+    surveyConsole.hidden = showOrigin;
+    if (showOrigin) {
+      milestoneIndex = index;
+      describeMilestone(index, entry);
+      update({ fly: true });
+      return;
+    }
     const next = index === currentIndex ? currentMap : {
       ...entry.map,
       models: Object.fromEntries(Object.entries(entry.modelKeys).map(([name, key]) => [name, history.models[key]])),
@@ -974,7 +995,7 @@
     apply(currentMap);
     if (currentIndex) {
       timeline.max = currentIndex;
-      $('history-stops').append(...[...history.milestones, latest].map((entry, index) => new Option(entry.title, index)));
+      $('history-stops').append(...milestones.map((entry, index) => new Option(entry.title, index)));
       describeMilestone(currentIndex, latest);
       $('atlas-timeline').hidden = false;
     }
