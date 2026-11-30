@@ -730,6 +730,7 @@
       throw new Error('Invalid atlas data');
     }
     historical = Boolean(entry);
+    section.toggleAttribute('data-historical', historical);
     data = next;
     byId = new Map(data.nodes.map(node => [node.id, node]));
     stoneImpact = findStoneImpact();
