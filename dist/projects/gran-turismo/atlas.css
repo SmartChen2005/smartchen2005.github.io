@@ -308,7 +308,10 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
   font: 760 clamp(1.8rem, min(5vw, 8svh), 5rem)/.98 var(--display);
   letter-spacing: -.055em;
 }
-.origin-story p { max-width: 54ch; margin: 0; font-size: clamp(1rem, min(1.5vw, 2.65svh), 1.375rem); }
+.origin-story p { max-width: 54ch; margin: 0; }
+.origin-story p, .atlas[data-prototype] #stage-rationale {
+  font-size: clamp(1rem, min(1.5vw, 2.65svh), 1.375rem);
+}
 @media (max-width: 700px) {
   .origin-slide {
     display: grid;
@@ -457,6 +460,8 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
 @media (min-width: 821px) and (orientation: landscape) and (max-height: 640px) {
   .map-layout { grid-template-columns: minmax(0, 1fr) clamp(350px, 41vw, 470px); }
   .atlas-heading > div { padding-block: 6px; }
+  .atlas[data-prototype] .stage-notes { padding-block: 16px; }
+  .atlas[data-prototype] .space-golf-reference { width: min(100%, 44svh); }
   .contact-picker label { position: absolute; clip-path: inset(50%); }
   #record {
     display: grid;
