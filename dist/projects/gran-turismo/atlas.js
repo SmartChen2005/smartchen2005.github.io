@@ -11,7 +11,6 @@
   }));
   const stoneCue = flightCues.find(({ element }) => element.id === 'star-stone-cue');
   const flightVideo = $('flight-video'), flightMedia = flightVideo.closest('.flight-media');
-  const musicToggle = $('music-toggle'), musicSlot = $('map-music-slot');
   const chapterNav = $('flight-chapters'), atlasTitle = $('atlas-title');
   const chapters = [...flightCues, { element: atlasTitle, start: Infinity }].map(({ element, start, end }) => {
     const item = document.createElement('li');
@@ -483,12 +482,8 @@
   }
 
   function setDocked(value) {
-    const musicParent = value ? (originSlide.hidden ? musicSlot : $('origin-music-slot')) : document.body;
-    if (musicToggle.parentElement !== musicParent) {
-      const focused = document.activeElement === musicToggle;
-      musicParent.prepend(musicToggle);
-      if (focused) musicToggle.focus({ preventScroll: true });
-    }
+    document.body.toggleAttribute('data-atlas-music-hidden', value &&
+      (!motion.matches || section.getBoundingClientRect().top <= window.innerHeight / 2));
     if (value === docked) return;
     docked = value;
     document.body.classList.toggle('site-flying', !value);
