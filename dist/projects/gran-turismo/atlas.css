@@ -24,6 +24,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--space); color: var(--ink); font: 1rem/1.55 var(--body); }
+.project-header.project-header--overlay { border-bottom: 0; }
 button, select { font: inherit; color: inherit; }
 a { color: inherit; text-decoration: none; }
 button, select, a[href] { cursor: pointer; }
