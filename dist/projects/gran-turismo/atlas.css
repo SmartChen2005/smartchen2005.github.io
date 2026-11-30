@@ -285,36 +285,41 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
 .atlas-timeline input:focus-visible { outline-color: var(--space); outline-offset: 1px; }
 .atlas-timeline p { margin: 0; font-size: .82rem; line-height: 1.2; min-height: 2.4em; }
 .atlas-timeline strong { margin-inline-end: .3em; }
+.atlas:has(.origin-slide:not([hidden])) {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-block-size: 100svh;
+}
 .origin-slide {
   display: flex;
-  align-self: start;
   align-items: center;
   justify-content: center;
-  gap: 16px clamp(20px, 4vw, 56px);
-  padding: clamp(16px, 2.5vw, 36px);
+  gap: 20px clamp(24px, 5vw, 80px);
+  padding: clamp(16px, min(3vw, 3.5svh), 48px);
   border: 1px solid var(--line);
   background: var(--surface);
 }
 .origin-slide img { display: block; width: 100%; height: auto; }
-.origin-slide .origin-cover { width: min(36%, 275px, 33svh); align-self: center; }
-.origin-details { display: grid; gap: 16px; width: min(55%, 530px); }
-.origin-slide .origin-rain { width: min(100%, 290px, 36svh); }
+.origin-slide .origin-cover { width: min(39%, 52svh); }
+.origin-details { display: grid; gap: clamp(16px, 3svh, 32px); width: min(53%, 680px); }
+.origin-slide .origin-rain { width: min(100%, 58svh); }
 .origin-story h2 {
-  margin: 0 0 .6rem;
-  font: 760 clamp(1.8rem, 4vw, 3.5rem)/.98 var(--display);
+  margin: 0 0 .75rem;
+  font: 760 clamp(1.8rem, min(5vw, 8svh), 5rem)/.98 var(--display);
   letter-spacing: -.055em;
 }
-.origin-story p { max-width: 52ch; margin: 0; font-size: 1rem; }
+.origin-story p { max-width: 54ch; margin: 0; font-size: clamp(1rem, min(1.5vw, 2.65svh), 1.375rem); }
 @media (max-width: 700px) {
   .origin-slide {
     display: grid;
     grid-template-columns: minmax(0, .7fr) minmax(0, 1fr);
     grid-template-areas: "story story" "cover rain";
+    align-content: center;
     align-items: start;
   }
   .origin-details { display: contents; }
   .origin-story { grid-area: story; }
-  .origin-slide .origin-cover { grid-area: cover; width: min(100%, 132px); align-self: start; }
+  .origin-slide .origin-cover { grid-area: cover; width: 100%; }
   .origin-rain { grid-area: rain; }
 }
 .console { border: 1px solid var(--line); background: var(--surface); }
