@@ -34,6 +34,7 @@
   };
   const milestones = [origin, ...(history?.milestones ?? []), latest];
   const currentIndex = milestones.length - 1;
+  const timelineTickMs = 850;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 820px)');
   const markerArt = {
@@ -62,6 +63,7 @@
   let flightProgress, lastFlightFrame, activeChapter;
   let controls = resetCamera(), panMode = false, drag, ignoreClick = false, etag = '', syncing = false;
   let currentMap = window.GRAND_TURISMO_MAP, milestoneIndex = currentIndex, historyFrame = 0;
+  let timelineIntroPlayed = false, timelineIntroTimer = 0;
   let historical = false, currentContact;
   let stoneImpact, throwSetup, portal, tavi;
 
@@ -543,6 +545,7 @@
     const start = viewportHeight * .92;
     const finish = clamp(bounds.top - section.getBoundingClientRect().top + 8, viewportHeight * .26, viewportHeight * .64);
     const docking = clamp((start - bounds.top) / (start - finish), 0, 1);
+    if (timelineIntroTimer && !timelineIsVisible()) stopTimelineIntro();
     if (milestoneIndex !== currentIndex && section.getBoundingClientRect().top >= viewportHeight) {
       showMilestone(currentIndex);
       return true;
@@ -559,6 +562,7 @@
       const changed = !docked;
       setDocked(true);
       if (changed || pendingMap) drawAtlas();
+      if (docking >= 1 && bounds.top >= 0 && bounds.bottom <= viewportHeight + 1) startTimelineIntro();
       return false;
     }
     setDocked(false);
@@ -815,6 +819,32 @@
     timeline.setAttribute('aria-valuetext', entry.title);
   }
 
+  function timelineIsVisible() {
+    const bounds = timeline.getBoundingClientRect();
+    return bounds.height > 0 && bounds.top >= 0 && bounds.bottom <= window.innerHeight;
+  }
+
+  function stopTimelineIntro() {
+    timelineIntroPlayed = true;
+    clearTimeout(timelineIntroTimer);
+    timelineIntroTimer = 0;
+  }
+
+  function startTimelineIntro() {
+    if (timelineIntroPlayed || motion.matches || document.hidden ||
+      milestoneIndex !== currentIndex || !timelineIsVisible()) return;
+    timelineIntroPlayed = true;
+
+    function tick() {
+      timelineIntroTimer = 0;
+      if (motion.matches || document.hidden || !timelineIsVisible()) return;
+      showMilestone(milestoneIndex - 1);
+      if (milestoneIndex > 0) timelineIntroTimer = setTimeout(tick, timelineTickMs);
+    }
+
+    timelineIntroTimer = setTimeout(tick, timelineTickMs);
+  }
+
   function showMilestone(index) {
     if (index === milestoneIndex) return;
     const entry = milestones[index];
@@ -908,7 +938,16 @@
     $('drag-mode').setAttribute('aria-pressed', String(panMode));
   });
   picker.addEventListener('change', () => select(picker.value));
+  section.addEventListener('pointerdown', event => {
+    if (event.target.closest('button, input, select, #plot')) stopTimelineIntro();
+  });
+  section.addEventListener('keydown', stopTimelineIntro);
+  timeline.addEventListener('focus', stopTimelineIntro);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && timelineIntroTimer) stopTimelineIntro();
+  });
   timeline.addEventListener('input', () => {
+    stopTimelineIntro();
     if (historyFrame) return;
     historyFrame = requestAnimationFrame(() => {
       historyFrame = 0;
