@@ -753,6 +753,7 @@
     section.toggleAttribute('data-prototype', Boolean(data.prototype));
     section.toggleAttribute('data-blockout', Boolean(data.blockout));
     section.toggleAttribute('data-squid-demo', Boolean(data.squidDemo));
+    $('scene-label').textContent = data.squidDemo ? 'Prototype scene' : 'Survey map';
     worldPoints = [...data.nodes.flatMap(pointsOf), ...(data.demoOverlay?.field || []), ...(data.blockout ? [data.spawn] : [])];
     world = span(worldPoints);
     const scenery = terrain.filter(node => node.scenery).map(node => ({ ...node, parts: [node.scenery] }));
@@ -773,6 +774,7 @@
     $('stage-notes').closest('aside').setAttribute('aria-labelledby', historical ? 'stage-label' : 'field-label');
     $('stage-title').textContent = entry?.title || '';
     $('stage-rationale').textContent = entry?.rationale || '';
+    $('demo-notes').hidden = !data.squidDemo;
     picker.disabled = historical;
     plot.dataset.ready = 'true';
     plot.setAttribute('aria-label', data.squidDemo ?

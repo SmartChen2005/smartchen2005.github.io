@@ -7,7 +7,7 @@
   <meta name="description" content="Explore the ruins of a lost home in the Gran Turismo interactive world atlas.">
   <title>Gran Turismo | World Atlas</title>
   <link rel="icon" href="../../favicon.ico">
-  <link rel="stylesheet" href="atlas.css?v=full-size-origin">
+  <link rel="stylesheet" href="atlas.css?v=vr-mvp-demo">
   <link rel="stylesheet" href="../../project-header.css?v=20261027-aligned">
   <link rel="stylesheet" href="../../gallery-entry.css?rev=20261024-shared-entry">
   <script type="module" src="../../gallery-entry.mjs?rev=20261024-shared-entry"></script>
@@ -15,11 +15,11 @@
   <script type="module" src="../../site-cursor.mjs?rev=20261028-drag-axis"></script>
   <script src="music.js" defer></script>
   <script src="world-data.js" defer></script>
-  <script src="atlas-history.js" defer></script>
+  <script src="atlas-history.js?v=vr-mvp-demo" defer></script>
   <script src="field-notes.js" defer></script>
   <script src="render.js" defer></script>
   <script src="throw-avatar.js" defer></script>
-  <script src="atlas.js?v=compact-origin" defer></script>
+  <script src="atlas.js?v=vr-mvp-demo" defer></script>
 </head>
 <body>
   <header class="project-header project-header--dark project-header--overlay" data-project-header>
@@ -86,7 +86,7 @@
 
       <div class="console" id="survey-console">
         <div class="console-head">
-          <div><span class="beacon"></span> SURVEY MAP</div>
+          <div><span class="beacon"></span> <span id="scene-label">Survey map</span></div>
           <div class="projection-options" aria-label="Map view">
             <button type="button" data-view="orbit" aria-pressed="true" disabled>Orbit</button>
             <button type="button" data-view="top" aria-pressed="false" disabled>Top</button>
@@ -153,6 +153,18 @@
               <h2 class="eyebrow" id="stage-label">Design rationale</h2>
               <h3 id="stage-title"></h3>
               <p id="stage-rationale"></p>
+              <div class="demo-notes" id="demo-notes" hidden>
+                <p>I built a VR demo scene to see how the game’s core mechanics would work together.</p>
+                <ul>
+                  <li><strong>Zero gravity.</strong> I tested how it feels to move and drift in space.</li>
+                  <li><strong>Handheld thruster.</strong> I used a handheld thruster to steer through the scene.</li>
+                  <li><strong>Bat and ball.</strong> I tested throwing a baseball by hand and striking it with a bat.</li>
+                  <li><strong>Black hole.</strong> Its gravitational pull draws nearby objects toward it.</li>
+                  <li><strong>Chrono Field.</strong> Actions and movement inside the field run at half speed.</li>
+                  <li><strong>Temple level.</strong> I built a level on a small planet where guardians protect a temple.</li>
+                </ul>
+                <p>Together, these mechanics made for a complex system. Throwing the baseball kept drawing me back. It took practice, the outcome was never entirely predictable, and I was happy with how faithfully the VR throw tracked my hand motion. I started wondering what else I could build around that one mechanic.</p>
+              </div>
             </article>
           </aside>
         </div>
