@@ -91,11 +91,19 @@
   .project-preview--platform {
     display: flex;
     flex-direction: column-reverse;
+    align-items: center;
     gap: .65cqw;
+    z-index: 3;
+    left: 50%;
+    bottom: 38%;
+    width: 100%;
+    max-width: none;
   }
   .project-preview--platform > span:first-child {
     margin-bottom: 0;
-    font-size: 10.4cqw;
+    font-size: 14cqw;
+    letter-spacing: normal;
+    white-space: nowrap;
   }
   [data-project-preview] .project-preview {
     opacity: 1;
