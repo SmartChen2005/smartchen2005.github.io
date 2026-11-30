@@ -382,10 +382,10 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
 .record-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
 .record-actions button { color: var(--signal); }
 .stage-notes { padding: clamp(16px, 2.4vw, 28px); }
-.stage-notes h3 { margin: .8rem 0 0; font: 650 clamp(1.35rem, 2.15vw, 2.25rem)/1.05 var(--display); letter-spacing: -.035em; }
+.stage-notes h2 { margin: 0; font: 650 clamp(1.35rem, 2.15vw, 2.25rem)/1.05 var(--display); letter-spacing: -.035em; }
 .stage-notes p { margin: 1rem 0 0; font-size: .88rem; line-height: 1.55; color: var(--muted); white-space: pre-line; }
 .stage-notes p:empty { display: none; }
-.atlas[data-squid-demo] .stage-notes h3 { font-size: clamp(1.65rem, 3vw, 3rem); }
+.atlas[data-squid-demo] .stage-notes h2 { font-size: clamp(1.65rem, 3vw, 3rem); }
 .demo-notes { max-width: 64ch; }
 .demo-notes :is(p, ul) {
   margin: .8em 0 0;

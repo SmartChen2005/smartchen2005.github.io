@@ -771,7 +771,7 @@
     selected = study = null;
     $('field-head').hidden = $('record').hidden = historical;
     $('stage-notes').hidden = !historical;
-    $('stage-notes').closest('aside').setAttribute('aria-labelledby', historical ? 'stage-label' : 'field-label');
+    $('stage-notes').closest('aside').setAttribute('aria-labelledby', historical ? 'stage-title' : 'field-label');
     $('stage-title').textContent = entry?.title || '';
     $('stage-rationale').textContent = entry?.rationale || '';
     $('demo-notes').hidden = !data.squidDemo;
