@@ -33,6 +33,7 @@
   color: #353235;
 }
 .project-preview { display: none }
+.object.quest { cursor: auto }
 
 @media (width > 700px) {
   .poster-0 { --y: 55%; --size: 6.32cqw }
@@ -86,6 +87,15 @@
   .project-preview > span:last-child {
     display: block;
     font: italic 400 2.45cqw/1.15 'Poster Serif', Georgia, serif;
+  }
+  .project-preview--platform {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: .65cqw;
+  }
+  .project-preview--platform > span:first-child {
+    margin-bottom: 0;
+    font-size: 10.4cqw;
   }
   [data-project-preview] .project-preview {
     opacity: 1;

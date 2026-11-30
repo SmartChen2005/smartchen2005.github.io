@@ -126,7 +126,7 @@ The project at `/projects/vr-for-skill-learning/` presents the shelf and its col
 
 On desktop, the cloud, lettering, shelf and objects share the same fixed-aspect canvas. Scale the canvas as a unit to keep their relative positions intact. The shared header sits above the canvas on the continuous dot-grid background. Phones retain their own layout.
 
-Use individual transparent cutouts. Keep lighting local to each lamp, with a separate halo that switches off while the body retains its own color. Pointer and keyboard feedback follows the silhouette. The shelf is scenery, lamps toggle, and other objects open their details.
+Use individual transparent cutouts. Keep lighting local to each lamp, with a separate halo that switches off while the body retains its own color. Pointer and keyboard feedback follows the silhouette. The shelf is scenery, lamps toggle, and project objects open their details. The Meta Quest headset uses the poster preview for the platform credit. Set the lead-in above a larger device name.
 
 On desktop, hovering over a project slides the cloud and opening type to opposite sides. The project's title and one-line summary appear above the shelf on the same canvas. Clicking lifts the collection and moves the title and summary to the top of a reading view on the continuous dot grid. Keep the text and available interactive diagram on the left and the demonstrated project and source documents on the right. Stack the columns on phones, and keep Back to shelf and project fragment links available. The original landing composition returns when the reading view closes.
 

@@ -25,8 +25,9 @@ function showPreview(entry, input) {
   if (currentProject) return;
   clearTimeout(previewTimeout);
   previewEntry = entry;
-  preview.children[0].textContent = entry.title.textContent;
-  preview.children[1].textContent = entry.summary.textContent;
+  preview.children[0].textContent = entry.title;
+  preview.children[1].textContent = entry.summary;
+  preview.classList.toggle('project-preview--platform', Boolean(entry.platform));
   main.dataset.projectPreview = input;
 }
 
@@ -37,8 +38,8 @@ function dismissPreview() {
 }
 
 function animateHeading(entry, from) {
-  if (reducedMotion.matches || !entry.title.animate) return;
-  [entry.title, entry.summary].forEach((element, index) => {
+  if (reducedMotion.matches || !entry.heading.animate) return;
+  [entry.heading, entry.description].forEach((element, index) => {
     let transform = 'translateY(24px)';
     if (from) {
       const start = from[index];
@@ -88,7 +89,7 @@ function showProject(entry) {
   main.dataset.projectOpen = entry.article.id;
   entry.article.hidden = false;
   entry.button.setAttribute('aria-expanded', 'true');
-  entry.title.focus({ preventScroll: true });
+  entry.heading.focus({ preventScroll: true });
   animateHeading(entry, from);
   const study = entry.article.querySelector('[data-study]');
   if (study && !study.hasAttribute('data-ready')) connectProjectStudy(study);
@@ -110,24 +111,33 @@ function closeProject() {
   }
 }
 
-for (const button of room.querySelectorAll('[data-project]')) {
-  const article = document.getElementById(button.dataset.project);
-  const entry = { button, article, title: article.querySelector('h2'), summary: article.querySelector('.project-summary') };
-  entries.set(article.id, entry);
-  button.addEventListener('pointerenter', event => {
+function connectPreview(target, entry) {
+  target.addEventListener('pointerenter', event => {
     if (event.pointerType !== 'touch') showPreview(entry, 'pointer');
   });
-  button.addEventListener('pointerleave', () => {
+  target.addEventListener('pointerleave', () => {
     if (previewEntry === entry && main.dataset.projectPreview === 'pointer') queuePreviewDismissal();
   });
-  button.addEventListener('focus', () => {
-    if (!returningToShelf && button.matches(':focus-visible')) showPreview(entry, 'keyboard');
+  target.addEventListener('focus', () => {
+    if (!returningToShelf && target.matches(':focus-visible')) showPreview(entry, 'keyboard');
   });
-  button.addEventListener('blur', () => {
+  target.addEventListener('blur', () => {
     if (previewEntry === entry && main.dataset.projectPreview === 'keyboard') dismissPreview();
   });
+}
+
+for (const button of room.querySelectorAll('[data-project]')) {
+  const article = document.getElementById(button.dataset.project);
+  const heading = article.querySelector('h2');
+  const description = article.querySelector('.project-summary');
+  const entry = { button, article, heading, description, title: heading.textContent, summary: description.textContent };
+  entries.set(article.id, entry);
+  connectPreview(button, entry);
   button.addEventListener('click', () => openProject(entry));
 }
+
+const headset = room.querySelector('.quest');
+connectPreview(headset, { title: headset.dataset.previewTitle, summary: headset.dataset.previewSummary, platform: true });
 
 preview.addEventListener('pointerenter', () => clearTimeout(previewTimeout));
 preview.addEventListener('pointerleave', queuePreviewDismissal);
