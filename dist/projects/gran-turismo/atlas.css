@@ -385,7 +385,14 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
 .stage-notes h2 { margin: 0; font: 650 clamp(1.35rem, 2.15vw, 2.25rem)/1.05 var(--display); letter-spacing: -.035em; }
 .stage-notes p { margin: 1rem 0 0; font-size: .88rem; line-height: 1.55; color: var(--muted); white-space: pre-line; }
 .stage-notes p:empty { display: none; }
-.atlas[data-squid-demo] .stage-notes h2 { font-size: clamp(1.65rem, 3vw, 3rem); }
+.atlas:is([data-squid-demo], [data-prototype]) .stage-notes h2 { font-size: clamp(1.65rem, 3vw, 3rem); }
+.space-golf-reference { display: none; }
+.atlas[data-prototype] .space-golf-reference {
+  display: block;
+  width: min(100%, 480px, 60svh);
+  height: auto;
+  margin-top: 1rem;
+}
 .demo-notes { max-width: 64ch; }
 .demo-notes :is(p, ul) {
   margin: .8em 0 0;
@@ -399,7 +406,7 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
 .demo-notes p:last-child { border-top: 1px solid var(--line); padding-top: .8em; }
 
 @media (min-width: 821px) {
-  .atlas[data-squid-demo] .map-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .atlas:is([data-squid-demo], [data-prototype]) .map-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 821px) and (orientation: landscape) {
