@@ -93,9 +93,7 @@
     flex-direction: column-reverse;
     align-items: center;
     gap: .65cqw;
-    z-index: 3;
     left: 50%;
-    bottom: 38%;
     width: 100%;
     max-width: none;
   }
