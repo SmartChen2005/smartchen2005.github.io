@@ -105,6 +105,11 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-01 — Play the Music Station cover forward and backward on hover
+
+- Create `dist/projects/assets/music-station-bounce.mp4` from the user-supplied `dist/projects/world-sensing-music-station/assets/prototype-motion.mp4`. In FFmpeg, use `[0:v]fps=30,split[forward][return];[return]trim=start_frame=1,reverse,trim=start_frame=1,setpts=PTS-STARTPTS[backward];[forward][backward]concat=n=2:v=1:a=0[out]` with `-map '[out]' -map_metadata -1 -an -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart`. The return leg omits the two turnaround frames so each is played once per cycle.
+- Hide the visible cover title during playback and restore it with the still on pointer exit. Regenerate the Projects page with `node tools/render-projects.mjs`.
+
 ### 2026-11-30 — Read the VR design documents beside their demonstrations
 
 - `tools/vr-source/web-documents.json` contains the body of the three supplied design PDFs and a TAG! text adaptation grounded in the concept presentation. `node tools/render-vr.mjs` renders the document bodies into the shelf project details.

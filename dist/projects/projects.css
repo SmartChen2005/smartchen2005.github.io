@@ -236,6 +236,7 @@ html:has(.projects-directory)::-webkit-scrollbar-track { background: var(--proje
   text-align: center;
   text-shadow: 0 2px 18px #15120880;
 }
+.music-card-previewing #music-card-title { opacity: 0; }
 /* This crop follows the cable loop and the upper edge of the device in the original photo. */
 .music-card-foreground {
   clip-path: polygon(evenodd,

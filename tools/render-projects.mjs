@@ -54,7 +54,7 @@ function battlefrontCard(project) {
 }
 function musicCard(project) {
   const photo = `${project.href}assets/prototype-in-hand`;
-  const video = `${project.href}assets/prototype-motion.mp4`;
+  const video = 'assets/music-station-bounce.mp4';
   assert(fs.existsSync(new URL(video, output)), 'The Music Station hover clip must ship with Projects.');
   const sizes = '(max-width: 400px) calc(100vw - 32px), (max-width: 600px) 92vw, (max-width: 1232px) calc(46vw - 10px), 550px';
   const photoLayer = className => `<img class="${className}" src="${photo}-900.webp" srcset="${photo}-900.webp 900w, ${photo}-1800.webp 1800w" sizes="${sizes}" width="900" height="1200" alt="" loading="lazy" decoding="async" draggable="false">`;
@@ -97,7 +97,7 @@ fs.writeFileSync(output, `<!doctype html>
 <meta name="theme-color" content="#061b62"><meta name="description" content="Games, tools, and experiments in interaction by Smart Chen.">
 <title>Projects — Smart Chen</title>${siteFavicon('../')}
 <link rel="preload" href="../assets/fonts/gotham/gotham-book.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../assets/fonts/gotham/gotham.css"><link rel="stylesheet" href="projects.css?rev=music-station-hover">
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../assets/fonts/gotham/gotham.css"><link rel="stylesheet" href="projects.css?rev=music-station-bounce">
 ${projectHeaderAssets('../')}
 <link rel="stylesheet" href="polaroid-entry.css?rev=20261125-return">
 <script type="module" blocking="render" src="polaroid-entry.mjs?rev=20261125-return"></script>
