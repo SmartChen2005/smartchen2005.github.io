@@ -207,6 +207,10 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
     transform: scale(calc(.35 + .65 * var(--video-opening)));
     transform-origin: top right;
   }
+  .has-flythrough .flight-media iframe:is(:fullscreen, :-webkit-full-screen) {
+    opacity: 1;
+    transform: none;
+  }
   .has-flythrough .flight-media a {
     position: absolute;
     inset: 0;

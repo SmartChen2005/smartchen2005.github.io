@@ -540,6 +540,10 @@
   }
 
   function drawSequence(time) {
+    // Fullscreen resizes the viewport. Keep those dimensions from advancing the
+    // flythrough and unloading the iframe while it owns fullscreen.
+    if (document.fullscreenElement === flightVideo || document.webkitFullscreenElement === flightVideo) return false;
+
     const viewportWidth = document.documentElement.clientWidth, viewportHeight = window.innerHeight;
     const bounds = plot.getBoundingClientRect();
     const start = viewportHeight * .92;
@@ -1015,6 +1019,8 @@
     if (hit) select(hit.node.id, true);
   });
   window.addEventListener('scroll', () => update({ fly: true }), { passive: true });
+  flightVideo.addEventListener('fullscreenchange', () => update({ map: true, fly: true, record: true }));
+  flightVideo.addEventListener('webkitfullscreenchange', () => update({ map: true, fly: true, record: true }));
   for (const { element, stop, button } of chapters) {
     button.addEventListener('click', () => {
       const height = window.innerHeight;
