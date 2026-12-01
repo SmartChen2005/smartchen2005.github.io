@@ -29,12 +29,12 @@ const projects = [
   {href:'vr-for-skill-learning/',title:vr.title,layout:'vr'},
   aiGameDesign,
   {href:'driveframe/',title:'DRIVEFRAME',description:'Track &amp; mountain drive tracker.',tone:'dark',layout:'driveframe',previewImage:'driveframe/media/dashboard.webp',previewWidth:1280,previewHeight:600},
-  {href:'world-sensing-music-station/',title:'World Sensing Music Station',kind:'Physical computing',description:'A handheld instrument that turns movement and space into sound.',tone:'light',previewImage:'world-sensing-music-station/device.svg',previewWidth:1000,previewHeight:800,previewClass:'device',previewEffect:'device'},
+  {href:'world-sensing-music-station/',title:'World Sensing Music Station',layout:'music'},
   {href:'multiverse-all-star-battlefront/',title:'Multiverse All-Star Battlefront',tone:'light',layout:'battlefront'}
 ];
 function preview(project) {
   const image = project.image || `<img src="${project.previewImage}" width="${project.previewWidth||960}" height="${project.previewHeight||540}" alt="" loading="lazy" decoding="async" draggable="false">`;
-  if (!project.effect) return `<div class="project-card-preview${project.previewClass?` project-card-preview--${project.previewClass}`:''}"${project.previewEffect?` data-project-effect="${project.previewEffect}"`:''} aria-hidden="true">${image}</div>`;
+  if (!project.effect) return `<div class="project-card-preview" aria-hidden="true">${image}</div>`;
   return `<div class="project-preview project-preview--polaroid" data-project-effect="polaroid" aria-hidden="true"><div class="photo-print"><div class="photo-image">${image}<span class="photo-emulsion"></span></div><span class="photo-sheen"></span></div></div>`;
 }
 function granTurismoCard(project) {
@@ -52,6 +52,13 @@ function battlefrontCard(project) {
   const panels = [matchup.player, matchup.opponent].map(({ drawing, name }) => `<div class="battlefront-panel battlefront-panel--${drawing}">${lineFighter(drawing, name)}</div>`).join('');
   return `<li class="project-card project-tone--light project-card--battlefront"><a class="directory-link" href="${project.href}" aria-labelledby="battlefront-card-title" draggable="false"><div class="battlefront-matchup" aria-hidden="true">${panels}</div><div class="battlefront-caption"><h2 id="battlefront-card-title">${project.title}</h2></div></a></li>`;
 }
+function musicCard(project) {
+  const photo = `${project.href}assets/prototype-in-hand`;
+  const sizes = '(max-width: 400px) calc(100vw - 32px), (max-width: 600px) 92vw, (max-width: 1232px) calc(46vw - 10px), 550px';
+  const photoLayer = className => `<img class="${className}" src="${photo}-900.webp" srcset="${photo}-900.webp 900w, ${photo}-1800.webp 1800w" sizes="${sizes}" width="900" height="1200" alt="" loading="lazy" decoding="async" draggable="false">`;
+  const title = project.title.replace(' Music', '<br>Music');
+  return `<li class="project-card project-card--music"><a class="directory-link" href="${project.href}" aria-labelledby="music-card-title" draggable="false"><div class="music-card-art">${photoLayer('music-card-photo')}<h2 id="music-card-title">${title}</h2>${photoLayer('music-card-photo music-card-foreground')}</div></a></li>`;
+}
 function figuresCard(project) {
   const row = `<span>${project.title}</span><span aria-hidden="true">${project.title}</span>`;
   const decorativeRow = `<div class="figures-title-row" aria-hidden="true">${row}</div>`;
@@ -61,7 +68,7 @@ const entries = projects.map((p,i)=>{
   if (p.layout === 'gran-turismo') return granTurismoCard(p);
   if (p.layout === 'vr') return vrCard(p);
   if (p.layout === 'battlefront') return battlefrontCard(p);
-  if (p.previewEffect === 'device') return `<li class="project-card project-tone--light project-card--music"><a class="directory-link" href="${p.href}" aria-labelledby="music-card-title" draggable="false"><div class="project-card-preview project-card-preview--device" data-project-effect="device" aria-hidden="true"><img src="${p.previewImage}" width="1000" height="800" alt="" loading="lazy" decoding="async" draggable="false"></div><h2 id="music-card-title">World Sensing<br>Music Station</h2></a></li>`;
+  if (p.layout === 'music') return musicCard(p);
   if (p.layout === 'figures') return figuresCard(p);
   const media=preview(p);
   const kind = p.kind ? `<p class="project-kind">${p.kind}</p>` : '';
@@ -88,12 +95,12 @@ fs.writeFileSync(output, `<!doctype html>
 <meta name="theme-color" content="#061b62"><meta name="description" content="Games, tools, and experiments in interaction by Smart Chen.">
 <title>Projects — Smart Chen</title>${siteFavicon('../')}
 <link rel="preload" href="../assets/fonts/gotham/gotham-book.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../assets/fonts/gotham/gotham.css"><link rel="stylesheet" href="projects.css?rev=vr-shelf-card-bleed">
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../assets/fonts/gotham/gotham.css"><link rel="stylesheet" href="projects.css?rev=music-station-photo">
 ${projectHeaderAssets('../')}
 <link rel="stylesheet" href="polaroid-entry.css?rev=20261125-return">
 <script type="module" blocking="render" src="polaroid-entry.mjs?rev=20261125-return"></script>
 <script type="module" src="home-return.mjs"></script>
-<script type="module" src="projects.mjs?rev=20261117-atlas-cover"></script></head>
+<script type="module" src="projects.mjs?rev=music-station-photo"></script></head>
 <body class="projects-directory" id="top"><a class="projects-skip" href="#main">Skip to projects</a>
 ${header}
 <main class="projects-main" id="main"><div class="projects-intro"><h1 id="page-title">{ Projects }</h1></div>
