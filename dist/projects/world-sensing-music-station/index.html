@@ -8,8 +8,8 @@
   <link rel="icon" type="image/x-icon" href="../../favicon.ico?rev=20261028-white">
   <title>World Sensing Music Station — Smart Chen</title>
   <link rel="stylesheet" href="../../site.css">
-  <link rel="stylesheet" href="station.css">
-  <script type="module" src="station.mjs"></script>
+  <link rel="stylesheet" href="station.css?rev=prototype-motion">
+  <script type="module" src="station.mjs?rev=prototype-motion"></script>
   <noscript><style>.scene-controls,.play-controls,.spatial-world,.inspect-button,.process-tools button,.video-poster button{display:none}</style></noscript>
   <link rel="stylesheet" href="../../project-header.css?v=20261027-aligned">
   <link rel="stylesheet" href="../../gallery-entry.css?rev=20261024-shared-entry">
@@ -28,7 +28,12 @@
   <main>
     <div class="instrument-story">
       <div class="scene" data-chapter="hero">
-        <figure class="hero-photo"><img src="assets/prototype-in-hand-1800.webp" srcset="assets/prototype-in-hand-900.webp 900w, assets/prototype-in-hand-1800.webp 1800w" sizes="(max-width:900px) 92vw, 46vw" width="3024" height="4032" fetchpriority="high" alt="Holding the handmade music station in a familiar room, its loop of light glowing around exposed circuits."><figcaption>World Sensing Music Station / working prototype</figcaption></figure>
+        <figure class="hero-video">
+          <video src="assets/prototype-motion.mp4" poster="assets/prototype-motion-poster.webp" width="720" height="960" preload="metadata" muted loop playsinline controls aria-label="Handheld music station with a glowing light loop and changing LED display">
+            <a href="assets/prototype-motion.mp4">Watch the working prototype</a>
+          </video>
+          <figcaption>World Sensing Music Station / working prototype</figcaption>
+        </figure>
         <div class="spatial-world" aria-label="A schematic space for moving the music station">
           <svg class="room-svg" viewBox="0 0 1000 740" aria-hidden="true">
             <defs><linearGradient id="room-floor" x2="0" y2="1"><stop stop-color="#151b17"/><stop offset="1" stop-color="#090c09"/></linearGradient></defs>

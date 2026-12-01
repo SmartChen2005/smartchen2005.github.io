@@ -6,6 +6,7 @@ import './process-viewer.mjs';
 const engine=new PlaceEngine();
 const $=selector=>document.querySelector(selector);
 const scene=$('.scene'),model=$('.device-model'),story=$('.instrument-story');
+const heroFigure=$('.hero-video'),heroVideo=heroFigure.querySelector('video');
 const range=$('#distance-input'),status=$('#record-status');
 const soundButton=$('#sound-toggle'),motionButton=$('#motion-toggle');
 const world=$('.spatial-world'),worldControl=$('#world-control'),stage=$('.device-stage');
@@ -189,7 +190,18 @@ document.addEventListener('keydown',event=>{if(story.contains(event.target)&&!so
 function updatePause(){document.body.classList.toggle('motion-paused',paused);motionButton.textContent=paused?'Resume playback ▷':'Pause playback Ⅱ';motionButton.setAttribute('aria-pressed',String(paused));lastFrame=0;lastTick=performance.now();if(paused)silenceTones();}
 motionButton.addEventListener('click',()=>{paused=!paused;updatePause();if(!paused)start();});
 
-let scrollQueued=false;
+let scrollQueued=false,heroVideoVisible=false,resumeHeroVideo=true;
+function setHeroVideoVisible(show) {
+  if(show===heroVideoVisible)return;
+  heroVideoVisible=show;
+  if(!show){
+    resumeHeroVideo=!heroVideo.paused;
+    heroVideo.pause();
+  }else if(resumeHeroVideo&&heroVideo.muted&&!reduced.matches){
+    // A browser that blocks autoplay still exposes its native play control.
+    void heroVideo.play().catch(()=>{});
+  }
+}
 function syncScroll() {
   scrollQueued=false;
   const play=$('#playground').getBoundingClientRect();
@@ -205,6 +217,9 @@ function syncScroll() {
   if(nextVisible&&!visible){lastFrame=0;lastTick=performance.now();}
   if(!nextVisible&&visible)void suspendAudio();
   visible=nextVisible;
+  heroFigure.style.opacity=String(1-clamp(progress/.4,0,1));
+  heroFigure.style.visibility=progress>=.4?'hidden':'visible';
+  setHeroVideoVisible(visible&&progress<.4);
   worldControl.disabled=progress<.92||scene.classList.contains('is-inspecting');
   $('#follow-toggle').disabled=worldControl.disabled;
   if(visible&&audioUnlocked&&sound)void activateAudio();
@@ -218,12 +233,12 @@ window.addEventListener('pointermove',event=>{
   pointerX=3+(event.clientX/innerWidth-.5)*5;pointerY=-5+(event.clientY/innerHeight-.5)*3;start();
 },{passive:true});
 document.documentElement.addEventListener('pointerleave',()=>{pointerX=3;pointerY=-5;});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){visible=false;cancelAnimationFrame(frame);frame=0;lastFrame=0;void suspendAudio();}else{lastTick=performance.now();syncScroll();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){visible=false;setHeroVideoVisible(false);cancelAnimationFrame(frame);frame=0;lastFrame=0;void suspendAudio();}else{lastTick=performance.now();syncScroll();}});
 window.addEventListener('blur',()=>{pointerX=3;pointerY=-5;endWorldDrag();void suspendAudio();});
 window.addEventListener('focus',()=>{if(audioUnlocked)void activateAudio();});
-window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);frame=0;void suspendAudio();});
+window.addEventListener('pagehide',()=>{setHeroVideoVisible(false);cancelAnimationFrame(frame);frame=0;void suspendAudio();});
 window.addEventListener('pageshow',()=>{lastTick=performance.now();syncScroll();});
-reduced.addEventListener('change',()=>{lastFrame=0;matrixOffset=0;paintMatrix();renderSequencer();syncScroll();start();});
+reduced.addEventListener('change',()=>{if(reduced.matches)heroVideo.pause();lastFrame=0;matrixOffset=0;paintMatrix();renderSequencer();syncScroll();start();});
 // Keep the musical clock running while reduced motion suppresses visual movement.
 function start(){if(!frame&&visible&&!paused&&!document.hidden)frame=requestAnimationFrame(animate);}
 function animate(time) {
@@ -293,12 +308,12 @@ $('#follow-toggle').addEventListener('click',event=>{following=!following;event.
 
 function paintSpace(time){
   const pose=roomPose(worldU,engine.distance),rect=world.getBoundingClientRect(),sceneRect=scene.getBoundingClientRect();
-  const photoBox=$('.hero-photo img').getBoundingClientRect();
-  const phone=innerWidth<=900,heroWidth=photoBox.width*1.08;
+  const videoBox=heroVideo.getBoundingClientRect();
+  const phone=innerWidth<=900,heroWidth=videoBox.width*1.08;
   const inspecting=scene.classList.contains('is-inspecting')&&!phone;
-  // Align the reconstructed coil with the coil in the uncropped photograph.
-  const heroY=photoBox.top-sceneRect.top+photoBox.height*.6+heroWidth*.018;
-  const heroX=photoBox.left-sceneRect.left+photoBox.width*.56-heroWidth*.019;
+  // Align the reconstructed coil with the prototype in the uncropped clip.
+  const heroY=videoBox.top-sceneRect.top+videoBox.height*.6+heroWidth*.018;
+  const heroX=videoBox.left-sceneRect.left+videoBox.width*.56-heroWidth*.019;
   const roomX=rect.left-sceneRect.left+(inspecting ? 560 : pose.device.x)/1000*rect.width;
   const roomY=inspecting ? Math.max(0,Math.min(innerHeight,sceneRect.bottom))*.46-sceneRect.top : rect.top-sceneRect.top+pose.device.y/740*rect.height;
   const travel=clamp((progress-.4)/.6,0,1),smooth=travel*travel*(3-2*travel);
@@ -306,8 +321,6 @@ function paintSpace(time){
   stage.style.top=`${heroY+(roomY-heroY)*smooth}px`;
   stage.style.width=`${heroWidth+(rect.width*(inspecting ? .94 : .28)-heroWidth)*smooth}px`;
   stage.style.opacity=String(clamp((progress-.06)/.32,0,1));
-  $('.hero-photo').style.opacity=String(1-clamp(progress/.4,0,1));
-  $('.hero-photo').style.visibility=progress>=.4?'hidden':'visible';
   world.style.opacity=String(travel*(inspecting ? .12 : 1));
   world.style.visibility=progress>.05?'visible':'hidden';
   worldControl.style.pointerEvents=progress>.92&&!inspecting?'auto':'none';

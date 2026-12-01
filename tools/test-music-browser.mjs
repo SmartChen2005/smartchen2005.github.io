@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 import {FAMILIAR_ROUTE,placeNotes} from '../dist/projects/world-sensing-music-station/place-score.mjs';
-const {chromium}=createRequire(import.meta.url)('playwright');
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright');
 const browser=await chromium.launch({headless:true,channel:process.env.PLAYWRIGHT_CHANNEL||'chrome',args:['--autoplay-policy=document-user-activation-required']});
-const output='tools/music-qa';fs.mkdirSync(output,{recursive:true});
+const output=process.env.MUSIC_QA_OUTPUT||'tools/music-qa';fs.mkdirSync(output,{recursive:true});
 const url=process.env.MUSIC_TEST_URL||'http://127.0.0.1:4173/projects/world-sensing-music-station/';
 const errors=[];
 try {
@@ -20,13 +20,25 @@ try {
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(url);
   assert.equal(await page.locator('.step.has-note').count(),0);
   assert.equal(await page.evaluate(()=>window.__audioContext.state),'suspended');
-  assert.equal(await page.locator('.hero-photo img').evaluate(img=>img.naturalWidth>0),true);
+  const hero=page.locator('.hero-video video');
+  await page.waitForFunction(()=>document.querySelector('.hero-video video').currentTime>.1);
+  assert.deepEqual(await hero.evaluate(video=>[video.videoWidth,video.videoHeight,video.muted,video.loop,video.controls]),[720,960,true,true,true]);
   await page.screenshot({path:output+'/place-hero.png'});
   await page.evaluate(()=>scrollTo({top:260,behavior:'instant'}));await page.waitForTimeout(100);
-  const photo=await page.locator('.hero-photo').evaluate(el=>Number(el.style.opacity));
+  const videoOpacity=await page.locator('.hero-video').evaluate(el=>Number(el.style.opacity));
   const model=await page.locator('.device-stage').evaluate(el=>Number(el.style.opacity));
-  assert(photo>0&&photo<1&&model>0&&model<1,'Photo and model share an intermediate scroll frame');
+  assert(videoOpacity>0&&videoOpacity<1&&model>0&&model<1,'Video and model share an intermediate scroll frame');
   await page.screenshot({path:output+'/place-transition.png'});
+  await page.evaluate(()=>scrollTo({top:750,behavior:'instant'}));
+  await page.waitForFunction(()=>document.querySelector('.hero-video video').paused);
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+  await page.waitForFunction(()=>!document.querySelector('.hero-video video').paused);
+  await hero.evaluate(video=>video.pause());
+  await page.evaluate(()=>scrollTo({top:750,behavior:'instant'}));
+  await page.locator('.hero-video').waitFor({state:'hidden'});
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+  await page.locator('.hero-video').waitFor({state:'visible'});
+  assert(await hero.evaluate(video=>video.paused),'A manual pause survives scrolling back to the opening video');
   await page.locator('a[href="#playground"]').last().click();await page.waitForTimeout(800);
   assert(await page.locator('#world-control').isEnabled());
   await page.locator('#route-demo').click();await page.waitForTimeout(12300);
@@ -66,8 +78,9 @@ try {
   for(const [width,height] of [[320,568],[390,844],[700,871],[768,1024],[844,390],[1024,768],[1440,600]]){
     const device=await browser.newContext({viewport:{width,height},hasTouch:width<=900,isMobile:width<=900,reducedMotion:'reduce'}),p=await device.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(url);
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-    const photo=await p.locator('.hero-photo').boundingBox(),thesis=await p.locator('.hero-bottom').boundingBox();
-    if(width<=520)assert(photo.y+photo.height<=thesis.y+1,'Phone photo and thesis do not overlap');
+    const video=await p.locator('.hero-video').boundingBox(),thesis=await p.locator('.hero-bottom').boundingBox();
+    if(width<=520)assert(video.y+video.height<=thesis.y+1,'Phone video and thesis do not overlap');
+    assert(await p.locator('.hero-video video').evaluate(media=>media.paused&&media.currentTime===0),'Reduced motion starts on the poster');
     await p.screenshot({path:output+`/place-hero-${width}.png`});
     await p.locator('a[href="#playground"]').last().click();await p.waitForTimeout(150);
     assert.equal(await p.evaluate(()=>innerWidth),width,'The transition cannot expand a mobile layout viewport');
@@ -80,8 +93,8 @@ try {
     await p.locator('[data-process-page="12"]').click();await p.locator('#viewer-image').evaluate(img=>img.decode());assert.match(await p.locator('#viewer-title').textContent(),/13 \/ 13/);assert(await p.locator('#viewer-next').isDisabled());await p.keyboard.press('Escape');
     await device.close();
   }
-  const plain=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}}),p=await plain.newPage();await p.goto(url);assert(await p.locator('.hero-photo img').isVisible());assert.equal(await p.locator('.process-sheet a').count(),13);await plain.close();
+  const plain=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}}),p=await plain.newPage();await p.goto(url);assert(await p.locator('.hero-video video[controls]').isVisible());assert.equal(await p.locator('.process-sheet a').count(),13);await plain.close();
   const unavailable=await browser.newContext();await unavailable.addInitScript(()=>{window.AudioContext=undefined;window.webkitAudioContext=undefined;});const broken=await unavailable.newPage();await broken.goto(url);assert(await broken.locator('#sound-toggle').isDisabled());await unavailable.close();
   assert.deepEqual(errors,[]);
-  console.log('Passed: photo/model scroll frame; identical repeated route audio; real non-clipping soft audio; eight-step recording/replay; mute, pause, mode retention and manual takeover; all 13 PDF pages, viewer zoom/arrows/Escape/focus; seven responsive layouts, reduced motion, no-JS and unavailable audio.');
+  console.log('Passed: muted opening video, visibility and pause behavior, video/model scroll frame; identical repeated route audio; real non-clipping soft audio; eight-step recording/replay; mute, pause, mode retention and manual takeover; all 13 PDF pages, viewer zoom/arrows/Escape/focus; seven responsive layouts, reduced motion, no-JS and unavailable audio.');
 } finally { await browser.close(); }

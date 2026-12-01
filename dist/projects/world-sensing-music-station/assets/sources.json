@@ -73,6 +73,14 @@
       "origin": "User attachment, imported 2026-10-20; original EXIF retained."
     }
   ],
+  "heroVideo": {
+    "file": "prototype-motion.mp4",
+    "sha256": "dec93bc2cf44389af0be96b4045794f8ee566286566fd13a71b1e6fb8dc3ae64",
+    "displaySize": [720, 960],
+    "origin": "User attachment, imported byte for byte on 2026-12-01.",
+    "poster": "prototype-motion-poster.webp",
+    "posterSha256": "35783a2fe4661d60bac8870650d8b56dd50b4a1cf012d11b4ddd9d269b87e675"
+  },
   "sketches": [
     {
       "pdfPage": 2,

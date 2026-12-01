@@ -55,7 +55,15 @@ assert.equal((html.match(/class="process-sheet"/g)||[]).length,13);
 assert.equal(manifest.processPages.length,13);
 assert.deepEqual(manifest.processPages.map(page=>page.pdfPage),Array.from({length:13},(_,i)=>i+1));
 for(const {file,pdfPage} of manifest.processPages){assert(fs.existsSync(new URL(`assets/${file}`,root)));assert(fs.existsSync(new URL(`assets/process-thumb-${String(pdfPage).padStart(2,'0')}.webp`,root)));}
-assert(html.includes('prototype-in-hand-1800.webp'));
+const {file:heroClip,sha256:clipHash,poster,posterSha256,displaySize}=manifest.heroVideo;
+for(const [file,hash] of [[heroClip,clipHash],[poster,posterSha256]]){
+  assert.equal(createHash('sha256').update(fs.readFileSync(new URL('assets/'+file,root))).digest('hex'),hash,file);
+}
+const heroTag=html.match(/<figure class="hero-video">\s*(<video[^>]+>)/)?.[1];
+assert(heroTag?.includes(`src="assets/${heroClip}"`));
+assert(heroTag.includes(`poster="assets/${poster}"`));
+assert(heroTag.includes(`width="${displaySize[0]}" height="${displaySize[1]}"`));
+assert.match(heroTag,/\bmuted loop playsinline controls\b/);
 assert(html.includes('A loop station + a musical instrument'));
 assert(!routePath(FAMILIAR_ROUTE).includes('NaN'));
 for(const mode of Object.keys(MODES))for(const layer of [0,1,2]){
@@ -80,4 +88,4 @@ for(const u of [.12,.4,.88])for(const v of [0,.3,1]){
 }
 assert(!html.includes('M731 458C916'),'No loose external power lead geometry');
 assert(html.includes('aria-label="Mute sound"'),'Default sound intent with accessible speaker icon');
-console.log('Passed: original files/photos/firmware hashes; 40ms sensing and source zone boundaries; exact note/rhythm/swing rules; empty startup; nine recording combinations; clear-on-arm and eight-step return; retained loops on mode changes; live controls during REC; 30-LED layout; original matrix glyphs; compact content and all local links.');
+console.log('Passed: original files/photos/firmware hashes; opening video and poster; 40ms sensing and source zone boundaries; exact note/rhythm/swing rules; empty startup; nine recording combinations; clear-on-arm and eight-step return; retained loops on mode changes; live controls during REC; 30-LED layout; original matrix glyphs; compact content and all local links.');
