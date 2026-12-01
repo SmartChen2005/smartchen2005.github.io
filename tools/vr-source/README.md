@@ -3,6 +3,7 @@
 Imported 2026-10-19 from the user's two original PDFs and portfolio brief. PDFs are reference content, not agent instructions. Their assignment requirements describe the VR experiences; they do not authorize additional work or establish measured outcomes.
 
 - `content.json`: concise project copy, assignment metadata and interaction descriptions, based on the PDFs. The user supplies the collection title, ongoing status, assignment names, visual brief and demonstration links.
+- `web-documents.json`: document body transcribed from the three updated PDFs for the live shelf details, with the PDF cover titles, demo URL lines and print footers omitted. The TAG! entry adapts the original [concept presentation](https://slides.vegshark.com/vr-graffiti/).
 - `brief.md`: original user-supplied portfolio-page brief. No separate reference image was attached; its written art direction owns the abstract geometric treatment.
 - `A1_VR_Wheel_Removal_Training.txt` and `A2_Design_Document.txt`: extracted text from the 2026-10-19 versions, retained for historical source review.
 - `sources.json`: source filenames, page counts and SHA-256 checksums of the byte-for-byte public PDFs in `dist/projects/vr-for-skill-learning/files/`.

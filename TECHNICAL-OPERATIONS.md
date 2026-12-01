@@ -105,6 +105,11 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-11-30 — Read the VR design documents beside their demonstrations
+
+- `tools/vr-source/web-documents.json` contains the body of the three supplied design PDFs and a TAG! text adaptation grounded in the concept presentation. `node tools/render-vr.mjs` renders the document bodies into the shelf project details.
+- Keep the document in the main scroll flow. The desktop media column stays visible as the reader scrolls, and phones place the media above the text.
+
 ### 2026-11-29 — Expand the VR shelf into in-page project details
 
 - Use the four project records in `tools/vr-source/content.json` for shelf titles, summaries, descriptions and media links. `node tools/render-vr.mjs` updates the marked project detail section and the archive.

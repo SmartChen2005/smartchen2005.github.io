@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const content = JSON.parse(fs.readFileSync(path.join(root, 'tools/vr-source/content.json'), 'utf8'));
+const webDocuments = JSON.parse(fs.readFileSync(path.join(root, 'tools/vr-source/web-documents.json'), 'utf8'));
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const e = escape;
 
@@ -141,15 +142,28 @@ function shelfStudy(record) {
 }
 
 function shelfResources(record) {
-  if (!record.video) return `<a class="project-resource" href="${e(record.presentation)}">Open concept presentation</a>`;
+  if (!record.video) return `${shelfStudy(record)}
+          <a class="project-resource" href="${e(record.presentation)}">Open concept presentation</a>`;
   return `<div class="project-player">
             <button class="project-play" type="button" data-video="${record.video}" data-start="${record.start}">
               <img src="https://i.ytimg.com/vi/${record.video}/hqdefault.jpg" loading="lazy" alt="">
               <span><svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M4 1.5L13 7.5 4 13.5Z" fill="currentColor"/></svg> Play demonstration</span>
             </button>
           </div>
-          <a class="project-resource" href="https://www.youtube.com/watch?v=${record.video}&amp;t=${record.start}s" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
-          <a class="project-resource project-document" href="files/${e(record.pdf)}" target="_blank" rel="noopener noreferrer"><span>Read the design document</span><small>PDF · ${record.pages} ${record.pages === 1 ? 'page' : 'pages'}</small></a>`;
+          <a class="project-resource" href="https://www.youtube.com/watch?v=${record.video}&amp;t=${record.start}s" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>`;
+}
+
+function shelfDocument(record) {
+  return webDocuments[record.id].map(({ heading, blocks }) => {
+    const body = blocks.map(block => {
+      if (typeof block === 'string') return `<p>${e(block)}</p>`;
+      const list = block.ordered ? 'ol' : 'ul';
+      return `<${list}>${block.items.map(item => `<li>${e(item)}</li>`).join('')}</${list}>`;
+    }).join('\n              ');
+    return `<section class="document-section">${heading ? `<h3>${e(heading)}</h3>` : ''}
+              ${body}
+            </section>`;
+  }).join('\n            ');
 }
 
 function shelfProject(record) {
@@ -159,8 +173,13 @@ function shelfProject(record) {
           <p class="project-summary" id="${record.id}-summary">${e(record.summary)}</p>
         </header>
         <div class="project-columns">
-          <div class="project-story"><p>${e(record.description)}</p>${record.note ? `\n            <p>${e(record.note)}</p>` : ''}${shelfStudy(record)}</div>
-          <div class="project-resources">${shelfResources(record)}</div>
+          <aside class="project-resources" aria-label="${record.video ? 'Demonstration' : 'Concept presentation'}">${shelfResources(record)}</aside>
+          <div class="project-story">
+            <div class="project-document-text">
+            ${shelfDocument(record)}
+            </div>${record.pdf ? `
+            <a class="project-resource project-document" href="files/${e(record.pdf)}" target="_blank" rel="noopener noreferrer"><span>Open original PDF</span><small>PDF · ${record.pages} ${record.pages === 1 ? 'page' : 'pages'}</small></a>` : ''}${record.study ? '' : shelfStudy(record)}
+          </div>
         </div>
       </article>`;
 }

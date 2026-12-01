@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="shelf.css?v=room-lighting">
   <script type="module" src="shelf.mjs?v=room-lighting"></script>
   <link rel="stylesheet" href="poster.css?v=shelf-poster">
-  <link rel="stylesheet" href="details.css?v=room-lighting">
+  <link rel="stylesheet" href="details.css?v=reading-rail">
   <link rel="stylesheet" href="../../project-header.css?v=20261027-aligned">
   <link rel="stylesheet" href="../../gallery-entry.css?rev=20261024-shared-entry">
   <script type="module" src="../../gallery-entry.mjs?rev=20261024-shared-entry"></script>
@@ -80,8 +80,46 @@ LEARNING</p>
           <p class="project-summary" id="wheel-removal-training-summary">Learn the sequence for removing a vehicle wheel in VR.</p>
         </header>
         <div class="project-columns">
-          <div class="project-story"><p>A VR procedural training experience that teaches the sequence of removing a vehicle wheel through direct interaction with tools, guided actions, and immediate feedback.</p>
-            <p>Wall-mounted instructions and object highlights guide each action. Step gates keep the procedure in order; corrective messages explain what to do next while preserving valid progress.</p>
+          <aside class="project-resources" aria-label="Demonstration"><div class="project-player">
+            <button class="project-play" type="button" data-video="oPTZlXH334Q" data-start="17">
+              <img src="https://i.ytimg.com/vi/oPTZlXH334Q/hqdefault.jpg" loading="lazy" alt="">
+              <span><svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M4 1.5L13 7.5 4 13.5Z" fill="currentColor"/></svg> Play demonstration</span>
+            </button>
+          </div>
+          <a class="project-resource" href="https://www.youtube.com/watch?v=oPTZlXH334Q&amp;t=17s" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></aside>
+          <div class="project-story">
+            <div class="project-document-text">
+            <section class="document-section"><h3>Design and Learning Goals</h3>
+              <p>This is a virtual reality procedural training experience designed to teach users the process of removing a wheel from a car. The experience focuses on learning the correct sequence of actions through direct physical interaction with the vehicle and tools.</p>
+            </section>
+            <section class="document-section"><h3>Main Steps</h3>
+              <ol><li>Position the jack correctly, keeping its base grounded.</li><li>Slightly loosen all five lug nuts while the wheel is on the ground.</li><li>Pump the jack to raise the vehicle.</li><li>Fully remove the nuts, pull off the wheel, and place it in the rack.</li></ol>
+            </section>
+            <section class="document-section"><h3>Audience and prerequisites</h3>
+              <p>Novices and automotive students. No maintenance experience is required, only basic familiarity with VR controls.</p>
+            </section>
+            <section class="document-section"><h3>Learning outcomes</h3>
+              <p>By the end of the experience, the user should understand both how to perform each individual action and why the actions must be completed in the correct order. The goal is not to simulate every detail of changing a tire, but to teach a short and clearly structured real-world procedure.</p>
+            </section>
+            <section class="document-section"><h3>Interaction Design</h3>
+              <p>The interactions are designed to mirror the physical actions involved in wheel removal. The experience includes:</p>
+              <ul><li>Grab and Move: Picking up tools and handling the removed wheel.</li><li>Place: Positioning the jack beneath the car and placing the wheel in the designated rack.</li><li>Snap: Aligning the jack with its placement target and securing the wheel in the rack.</li><li>Tool Use: Aligning the impact wrench with each lug nut and pressing the trigger to loosen or remove it.</li><li>Mechanical Interaction: Pumping the jack handle to raise the vehicle.</li></ul>
+              <p>Alongside the wall-mounted instructions, environmental highlights guide users through the procedure. A highlighted floor area shows where to position the jack. During nut loosening and removal, the next suggested nut glows green, while the remaining nuts glow blue. The green highlight follows a star pattern, helping users identify their next action without numbered labels.</p>
+              <p>Snapping reduces the precision required for placement, allowing users to focus on the procedure. The wrench still requires socket alignment, reinforcing correct tool positioning.</p>
+            </section>
+            <section class="document-section"><h3>Instructional Design</h3>
+              <p>The four-step workflow provides clear structure, while the garage, car, and recognizable tools place learning in a realistic context. Users learn by positioning tools, pumping the jack, and removing the wheel. Simplified mechanics and automatic stand deployment keep attention on the procedure.</p>
+              <p>Instructions combine board text, object highlights, visible mechanical movement, and brief sound cues. These show users what to do and how their actions affect the task.</p>
+              <ul><li>Correct action: A confirmation message, tone, and visible change acknowledge progress.</li><li>Incorrect action: An error tone and corrective message explain what to do next. Existing progress is preserved.</li><li>Step completion: The board marks the step green with “DONE,” and the progress bar advances.</li><li>Next step: Instructions and highlights shift to the next required action.</li></ul>
+              <p>Training completes when the removed wheel is secured in the rack. Users can reset the session to practice again.</p>
+            </section>
+            <section class="document-section"><h3>Learning-Related Error Handling</h3>
+              <p>Step gates prevent lifting before loosening, removing nuts before support, and pulling the wheel before all nuts are removed.</p>
+              <p>Incorrect actions produce specific guidance, such as “Loosen the lug nuts before raising the vehicle.” Current instructions remain visible, and valid progress is preserved.</p>
+              <p>After 18 seconds without progress, required highlights become brighter and pulse faster. Dropped tools can return to their starting positions. Reset restores the training while preserving player position and tracking.</p>
+            </section>
+            </div>
+            <a class="project-resource project-document" href="files/A1_VR_Wheel_Removal_Training.pdf" target="_blank" rel="noopener noreferrer"><span>Open original PDF</span><small>PDF · 2 pages</small></a>
           <section class="project-study" data-study="wheel" data-space="garage" aria-label="Interactive diagram">
             <svg viewBox="0 0 840 520" aria-hidden="true" class="wheel-diagram">
   <defs><pattern id="wheel-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" class="drawing-grid"/></pattern></defs>
@@ -108,15 +146,8 @@ LEARNING</p>
 </svg>
             <div class="study-controls" role="group" aria-label="Illustration steps"><button type="button" aria-label="Position the jack" aria-pressed="true" data-study-step="0">1</button><button type="button" aria-label="Loosen the five lug nuts" aria-pressed="false" data-study-step="1">2</button><button type="button" aria-label="Raise the vehicle" aria-pressed="false" data-study-step="2">3</button><button type="button" aria-label="Remove and store the wheel" aria-pressed="false" data-study-step="3">4</button></div>
             <div class="study-notes" aria-live="polite"><p><strong>Position the jack</strong> Align the jack with its highlighted target beneath the car, keeping the base grounded.</p><p hidden><strong>Loosen the five lug nuts</strong> Slightly loosen every nut while the wheel is on the ground. The green highlight suggests the next nut in a star pattern.</p><p hidden><strong>Raise the vehicle</strong> Pump the jack handle to lift the vehicle. This step unlocks after all five nuts have been loosened.</p><p hidden><strong>Remove and store the wheel</strong> Fully remove the nuts, pull off the wheel, and secure it in the designated rack to complete training.</p></div>
-          </section></div>
-          <div class="project-resources"><div class="project-player">
-            <button class="project-play" type="button" data-video="oPTZlXH334Q" data-start="17">
-              <img src="https://i.ytimg.com/vi/oPTZlXH334Q/hqdefault.jpg" loading="lazy" alt="">
-              <span><svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M4 1.5L13 7.5 4 13.5Z" fill="currentColor"/></svg> Play demonstration</span>
-            </button>
+          </section>
           </div>
-          <a class="project-resource" href="https://www.youtube.com/watch?v=oPTZlXH334Q&amp;t=17s" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
-          <a class="project-resource project-document" href="files/A1_VR_Wheel_Removal_Training.pdf" target="_blank" rel="noopener noreferrer"><span>Read the design document</span><small>PDF · 2 pages</small></a></div>
         </div>
       </article>
       <article class="project-detail" id="garage-ready" aria-labelledby="garage-ready-name" hidden>
@@ -125,8 +156,32 @@ LEARNING</p>
           <p class="project-summary" id="garage-ready-summary">Practice finding supplies and preparing a garage workspace in VR.</p>
         </header>
         <div class="project-columns">
-          <div class="project-story"><p>A VR learning experience where users navigate between a home garage and an auto parts store, locate supplies, organize equipment, and reuse tools across multiple preparation tasks.</p>
-            <p>Three tasks cover tire care, wiper care, and oil service preparation. Inventory and storage locations persist between scenes during the session, so earlier purchases can become tools for later tasks.</p>
+          <aside class="project-resources" aria-label="Demonstration"><div class="project-player">
+            <button class="project-play" type="button" data-video="BIA2i71Cy2g" data-start="11">
+              <img src="https://i.ytimg.com/vi/BIA2i71Cy2g/hqdefault.jpg" loading="lazy" alt="">
+              <span><svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M4 1.5L13 7.5 4 13.5Z" fill="currentColor"/></svg> Play demonstration</span>
+            </button>
+          </div>
+          <a class="project-resource" href="https://www.youtube.com/watch?v=BIA2i71Cy2g&amp;t=11s" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></aside>
+          <div class="project-story">
+            <div class="project-document-text">
+            <section class="document-section">
+              <p>Garage Ready VR teaches equipment preparation across a Home Garage and an Auto Parts Store. Three tasks cover tire care, wiper care, and oil service preparation. The car provides context; the activity focuses on supplies and tool reuse.</p>
+            </section>
+            <section class="document-section"><h3>Spatial Design</h3>
+              <p>The two scenes separate shopping from workspace preparation. The garage has a clear central route, perimeter storage, a task board, an arrivals table, and a workbench. The larger store organizes six departments around open aisles and overhead signs. Learners select labeled exit doors to switch scenes. Distinct garage and store door designs make these connections recognizable. Inventory and storage locations persist between scenes during the session, allowing earlier purchases to be retrieved later.</p>
+            </section>
+            <section class="document-section"><h3>Locomotion</h3>
+              <p>The default setup enables teleportation, continuous movement, and snap turning together. I recommend teleportation for longer trips to limit sustained visual motion. Right-stick forward and release targets floor Teleportation Areas or the fixed workbench Teleportation Anchor. The left stick supports walking and strafing; right-stick sideways turns 45 degrees. Collision boundaries, a soft black movement vignette, and scene-transition fades support comfort. Clear arrival positions help users reorient. Headset comfort still needs evaluation.</p>
+            </section>
+            <section class="document-section"><h3>Wayfinding</h3>
+              <p>Overhead signs, a store directory, and north-up maps show departments, exits, and the learner’s position. Selecting a directory category highlights its department. The portable map and checklist stay on the left hand, leaving the right hand clear for carrying. Checklist labels identify what to buy, store, or bring to the bench. At arrival, the fade clears near entrance guidance and a short sound confirms the transition. Labeled doors and raised task buttons make the next actions visible.</p>
+            </section>
+            <section class="document-section"><h3>Learning</h3>
+              <p>Learners travel to find missing supplies, organize purchases, and retrieve saved tools for later tasks. Repeated visits are intended to connect equipment categories with remembered locations. Recognizable objects, shelves, and a workbench place these decisions in a practical setting. Holding objects and releasing them into matching snap zones connects instructions with physical actions. New purchases count as ready after storage; reused tools must reach the workbench. Confirmation checks readiness before advancing. Learning benefits remain design goals rather than measured outcomes.</p>
+            </section>
+            </div>
+            <a class="project-resource project-document" href="files/A2_Design_Document.pdf" target="_blank" rel="noopener noreferrer"><span>Open original PDF</span><small>PDF · 1 page</small></a>
           <section class="project-study" data-study="map" data-space="garage" aria-label="Interactive diagram">
             <svg viewBox="0 0 840 520" aria-hidden="true" class="space-diagram">
   <defs><pattern id="map-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" class="drawing-grid"/></pattern></defs>
@@ -152,15 +207,8 @@ LEARNING</p>
 </svg>
             <div class="study-controls" role="group" aria-label="Illustration steps"><button type="button" aria-label="Find what's missing" aria-pressed="true" data-study-step="0">1</button><button type="button" aria-label="Collect the supplies" aria-pressed="false" data-study-step="1">2</button><button type="button" aria-label="Store, retrieve, prepare" aria-pressed="false" data-study-step="2">3</button></div>
             <div class="study-notes" aria-live="polite"><p><strong>Find what's missing</strong> Start at the Home Garage task board. Tire care, wiper care, and oil service preparation each call for different supplies and reusable tools.</p><p hidden><strong>Collect the supplies</strong> Travel to the Auto Parts Store. Use six signed departments, the directory, and the left-hand map and checklist to locate the missing supplies.</p><p hidden><strong>Store, retrieve, prepare</strong> Return to the Home Garage. Store new purchases, retrieve saved tools, and bring reusable tools to the workbench before confirming readiness.</p></div>
-          </section></div>
-          <div class="project-resources"><div class="project-player">
-            <button class="project-play" type="button" data-video="BIA2i71Cy2g" data-start="11">
-              <img src="https://i.ytimg.com/vi/BIA2i71Cy2g/hqdefault.jpg" loading="lazy" alt="">
-              <span><svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M4 1.5L13 7.5 4 13.5Z" fill="currentColor"/></svg> Play demonstration</span>
-            </button>
+          </section>
           </div>
-          <a class="project-resource" href="https://www.youtube.com/watch?v=BIA2i71Cy2g&amp;t=11s" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
-          <a class="project-resource project-document" href="files/A2_Design_Document.pdf" target="_blank" rel="noopener noreferrer"><span>Read the design document</span><small>PDF · 1 page</small></a></div>
         </div>
       </article>
       <article class="project-detail" id="pitch-together" aria-labelledby="pitch-together-name" hidden>
@@ -169,16 +217,45 @@ LEARNING</p>
           <p class="project-summary" id="pitch-together-summary">Learn to pitch a tent together in a two-player VR experience.</p>
         </header>
         <div class="project-columns">
-          <div class="project-story"><p>A two-player VR lesson in pitching a tent in a forest clearing. Either player can place the tent body. Each then assembles a pole, helps raise the frame, secures their side, and completes a final inspection.</p>
-            <p>Tracked head and hand movements make a partner’s gestures visible. A shared progress board, matching part markings, placement cues, and a Signal partner control help the pair agree on what to do next.</p></div>
-          <div class="project-resources"><div class="project-player">
+          <aside class="project-resources" aria-label="Demonstration"><div class="project-player">
             <button class="project-play" type="button" data-video="dZAPvBlLmd4" data-start="0">
               <img src="https://i.ytimg.com/vi/dZAPvBlLmd4/hqdefault.jpg" loading="lazy" alt="">
               <span><svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M4 1.5L13 7.5 4 13.5Z" fill="currentColor"/></svg> Play demonstration</span>
             </button>
           </div>
-          <a class="project-resource" href="https://www.youtube.com/watch?v=dZAPvBlLmd4&amp;t=0s" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
-          <a class="project-resource project-document" href="files/Pitch_Together_Design_Document.pdf" target="_blank" rel="noopener noreferrer"><span>Read the design document</span><small>PDF · 2 pages</small></a></div>
+          <a class="project-resource" href="https://www.youtube.com/watch?v=dZAPvBlLmd4&amp;t=0s" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></aside>
+          <div class="project-story">
+            <div class="project-document-text">
+            <section class="document-section"><h3>Collaboration and Roles</h3>
+              <p>Most of the job are evenly split between two users.</p>
+              <ul><li>User 1 (Cyan): assembles pole A, supports the west lift handle, installs the two west stakes, and inspects the west side.</li><li>User 2 (Amber): assembles pole B, supports the east lift handle, installs the two east stakes, and inspects the east side.</li></ul>
+              <p>Either player can place the tent body. Avatar colors, role labels, and matching part markings identify responsibilities.</p>
+              <p>The main coordination step is raising the frame. Both players must hold their assigned handles at the same time for four seconds. One person cannot advance this step alone. Releasing a handle early lowers the partially raised frame, allowing the pair to try again. Players can agree on a countdown before lifting and warn each other before letting go. Both players must also complete their own final inspection.</p>
+              <p>This division creates positive interdependence: each learner has an essential contribution. Learning with a partner provides opportunities to observe an action, explain the next step, and discuss mistakes. The shared lift makes communication part of performing the procedure.</p>
+            </section>
+            <section class="document-section"><h3>Networking</h3>
+              <p>I used Unity Netcode for GameObjects 2.7.0 with Unity Transport 2.6.0. This integrates with the Unity and XR Interaction Toolkit project and supports a local host and client session without an external account or cloud service. One device hosts while participating as a player; the other joins over the same local network through the nearby-camp list or a manually entered host IP address. The session supports two players.</p>
+              <p>The network synchronizes:</p>
+              <ul><li>Presence: player roles and head and hand positions and rotations.</li><li>Objects: positions, rotations, and the player currently holding each item.</li><li>Progress and events: pole installation, raising, stakes, inspections, and shared step cues.</li></ul>
+              <p>Headset and controller input, locomotion control, interface focus, and ambient forest audio remain local. The resulting tracked poses are shared so the partner can see movement.</p>
+            </section>
+            <section class="document-section"><h3>Object Control</h3>
+              <ul><li>The host checks interactions and task order.</li><li>Only one player can hold an object at a time. The first valid grab request wins.</li></ul>
+            </section>
+            <section class="document-section"><h3>Session continuity</h3>
+              <ul><li>Late joiners receive the current progress and object states.</li><li>If a client leaves, held items reset and completed progress remains.</li><li>If the host leaves, the session ends.</li></ul>
+            </section>
+            <section class="document-section"><h3>Awareness and Communication</h3>
+              <p>The partner avatar follows the user’s tracked head and hands, making looking, reaching, and gesturing visible. Role colors and labels distinguish the two learners. A shared progress board shows the current stage, while numbered parts, matching targets, placement highlights, and sound cues help explain what to do next. A Signal partner control provides a shared attention cue.</p>
+              <p>Players communicate through visible gestures and spoken discussion using in-person speech or an external voice call. Integrated voice chat is not included. The lift encourages explicit readiness checks, and the final inspection invites each learner to describe what they checked before confirming completion.</p>
+            </section>
+            <section class="document-section"><h3>Learning</h3>
+              <p>The lesson scaffolds the procedure through short stages: place the tent body, assemble and install both poles, raise the frame together, secure the stakes, and inspect both sides. Immediate placement feedback lets learners recognize valid actions and recover from mistakes. Observing a partner and discussing the sequence supports social learning, while separate responsibilities encourage active participation.</p>
+              <p>The forest clearing places the activity in a recognizable camping setting, supporting situated learning through context and spatial relationships. Snap targets and automatic sleeve installation reduce manipulation demands so learners can focus on sequence and coordination. Fabric handling, clipping, threading, and hammering are simplified, and inspection is a learner sign-off rather than an automatic measurement of tent safety. The experience is intended as an introduction to the procedure, with physical practice needed for real equipment.</p>
+            </section>
+            </div>
+            <a class="project-resource project-document" href="files/Pitch_Together_Design_Document.pdf" target="_blank" rel="noopener noreferrer"><span>Open original PDF</span><small>PDF · 2 pages</small></a>
+          </div>
         </div>
       </article>
       <article class="project-detail" id="tag" aria-labelledby="tag-name" hidden>
@@ -187,11 +264,30 @@ LEARNING</p>
           <p class="project-summary" id="tag-summary">Explore graffiti lettering through recorded spray gestures in VR.</p>
         </header>
         <div class="project-columns">
-          <div class="project-story"><p>Learn the art of graffiti in VR through recorded gestures.</p>
-            <p>The concept takes learners from observing an expert stroke to tracing and reproducing it on their own. The spray study compares how distance, hand speed, and angle affect the line.</p>
+          <aside class="project-resources" aria-label="Concept presentation">
           <button class="study-play" type="button" data-study-play aria-controls="tag-study">Play stroke study</button>
-          <iframe class="project-study-embed" id="tag-study" title="Practicing Stroke Techniques" data-src="https://slides.vegshark.com/vr-graffiti/#slide-8" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe></div>
-          <div class="project-resources"><a class="project-resource" href="https://slides.vegshark.com/vr-graffiti/">Open concept presentation</a></div>
+          <iframe class="project-study-embed" id="tag-study" title="Practicing Stroke Techniques" data-src="https://slides.vegshark.com/vr-graffiti/#slide-8" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+          <a class="project-resource" href="https://slides.vegshark.com/vr-graffiti/">Open concept presentation</a></aside>
+          <div class="project-story">
+            <div class="project-document-text">
+            <section class="document-section"><h3>Why teach graffiti in VR?</h3>
+              <p>TAG! proposes a virtual studio for beginners to practice the movement behind graffiti lettering. Access to suitable practice spaces, material costs, and safety can make repeated practice difficult. The studio gives learners a place to rehearse how distance, speed, and hand movement shape a mark.</p>
+            </section>
+            <section class="document-section"><h3>Learning sequence</h3>
+              <ol><li>Observe an expert’s recorded hand movement to see how a stroke is made.</li><li>Trace the stroke with visual guidance.</li><li>Reproduce it as the guides are gradually removed.</li><li>Remix the shapes and techniques into an original tag.</li></ol>
+              <p>Watching a demonstration supports observational learning. Gradually removing the guides scaffolds independent practice. Making a personal piece gives learners a way to put what they learned into use.</p>
+            </section>
+            <section class="document-section"><h3>Tools and stroke control</h3>
+              <p>The spray can is the first tool planned for the prototype. The marker and roller are possible extensions for precise outlines and broader fills. The stroke study compares a steady pass with changes in distance, speed, and angle. It illustrates how a close pass can drip, a distant pass can look faint, a slow pass can leave buildup, and a tilted can can distribute paint unevenly.</p>
+            </section>
+            <section class="document-section"><h3>Lettering and creative practice</h3>
+              <p>Learners can inspect individual letters in a reference alphabet for shape and proportion, then progress to words and tags. A free-practice space proposes concrete, brick, and shipping-container surfaces for experimenting with techniques and developing a personal style. A later concept explores turning the artist’s recorded gestures and pauses into a three-dimensional artwork.</p>
+            </section>
+            <section class="document-section"><h3>Proposed implementation</h3>
+              <p>The concept specifies Meta Quest 3S, Unity, C#, and XR Interaction Toolkit. The planned spray responds to tracked hand position, speed, angle, and distance from the wall. Recorded expert movements would drive replay and guided practice.</p>
+            </section>
+            </div>
+          </div>
         </div>
       </article>
       <!-- project-details:end -->

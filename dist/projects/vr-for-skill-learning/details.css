@@ -40,7 +40,8 @@
 }
 .project-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template-areas: "document media";
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: clamp(32px, 6vw, 85px);
   align-items: start;
   animation: project-contents 360ms var(--poster-ease) 95ms backwards;
@@ -49,9 +50,27 @@
   from { opacity: 0; transform: translateY(28px) }
   to { opacity: 1; transform: none }
 }
-.project-story > p { margin: 0 0 1em; max-width: 55ch; line-height: 1.65 }
-.project-story > p:first-child { font-weight: 600 }
-.project-resources { display: grid; align-content: start }
+.project-story { grid-area: document }
+.project-document-text { max-width: 64ch; line-height: 1.68 }
+.document-section + .document-section { margin-top: clamp(24px, 3vw, 40px) }
+.document-section h3 {
+  margin: 0 0 .55em;
+  color: var(--poster-ink);
+  font-size: clamp(21px, 2vw, 27px);
+  line-height: 1.16;
+  letter-spacing: -.025em;
+}
+.document-section :is(p, ol, ul) { margin-block: 0 }
+.document-section :is(ol, ul) { padding-inline-start: 1.45em }
+.document-section :is(p, ol, ul) + :is(p, ol, ul) { margin-top: .75em }
+.document-section li + li { margin-top: .4em }
+.project-resources {
+  grid-area: media;
+  position: sticky;
+  top: 24px;
+  display: grid;
+  align-content: start;
+}
 .project-player {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -89,7 +108,7 @@
   text-decoration: none;
 }
 .project-resource:hover { color: var(--blue) }
-.project-document { font-weight: 600 }
+.project-document { margin-block: 24px 16px; font-weight: 600 }
 .project-document small { font-weight: 400; white-space: nowrap }
 
 .project-study {
@@ -152,7 +171,10 @@
 @media (max-width: 700px) {
   .project-heading { margin-top: 12px }
   .project-title { font-size: clamp(34px, 8.5vw, 55px) }
-  .project-columns { grid-template-columns: 1fr; gap: 27px }
+  .project-columns { grid-template-areas: "media" "document"; grid-template-columns: 1fr; gap: 32px }
+}
+@media (max-width: 700px), (max-height: 430px) {
+  .project-resources { position: static }
 }
 @media (prefers-reduced-motion: reduce) {
   .scene, .project-study .room-outline { transition: none }

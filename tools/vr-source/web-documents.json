@@ -1,0 +1,218 @@
+{
+  "wheel-removal-training": [
+    {
+      "heading": "Design and Learning Goals",
+      "blocks": [
+        "This is a virtual reality procedural training experience designed to teach users the process of removing a wheel from a car. The experience focuses on learning the correct sequence of actions through direct physical interaction with the vehicle and tools."
+      ]
+    },
+    {
+      "heading": "Main Steps",
+      "blocks": [
+        {
+          "ordered": true,
+          "items": [
+            "Position the jack correctly, keeping its base grounded.",
+            "Slightly loosen all five lug nuts while the wheel is on the ground.",
+            "Pump the jack to raise the vehicle.",
+            "Fully remove the nuts, pull off the wheel, and place it in the rack."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Audience and prerequisites",
+      "blocks": [
+        "Novices and automotive students. No maintenance experience is required, only basic familiarity with VR controls."
+      ]
+    },
+    {
+      "heading": "Learning outcomes",
+      "blocks": [
+        "By the end of the experience, the user should understand both how to perform each individual action and why the actions must be completed in the correct order. The goal is not to simulate every detail of changing a tire, but to teach a short and clearly structured real-world procedure."
+      ]
+    },
+    {
+      "heading": "Interaction Design",
+      "blocks": [
+        "The interactions are designed to mirror the physical actions involved in wheel removal. The experience includes:",
+        {
+          "items": [
+            "Grab and Move: Picking up tools and handling the removed wheel.",
+            "Place: Positioning the jack beneath the car and placing the wheel in the designated rack.",
+            "Snap: Aligning the jack with its placement target and securing the wheel in the rack.",
+            "Tool Use: Aligning the impact wrench with each lug nut and pressing the trigger to loosen or remove it.",
+            "Mechanical Interaction: Pumping the jack handle to raise the vehicle."
+          ]
+        },
+        "Alongside the wall-mounted instructions, environmental highlights guide users through the procedure. A highlighted floor area shows where to position the jack. During nut loosening and removal, the next suggested nut glows green, while the remaining nuts glow blue. The green highlight follows a star pattern, helping users identify their next action without numbered labels.",
+        "Snapping reduces the precision required for placement, allowing users to focus on the procedure. The wrench still requires socket alignment, reinforcing correct tool positioning."
+      ]
+    },
+    {
+      "heading": "Instructional Design",
+      "blocks": [
+        "The four-step workflow provides clear structure, while the garage, car, and recognizable tools place learning in a realistic context. Users learn by positioning tools, pumping the jack, and removing the wheel. Simplified mechanics and automatic stand deployment keep attention on the procedure.",
+        "Instructions combine board text, object highlights, visible mechanical movement, and brief sound cues. These show users what to do and how their actions affect the task.",
+        {
+          "items": [
+            "Correct action: A confirmation message, tone, and visible change acknowledge progress.",
+            "Incorrect action: An error tone and corrective message explain what to do next. Existing progress is preserved.",
+            "Step completion: The board marks the step green with “DONE,” and the progress bar advances.",
+            "Next step: Instructions and highlights shift to the next required action."
+          ]
+        },
+        "Training completes when the removed wheel is secured in the rack. Users can reset the session to practice again."
+      ]
+    },
+    {
+      "heading": "Learning-Related Error Handling",
+      "blocks": [
+        "Step gates prevent lifting before loosening, removing nuts before support, and pulling the wheel before all nuts are removed.",
+        "Incorrect actions produce specific guidance, such as “Loosen the lug nuts before raising the vehicle.” Current instructions remain visible, and valid progress is preserved.",
+        "After 18 seconds without progress, required highlights become brighter and pulse faster. Dropped tools can return to their starting positions. Reset restores the training while preserving player position and tracking."
+      ]
+    }
+  ],
+  "garage-ready": [
+    {
+      "blocks": [
+        "Garage Ready VR teaches equipment preparation across a Home Garage and an Auto Parts Store. Three tasks cover tire care, wiper care, and oil service preparation. The car provides context; the activity focuses on supplies and tool reuse."
+      ]
+    },
+    {
+      "heading": "Spatial Design",
+      "blocks": [
+        "The two scenes separate shopping from workspace preparation. The garage has a clear central route, perimeter storage, a task board, an arrivals table, and a workbench. The larger store organizes six departments around open aisles and overhead signs. Learners select labeled exit doors to switch scenes. Distinct garage and store door designs make these connections recognizable. Inventory and storage locations persist between scenes during the session, allowing earlier purchases to be retrieved later."
+      ]
+    },
+    {
+      "heading": "Locomotion",
+      "blocks": [
+        "The default setup enables teleportation, continuous movement, and snap turning together. I recommend teleportation for longer trips to limit sustained visual motion. Right-stick forward and release targets floor Teleportation Areas or the fixed workbench Teleportation Anchor. The left stick supports walking and strafing; right-stick sideways turns 45 degrees. Collision boundaries, a soft black movement vignette, and scene-transition fades support comfort. Clear arrival positions help users reorient. Headset comfort still needs evaluation."
+      ]
+    },
+    {
+      "heading": "Wayfinding",
+      "blocks": [
+        "Overhead signs, a store directory, and north-up maps show departments, exits, and the learner’s position. Selecting a directory category highlights its department. The portable map and checklist stay on the left hand, leaving the right hand clear for carrying. Checklist labels identify what to buy, store, or bring to the bench. At arrival, the fade clears near entrance guidance and a short sound confirms the transition. Labeled doors and raised task buttons make the next actions visible."
+      ]
+    },
+    {
+      "heading": "Learning",
+      "blocks": [
+        "Learners travel to find missing supplies, organize purchases, and retrieve saved tools for later tasks. Repeated visits are intended to connect equipment categories with remembered locations. Recognizable objects, shelves, and a workbench place these decisions in a practical setting. Holding objects and releasing them into matching snap zones connects instructions with physical actions. New purchases count as ready after storage; reused tools must reach the workbench. Confirmation checks readiness before advancing. Learning benefits remain design goals rather than measured outcomes."
+      ]
+    }
+  ],
+  "pitch-together": [
+    {
+      "heading": "Collaboration and Roles",
+      "blocks": [
+        "Most of the job are evenly split between two users.",
+        {
+          "items": [
+            "User 1 (Cyan): assembles pole A, supports the west lift handle, installs the two west stakes, and inspects the west side.",
+            "User 2 (Amber): assembles pole B, supports the east lift handle, installs the two east stakes, and inspects the east side."
+          ]
+        },
+        "Either player can place the tent body. Avatar colors, role labels, and matching part markings identify responsibilities.",
+        "The main coordination step is raising the frame. Both players must hold their assigned handles at the same time for four seconds. One person cannot advance this step alone. Releasing a handle early lowers the partially raised frame, allowing the pair to try again. Players can agree on a countdown before lifting and warn each other before letting go. Both players must also complete their own final inspection.",
+        "This division creates positive interdependence: each learner has an essential contribution. Learning with a partner provides opportunities to observe an action, explain the next step, and discuss mistakes. The shared lift makes communication part of performing the procedure."
+      ]
+    },
+    {
+      "heading": "Networking",
+      "blocks": [
+        "I used Unity Netcode for GameObjects 2.7.0 with Unity Transport 2.6.0. This integrates with the Unity and XR Interaction Toolkit project and supports a local host and client session without an external account or cloud service. One device hosts while participating as a player; the other joins over the same local network through the nearby-camp list or a manually entered host IP address. The session supports two players.",
+        "The network synchronizes:",
+        {
+          "items": [
+            "Presence: player roles and head and hand positions and rotations.",
+            "Objects: positions, rotations, and the player currently holding each item.",
+            "Progress and events: pole installation, raising, stakes, inspections, and shared step cues."
+          ]
+        },
+        "Headset and controller input, locomotion control, interface focus, and ambient forest audio remain local. The resulting tracked poses are shared so the partner can see movement."
+      ]
+    },
+    {
+      "heading": "Object Control",
+      "blocks": [
+        {
+          "items": [
+            "The host checks interactions and task order.",
+            "Only one player can hold an object at a time. The first valid grab request wins."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Session continuity",
+      "blocks": [
+        {
+          "items": [
+            "Late joiners receive the current progress and object states.",
+            "If a client leaves, held items reset and completed progress remains.",
+            "If the host leaves, the session ends."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Awareness and Communication",
+      "blocks": [
+        "The partner avatar follows the user’s tracked head and hands, making looking, reaching, and gesturing visible. Role colors and labels distinguish the two learners. A shared progress board shows the current stage, while numbered parts, matching targets, placement highlights, and sound cues help explain what to do next. A Signal partner control provides a shared attention cue.",
+        "Players communicate through visible gestures and spoken discussion using in-person speech or an external voice call. Integrated voice chat is not included. The lift encourages explicit readiness checks, and the final inspection invites each learner to describe what they checked before confirming completion."
+      ]
+    },
+    {
+      "heading": "Learning",
+      "blocks": [
+        "The lesson scaffolds the procedure through short stages: place the tent body, assemble and install both poles, raise the frame together, secure the stakes, and inspect both sides. Immediate placement feedback lets learners recognize valid actions and recover from mistakes. Observing a partner and discussing the sequence supports social learning, while separate responsibilities encourage active participation.",
+        "The forest clearing places the activity in a recognizable camping setting, supporting situated learning through context and spatial relationships. Snap targets and automatic sleeve installation reduce manipulation demands so learners can focus on sequence and coordination. Fabric handling, clipping, threading, and hammering are simplified, and inspection is a learner sign-off rather than an automatic measurement of tent safety. The experience is intended as an introduction to the procedure, with physical practice needed for real equipment."
+      ]
+    }
+  ],
+  "tag": [
+    {
+      "heading": "Why teach graffiti in VR?",
+      "blocks": [
+        "TAG! proposes a virtual studio for beginners to practice the movement behind graffiti lettering. Access to suitable practice spaces, material costs, and safety can make repeated practice difficult. The studio gives learners a place to rehearse how distance, speed, and hand movement shape a mark."
+      ]
+    },
+    {
+      "heading": "Learning sequence",
+      "blocks": [
+        {
+          "ordered": true,
+          "items": [
+            "Observe an expert’s recorded hand movement to see how a stroke is made.",
+            "Trace the stroke with visual guidance.",
+            "Reproduce it as the guides are gradually removed.",
+            "Remix the shapes and techniques into an original tag."
+          ]
+        },
+        "Watching a demonstration supports observational learning. Gradually removing the guides scaffolds independent practice. Making a personal piece gives learners a way to put what they learned into use."
+      ]
+    },
+    {
+      "heading": "Tools and stroke control",
+      "blocks": [
+        "The spray can is the first tool planned for the prototype. The marker and roller are possible extensions for precise outlines and broader fills. The stroke study compares a steady pass with changes in distance, speed, and angle. It illustrates how a close pass can drip, a distant pass can look faint, a slow pass can leave buildup, and a tilted can can distribute paint unevenly."
+      ]
+    },
+    {
+      "heading": "Lettering and creative practice",
+      "blocks": [
+        "Learners can inspect individual letters in a reference alphabet for shape and proportion, then progress to words and tags. A free-practice space proposes concrete, brick, and shipping-container surfaces for experimenting with techniques and developing a personal style. A later concept explores turning the artist’s recorded gestures and pauses into a three-dimensional artwork."
+      ]
+    },
+    {
+      "heading": "Proposed implementation",
+      "blocks": [
+        "The concept specifies Meta Quest 3S, Unity, C#, and XR Interaction Toolkit. The planned spray responds to tracked hand position, speed, angle, and distance from the wall. Recorded expert movements would drive replay and guided practice."
+      ]
+    }
+  ]
+}

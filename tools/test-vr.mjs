@@ -5,12 +5,16 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
 const root = 'dist/projects/vr-for-skill-learning-archive';
+const live = 'dist/projects/vr-for-skill-learning';
 const source = JSON.parse(fs.readFileSync('tools/vr-source/content.json', 'utf8'));
+const webDocuments = JSON.parse(fs.readFileSync('tools/vr-source/web-documents.json', 'utf8'));
 const html = fs.readFileSync(`${root}/index.html`, 'utf8');
 const data = fs.readFileSync(`${root}/interaction-data.mjs`, 'utf8');
+const liveHtml = fs.readFileSync(`${live}/index.html`, 'utf8').replaceAll('\r\n', '\n');
 execFileSync(process.execPath, ['tools/render-vr.mjs']);
 assert.equal(fs.readFileSync(`${root}/index.html`, 'utf8'), html, 'Published HTML must match the maintained source');
 assert.equal(fs.readFileSync(`${root}/interaction-data.mjs`, 'utf8'), data, 'Interaction descriptions must match the maintained source');
+assert.equal(fs.readFileSync(`${live}/index.html`, 'utf8'), liveHtml, 'Shelf details must match the maintained source');
 const assets = JSON.parse(fs.readFileSync('tools/vr-source/sources.json', 'utf8'));
 assert.deepEqual(assets.documents.map(({ file, pages }) => [file, pages]), source.assignments.map(({ pdf, pages }) => [pdf, pages]), 'Every linked PDF has matching archive metadata');
 for (const asset of assets.documents) {
@@ -57,14 +61,17 @@ for (const variant of ['', '-compact', '-wide']) {
   const screenshot = `assets/vr-shelf-screenshot${variant}.webp`;
   assert(card.includes(screenshot) && fs.existsSync(path.join('dist/projects', screenshot)));
 }
-const live = 'dist/projects/vr-for-skill-learning';
-const liveHtml = fs.readFileSync(path.join(live, 'index.html'), 'utf8');
 assert(!liveHtml.includes('Original project archive'), 'The archive link stays out of the shelf poster');
 for (const record of [...source.assignments, source.concept]) {
   assert(liveHtml.includes(`data-project="${record.id}" aria-controls="${record.id}"`));
   const detail = liveHtml.split(`class="project-detail" id="${record.id}"`)[1]?.split('</article>')[0] ?? '';
   assert(detail.includes(`${record.title}</h2>`));
   assert(detail.includes(`id="${record.id}-summary">${record.summary}</p>`));
+  const document = detail.split('class="project-document-text">')[1]?.split('</div>')[0] ?? '';
+  assert(!document.includes('Demo Video:'), 'The demonstration link belongs in the media column');
+  for (const { heading } of webDocuments[record.id]) {
+    if (heading) assert(document.includes(`<h3>${heading}</h3>`), `Missing document section: ${record.id} / ${heading}`);
+  }
 }
 for (const record of source.assignments) {
   assert(liveHtml.includes(`data-video="${record.video}" data-start="${record.start}"`));
