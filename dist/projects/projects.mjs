@@ -3,6 +3,10 @@ const links = [...document.querySelectorAll('.projects-main .directory-link')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const forcedColors = matchMedia('(forced-colors: active)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const allowsPreviewMotion = () => finePointer.matches && !reducedMotion.matches && !forcedColors.matches && !document.hidden;
+const musicCard = document.querySelector('.project-card--music .directory-link');
+const musicVideo = musicCard.querySelector('.music-card-video');
+let musicHover;
 const spring = value => ({value, target:value, velocity:0});
 const presses = links.map(element => ({element, ...spring(1)}));
 let frame = 0, previous = 0;
@@ -94,13 +98,33 @@ function clearEffect(effect) {
   }
   if (effect.kind==='vr') effect.surface.style.removeProperty('--vr-map-curl');
 }
+async function playMusicPreview(event) {
+  if (!event.isPrimary || !['mouse','pen'].includes(event.pointerType) || !allowsPreviewMotion()) return;
+  const hover = {};
+  musicHover = hover;
+  if (!musicVideo.hasAttribute('src')) musicVideo.src = musicVideo.dataset.src;
+  if (musicVideo.readyState > 0) musicVideo.currentTime = 0;
+  try {
+    await musicVideo.play();
+    // The pointer may have left and returned while the clip was loading.
+    if (musicHover === hover) musicCard.classList.add('music-card-previewing');
+  } catch {
+    // Keep the still visible if playback fails or a pointer exit interrupts it.
+  }
+}
+function stopMusicPreview() {
+  musicHover = undefined;
+  musicCard.classList.remove('music-card-previewing');
+  musicVideo.pause();
+}
 function reset() {
   cancelAnimationFrame(frame); frame=0;
   for (const press of presses) {
     press.value=press.target=1; press.velocity=0;
     press.element.style.removeProperty('transform');
   }
-  const enabled=finePointer.matches && !reducedMotion.matches && !forcedColors.matches && !document.hidden;
+  stopMusicPreview();
+  const enabled=allowsPreviewMotion();
   for (const effect of effects) {
     clearEffect(effect); effect.ready=enabled;
     if (enabled) effect.element.setAttribute('data-effect-ready','');
@@ -108,6 +132,13 @@ function reset() {
     render(effect);
   }
 }
+musicCard.addEventListener('pointerenter',playMusicPreview,{passive:true});
+musicCard.addEventListener('pointerleave',stopMusicPreview,{passive:true});
+musicCard.addEventListener('pointercancel',stopMusicPreview,{passive:true});
+musicVideo.addEventListener('error',()=>{
+  stopMusicPreview();
+  musicVideo.removeAttribute('src');
+});
 for (const press of presses) {
   press.element.addEventListener('pointerdown',event=>{
     if (event.isPrimary && event.button===0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) pressTarget(press,.985);
@@ -124,6 +155,10 @@ for (const effect of effects) {
 }
 const observer=new IntersectionObserver(entries=>{
   for (const entry of entries) {
+    if (entry.target===musicCard) {
+      if (!entry.isIntersecting) stopMusicPreview();
+      continue;
+    }
     const effect=effects.find(item=>item.element===entry.target);
     effect.visible=entry.isIntersecting;
     if (effect.kind==='vr' && entry.intersectionRatio>=.35 && !reducedMotion.matches && !forcedColors.matches) {
@@ -133,6 +168,7 @@ const observer=new IntersectionObserver(entries=>{
   }
 },{threshold:[0,.35]});
 effects.forEach(effect=>observer.observe(effect.element));
+observer.observe(musicCard);
 window.addEventListener('pointerup',release,{passive:true});
 window.addEventListener('pointercancel',release,{passive:true});
 window.addEventListener('blur',reset);

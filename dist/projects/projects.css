@@ -202,7 +202,7 @@ html:has(.projects-directory)::-webkit-scrollbar-track { background: var(--proje
 }
 .projects-main .project-card--music .directory-link {
   position: relative;
-  min-height: clamp(15rem, 56cqi, 20rem);
+  min-height: clamp(15rem, 60cqi, 21rem);
   padding: 0;
   overflow: hidden;
 }
@@ -211,10 +211,10 @@ html:has(.projects-directory)::-webkit-scrollbar-track { background: var(--proje
   inset: 0 auto auto 50%;
   aspect-ratio: 3 / 4;
   /* Keep the photo full-bleed even when the neighboring card sets a taller row. */
-  height: max(133.333cqi, 142%);
-  transform: translate(-50%, -29.5%);
+  height: max(133.333cqi, 137%);
+  transform: translate(-50%, -27%);
 }
-.music-card-photo {
+.music-card-photo, .music-card-video {
   position: absolute;
   inset: 0;
   display: block;
@@ -222,13 +222,16 @@ html:has(.projects-directory)::-webkit-scrollbar-track { background: var(--proje
   height: 100%;
   pointer-events: none;
 }
+.music-card-video { visibility: hidden; }
+.music-card-previewing .music-card-video { visibility: visible; }
+.music-card-previewing .music-card-foreground { visibility: hidden; }
 .music-card-art h2 {
   position: absolute;
-  inset: 30.3% 4% auto;
+  inset: 28% 4% auto;
   margin: 0;
-  font-size: clamp(1.5rem, 9.3cqi, 3.5rem);
+  font-size: clamp(1.5rem, 11.5cqi, 4.25rem);
   font-weight: 700;
-  line-height: .91;
+  line-height: .87;
   letter-spacing: -.07em;
   text-align: center;
   text-shadow: 0 2px 18px #15120880;
@@ -260,7 +263,7 @@ html:has(.projects-directory)::-webkit-scrollbar-track { background: var(--proje
   }
   .music-card-art { position: static; height: auto; aspect-ratio: auto; transform: none; }
   .music-card-art h2 { position: static; text-shadow: none; }
-  .music-card-photo { display: none; }
+  .music-card-photo, .music-card-video { display: none; }
 }
 
 .projects-main .project-card--driveframe .directory-link { gap: 10px; padding: 12px; }

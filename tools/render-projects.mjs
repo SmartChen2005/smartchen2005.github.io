@@ -54,10 +54,12 @@ function battlefrontCard(project) {
 }
 function musicCard(project) {
   const photo = `${project.href}assets/prototype-in-hand`;
+  const video = `${project.href}assets/prototype-motion.mp4`;
+  assert(fs.existsSync(new URL(video, output)), 'The Music Station hover clip must ship with Projects.');
   const sizes = '(max-width: 400px) calc(100vw - 32px), (max-width: 600px) 92vw, (max-width: 1232px) calc(46vw - 10px), 550px';
   const photoLayer = className => `<img class="${className}" src="${photo}-900.webp" srcset="${photo}-900.webp 900w, ${photo}-1800.webp 1800w" sizes="${sizes}" width="900" height="1200" alt="" loading="lazy" decoding="async" draggable="false">`;
   const title = project.title.replace(' Music', '<br>Music');
-  return `<li class="project-card project-card--music"><a class="directory-link" href="${project.href}" aria-labelledby="music-card-title" draggable="false"><div class="music-card-art">${photoLayer('music-card-photo')}<h2 id="music-card-title">${title}</h2>${photoLayer('music-card-photo music-card-foreground')}</div></a></li>`;
+  return `<li class="project-card project-card--music"><a class="directory-link" href="${project.href}" aria-labelledby="music-card-title" draggable="false"><div class="music-card-art">${photoLayer('music-card-photo')}<video class="music-card-video" data-src="${video}" width="720" height="960" preload="none" muted loop playsinline aria-hidden="true"></video><h2 id="music-card-title">${title}</h2>${photoLayer('music-card-photo music-card-foreground')}</div></a></li>`;
 }
 function figuresCard(project) {
   const row = `<span>${project.title}</span><span aria-hidden="true">${project.title}</span>`;
@@ -95,12 +97,12 @@ fs.writeFileSync(output, `<!doctype html>
 <meta name="theme-color" content="#061b62"><meta name="description" content="Games, tools, and experiments in interaction by Smart Chen.">
 <title>Projects — Smart Chen</title>${siteFavicon('../')}
 <link rel="preload" href="../assets/fonts/gotham/gotham-book.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../assets/fonts/gotham/gotham.css"><link rel="stylesheet" href="projects.css?rev=music-station-photo">
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../assets/fonts/gotham/gotham.css"><link rel="stylesheet" href="projects.css?rev=music-station-hover">
 ${projectHeaderAssets('../')}
 <link rel="stylesheet" href="polaroid-entry.css?rev=20261125-return">
 <script type="module" blocking="render" src="polaroid-entry.mjs?rev=20261125-return"></script>
 <script type="module" src="home-return.mjs"></script>
-<script type="module" src="projects.mjs?rev=music-station-photo"></script></head>
+<script type="module" src="projects.mjs?rev=music-station-hover"></script></head>
 <body class="projects-directory" id="top"><a class="projects-skip" href="#main">Skip to projects</a>
 ${header}
 <main class="projects-main" id="main"><div class="projects-intro"><h1 id="page-title">{ Projects }</h1></div>
