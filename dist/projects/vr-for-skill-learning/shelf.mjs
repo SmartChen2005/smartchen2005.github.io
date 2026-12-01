@@ -1,7 +1,33 @@
 import { wheelMotion, mapMotion } from '../assets/vr-study-motion.mjs';
 import studyData from '../vr-for-skill-learning-archive/interaction-data.mjs';
 
-document.querySelectorAll('[data-lamp]').forEach(lamp => {
+const themeSwitch = document.querySelector('[data-theme-toggle]');
+const floorLamp = document.querySelector('[data-room-light]');
+const themeStorageKey = 'vr-shelf:theme';
+
+function setRoomTheme(theme) {
+  document.documentElement.dataset.shelfTheme = theme;
+  themeSwitch.setAttribute('aria-pressed', String(theme === 'dark'));
+  floorLamp.setAttribute('aria-pressed', String(theme === 'light'));
+}
+
+let initialTheme = 'light';
+try {
+  if (localStorage.getItem(themeStorageKey) === 'dark') initialTheme = 'dark';
+} catch { /* Room lighting still works when storage is unavailable. */ }
+setRoomTheme(initialTheme);
+themeSwitch.hidden = false;
+
+function toggleRoomTheme() {
+  const theme = document.documentElement.dataset.shelfTheme === 'dark' ? 'light' : 'dark';
+  setRoomTheme(theme);
+  try { localStorage.setItem(themeStorageKey, theme); } catch { /* Keep the current theme. */ }
+}
+
+themeSwitch.addEventListener('click', toggleRoomTheme);
+floorLamp.addEventListener('click', toggleRoomTheme);
+
+document.querySelectorAll('[data-lamp]:not([data-room-light])').forEach(lamp => {
   lamp.addEventListener('click', () => {
     lamp.setAttribute('aria-pressed', String(lamp.getAttribute('aria-pressed') !== 'true'));
   });

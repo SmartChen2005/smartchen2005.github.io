@@ -2,11 +2,11 @@
 .scene { z-index: 4; pointer-events: none }
 .scene .object { pointer-events: auto }
 .poster-text { position: absolute; inset: 0; pointer-events: none }
-.poster-text > * { position: absolute; left: var(--x); top: var(--y); margin: 0; color: var(--ink); font-size: var(--size); text-align: var(--align); translate: var(--anchor); line-height: 1.05; font-weight: 800; letter-spacing: -.045em; white-space: pre; z-index: var(--layer) }
-.poster-0 { --x: 26.7%; --y: 53.5%; --size: 91px; --ink: #000000; --align: left; --anchor: 0%; --layer: 1 }
-.poster-1 { --x: 8.7%; --y: 67.3%; --size: 77px; --ink: #000000; --align: left; --anchor: 0%; --layer: 1 }
-.poster-2 { --x: 4.3%; --y: 5.8%; --size: min(93px, 6.4vw, 11svh); --ink: #000000; --align: left; --anchor: 0%; --layer: 5 }
-.poster-3 { --x: 70.2%; --y: 27.7%; --size: 127px; --ink: #000000; --align: left; --anchor: 0%; --layer: 1 }
+.poster-text > * { position: absolute; left: var(--x); top: var(--y); margin: 0; color: var(--poster-ink); font-size: var(--size); text-align: var(--align); translate: var(--anchor); line-height: 1.05; font-weight: 800; letter-spacing: -.045em; white-space: pre; z-index: var(--layer) }
+.poster-0 { --x: 26.7%; --y: 53.5%; --size: 91px; --align: left; --anchor: 0%; --layer: 1 }
+.poster-1 { --x: 8.7%; --y: 67.3%; --size: 77px; --align: left; --anchor: 0%; --layer: 1 }
+.poster-2 { --x: 4.3%; --y: 5.8%; --size: min(93px, 6.4vw, 11svh); --align: left; --anchor: 0%; --layer: 5 }
+.poster-3 { --x: 70.2%; --y: 27.7%; --size: 127px; --align: left; --anchor: 0%; --layer: 1 }
 @media (max-width: 700px) {
   .poster-0 { --x: 8%; --y: 10%; --size: 32px; }
   .poster-1 { --x: 8%; --y: 15.5%; --size: 22px; }
@@ -14,12 +14,13 @@
   .poster-3 { --x: 9%; --y: 59%; --size: 22px; }
 }
 .poster-script img { display: block; width: 2.7974em; height: auto }
+[data-shelf-theme="dark"] .poster-script img { filter: invert(1) }
 @font-face { font-family: 'Poster Serif'; src: url('../../assets/fonts/instrument-serif-italic.ttf') format('truetype'); font-style: italic; font-display: swap }
-.poster-4 { --x: 63.7%; --y: 4.8%; --size: 51px; --ink: #000; --align: left; --anchor: 0%; --layer: 1; font-family: 'Poster Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: normal }
+.poster-4 { --x: 63.7%; --y: 4.8%; --size: 51px; --align: left; --anchor: 0%; --layer: 1; font-family: 'Poster Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: normal }
 @media (max-width: 700px) {
   .poster-4 { --x: 9%; --y: 63%; --size: 22px }
 }
-.poster-5 { --x: 45.1%; --y: 7.7%; --size: 113px; --ink: #000; --align: left; --anchor: 0%; --layer: 1 }
+.poster-5 { --x: 45.1%; --y: 7.7%; --size: 113px; --align: left; --anchor: 0%; --layer: 1 }
 @media (max-width: 700px) {
   .poster-5 { --x: 9%; --y: 67%; --size: 22px }
 }
@@ -30,7 +31,7 @@
   bottom: 1.5%;
   padding: 6px;
   font-size: 12px;
-  color: #353235;
+  color: var(--ink);
 }
 .project-preview { display: none }
 .object.quest { cursor: auto }
@@ -72,7 +73,7 @@
     width: max-content;
     max-width: 86%;
     text-align: center;
-    color: #000;
+    color: var(--poster-ink);
     opacity: 0;
     pointer-events: none;
     transform: translateY(.9cqw);

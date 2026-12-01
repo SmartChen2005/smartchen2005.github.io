@@ -1,12 +1,39 @@
 :root {
   --ink: #232323;
+  --poster-ink: #000;
   --blue: #075cb7;
+  --link-ink: #2345a3;
+  --quiet-ink: #645f65;
+  --room-start: #f5f3f3;
+  --room-end: #eeebef;
+  --room-dots: #7c777b65;
+  --room-rule: #34303955;
+  --room-dialog: #f8f6f4;
+  --room-control: #ebe7e4;
+  --room-dialog-rule: #b9b5b3;
+  --room-focus: #244cc9;
   color-scheme: light;
   font: 16px/1.55 system-ui, sans-serif;
   background:
-    radial-gradient(circle, #7c777b65 .85px, transparent 1.4px) 8px 8px / 29px 29px fixed,
-    linear-gradient(112deg, #f5f3f3, #eeebef) fixed;
-  color: #232323;
+    radial-gradient(circle, var(--room-dots) .85px, transparent 1.4px) 8px 8px / 29px 29px fixed,
+    linear-gradient(112deg, var(--room-start), var(--room-end)) fixed;
+  color: var(--ink);
+}
+:root[data-shelf-theme="dark"] {
+  --ink: #e7e4e2;
+  --poster-ink: #f3f0ed;
+  --blue: #a5ccf5;
+  --link-ink: #a5ccf5;
+  --quiet-ink: #b7b1ba;
+  --room-start: #39393d;
+  --room-end: #29292d;
+  --room-dots: #b9b6c451;
+  --room-rule: #c6c0cd59;
+  --room-dialog: #35353b;
+  --room-control: #4b4a52;
+  --room-dialog-rule: #74717b;
+  --room-focus: #a5ccf5;
+  color-scheme: dark;
 }
 * { box-sizing: border-box }
 body {
@@ -17,9 +44,44 @@ body {
   grid-template-rows: auto minmax(0, 1fr);
 }
 .project-header.project-header--light {
+  position: relative;
   width: min(calc(100% - var(--header-gutter) * 2), 1360px);
   margin-inline: auto;
   border-bottom-color: transparent;
+}
+.shelf-theme-switch {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: inline-grid;
+  place-items: center;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.shelf-theme-switch[hidden] { display: none }
+.shelf-theme-switch:hover { background: color-mix(in srgb, var(--ink) 8%, transparent) }
+.shelf-theme-switch:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+.theme-divider, .shelf-theme-switch[aria-pressed="false"] .theme-moon,
+.shelf-theme-switch[aria-pressed="true"] .theme-sun { color: var(--quiet-ink) }
+:root[data-shelf-theme="dark"] .project-header__gallery-mark img { filter: brightness(0) invert(1) }
+@media (max-width: 700px) {
+  .project-header.project-header--light {
+    display: grid;
+    justify-content: center;
+    justify-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 68px;
+    padding-top: 5px;
+  }
+  .shelf-theme-switch { position: static; translate: none }
 }
 .shelf-main { position: relative; min-width: 0 }
 .room {
@@ -42,6 +104,7 @@ body {
   top: 7%;
   translate: -50%;
 }
+[data-shelf-theme="dark"] .cloud { filter: brightness(.63) }
 @media (max-width: 700px) {
   .cloud { width: 86vw; top: 20% }
 }
@@ -150,7 +213,7 @@ body {
 }
 .object:focus-visible { outline: none }
 .object:focus-visible img {
-  filter: var(--lamp-image, brightness(1)) drop-shadow(0 0 2px #244cc9) drop-shadow(0 0 3px #244cc9);
+  filter: var(--lamp-image, brightness(1)) drop-shadow(0 0 2px var(--room-focus)) drop-shadow(0 0 3px var(--room-focus));
 }
 .object[data-lamp]::before {
   content: '';
@@ -187,9 +250,10 @@ body {
 dialog {
   width: min(680px, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
-  border: 1px solid #b9b5b3;
+  border: 1px solid var(--room-dialog-rule);
   border-radius: 10px;
-  background: #f8f6f4;
+  background: var(--room-dialog);
+  color: var(--ink);
   padding: clamp(22px, 5vw, 42px);
   box-shadow: 0 16px 65px #34303940;
 }
@@ -199,9 +263,9 @@ button { font: inherit }
 .close { cursor: pointer }
 .close {
   position: absolute; top: 12px; right: 12px; width: 44px; height: 44px;
-  background: #ebe7e4; border: 0; border-radius: 50%; font-size: 24px;
+  background: var(--room-control); color: var(--ink); border: 0; border-radius: 50%; font-size: 24px;
 }
-a { color: #2345a3 }
+a { color: var(--link-ink) }
 @media (max-width: 700px) {
   .scene { width: min(136vw, 177.68svh); left: 46%; bottom: 12svh }
   .object { min-width: 44px; min-height: 44px }
