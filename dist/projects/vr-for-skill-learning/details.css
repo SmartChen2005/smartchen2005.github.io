@@ -68,9 +68,10 @@
   grid-area: media;
   position: sticky;
   top: 24px;
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
 }
+.project-resources > * { flex: none }
 .project-player {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -124,7 +125,7 @@
   --remove: 0;
   --ready: 0;
   --route-progress: 0;
-  margin-top: 10px;
+  margin-top: 18px;
 }
 .project-study svg { display: block; width: 100%; height: auto }
 [data-shelf-theme="dark"] .project-study {
@@ -175,6 +176,13 @@
 }
 @media (max-width: 700px), (max-height: 430px) {
   .project-resources { position: static }
+}
+@media (width > 700px) and (height > 430px) {
+  .project-resources:has(.project-study) {
+    max-height: calc(100svh - 48px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .scene, .project-study .room-outline { transition: none }

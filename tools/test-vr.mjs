@@ -69,6 +69,11 @@ for (const record of [...source.assignments, source.concept]) {
   assert(detail.includes(`id="${record.id}-summary">${record.summary}</p>`));
   const document = detail.split('class="project-document-text">')[1]?.split('</div>')[0] ?? '';
   assert(!document.includes('Demo Video:'), 'The demonstration link belongs in the media column');
+  if (record.steps || record.journey) {
+    const media = detail.split('class="project-resources"')[1]?.split('</aside>')[0] ?? '';
+    assert.match(media, /class="project-player"[\s\S]*class="project-study"/);
+    assert.equal((detail.match(/class="project-study"/g) ?? []).length, 1, 'Show the study once, below the video');
+  }
   for (const { heading } of webDocuments[record.id]) {
     if (heading) assert(document.includes(`<h3>${heading}</h3>`), `Missing document section: ${record.id} / ${heading}`);
   }

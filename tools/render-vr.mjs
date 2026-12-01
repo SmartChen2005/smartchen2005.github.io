@@ -150,7 +150,7 @@ function shelfResources(record) {
               <span><svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M4 1.5L13 7.5 4 13.5Z" fill="currentColor"/></svg> Play demonstration</span>
             </button>
           </div>
-          <a class="project-resource" href="https://www.youtube.com/watch?v=${record.video}&amp;t=${record.start}s" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>`;
+          <a class="project-resource" href="https://www.youtube.com/watch?v=${record.video}&amp;t=${record.start}s" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>${shelfStudy(record)}`;
 }
 
 function shelfDocument(record) {
@@ -178,7 +178,7 @@ function shelfProject(record) {
             <div class="project-document-text">
             ${shelfDocument(record)}
             </div>${record.pdf ? `
-            <a class="project-resource project-document" href="files/${e(record.pdf)}" target="_blank" rel="noopener noreferrer"><span>Open original PDF</span><small>PDF · ${record.pages} ${record.pages === 1 ? 'page' : 'pages'}</small></a>` : ''}${record.study ? '' : shelfStudy(record)}
+            <a class="project-resource project-document" href="files/${e(record.pdf)}" target="_blank" rel="noopener noreferrer"><span>Open original PDF</span><small>PDF · ${record.pages} ${record.pages === 1 ? 'page' : 'pages'}</small></a>` : ''}
           </div>
         </div>
       </article>`;
