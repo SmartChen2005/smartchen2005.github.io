@@ -6,7 +6,7 @@ The English research study uses a white surface, black type, and grayscale game 
 
 ## Projects — VR and Battlefront covers (2026-11-16)
 
-VR for Skill Learning follows Figures of Speech in the Projects grid. Its card shows a screenshot of the current shelf poster and links to the permanent project URL.
+VR for Skill Learning follows Figures of Speech in the Projects grid. Its card fills the existing frame with shape-specific captures of the light shelf poster, keeping the title readable. The card links to the permanent project URL.
 
 Opening the VR collection from Projects uses the site's native cross-document transition. The destination reveals its first screen through two soft-edged optical openings that merge into a full view over 620ms. The destination selects the effect only for forward navigation from Projects, so direct links and history keep their usual behavior. Reduced motion or forced colors skip the optical animation.
 

@@ -24,15 +24,6 @@
 @media (max-width: 700px) {
   .poster-5 { --x: 9%; --y: 67%; --size: 22px }
 }
-.poster-archive {
-  position: absolute;
-  z-index: 6;
-  right: 4%;
-  bottom: 1.5%;
-  padding: 6px;
-  font-size: 12px;
-  color: var(--ink);
-}
 .project-preview { display: none }
 .object.quest { cursor: auto }
 
@@ -44,23 +35,14 @@
   .poster-4 { --y: 4.8%; --size: 3.54cqw }
   .poster-5 { --y: 8.7%; --size: 7.85cqw }
 
-  :is(.poster-text > *, .poster-archive, .cloud) {
+  :is(.poster-text > *, .cloud) {
     --exit-x: -78cqw;
     transition: transform 320ms var(--poster-ease), opacity 240ms ease-out;
   }
-  :is(.poster-3, .poster-4, .poster-5, .poster-archive) { --exit-x: 78cqw }
-  .poster-archive {
-    transition-property: transform, opacity, visibility;
-    transition-duration: 320ms, 240ms, 0s;
-  }
-  :is([data-project-preview], [data-project-open]) :is(.poster-text > *, .poster-archive, .cloud) {
+  :is(.poster-3, .poster-4, .poster-5) { --exit-x: 78cqw }
+  :is([data-project-preview], [data-project-open]) :is(.poster-text > *, .cloud) {
     transform: translateX(var(--exit-x));
     opacity: 0;
-  }
-  :is([data-project-preview], [data-project-open]) .poster-archive {
-    visibility: hidden;
-    pointer-events: none;
-    transition-delay: 0s, 0s, 320ms;
   }
 
   .project-preview {
@@ -111,16 +93,16 @@
   }
   [data-project-preview="pointer"] .project-preview { pointer-events: auto }
   [data-project-open] .project-preview { opacity: 0; transition: none }
-  [data-project-preview="keyboard"] :is(.poster-text > *, .poster-archive, .cloud, .project-preview) {
+  [data-project-preview="keyboard"] :is(.poster-text > *, .cloud, .project-preview) {
     transition: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :is(.poster-text > *, .poster-archive, .cloud, .project-preview) { transition: none }
-    :is([data-project-preview], [data-project-open]) :is(.poster-text > *, .poster-archive, .cloud) { transform: none }
+    :is(.poster-text > *, .cloud, .project-preview) { transition: none }
+    :is([data-project-preview], [data-project-open]) :is(.poster-text > *, .cloud) { transform: none }
   }
 }
 
 @media (max-width: 700px) {
-  [data-project-open] :is(.poster-text, .poster-archive, .cloudscape) { visibility: hidden }
+  [data-project-open] :is(.poster-text, .cloudscape) { visibility: hidden }
 }

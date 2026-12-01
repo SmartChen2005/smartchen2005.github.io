@@ -53,10 +53,13 @@ const chapterIcons = [...html.matchAll(/class="chapter-icon" aria-hidden="true">
 assert.deepEqual(chapterIcons, [...source.assignments, source.concept].map(({ icon }) => icon));
 const card = projects.match(/<a class="directory-link" href="vr-for-skill-learning\/"[\s\S]*?<\/a>/)?.[0] ?? '';
 assert(card.includes('aria-labelledby="vr-card-title"') && card.includes(`<h2 id="vr-card-title">${source.title}</h2>`));
-assert(card.includes('assets/vr-shelf-screenshot.webp') && fs.existsSync('dist/projects/assets/vr-shelf-screenshot.webp'));
+for (const variant of ['', '-compact', '-wide']) {
+  const screenshot = `assets/vr-shelf-screenshot${variant}.webp`;
+  assert(card.includes(screenshot) && fs.existsSync(path.join('dist/projects', screenshot)));
+}
 const live = 'dist/projects/vr-for-skill-learning';
 const liveHtml = fs.readFileSync(path.join(live, 'index.html'), 'utf8');
-assert(liveHtml.includes('href="../vr-for-skill-learning-archive/"'));
+assert(!liveHtml.includes('Original project archive'), 'The archive link stays out of the shelf poster');
 for (const record of [...source.assignments, source.concept]) {
   assert(liveHtml.includes(`data-project="${record.id}" aria-controls="${record.id}"`));
   const detail = liveHtml.split(`class="project-detail" id="${record.id}"`)[1]?.split('</article>')[0] ?? '';
