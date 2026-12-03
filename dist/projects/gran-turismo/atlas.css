@@ -396,7 +396,7 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
 .space-golf-reference { display: none; }
 .atlas[data-prototype] .space-golf-reference {
   display: block;
-  width: min(100%, 480px, 60svh);
+  width: min(100%, 360px, 34svh);
   height: auto;
   margin-top: 1rem;
 }
@@ -465,7 +465,6 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
   .map-layout { grid-template-columns: minmax(0, 1fr) clamp(350px, 41vw, 470px); }
   .atlas-heading > div { padding-block: 6px; }
   .atlas[data-prototype] .stage-notes { padding-block: 16px; }
-  .atlas[data-prototype] .space-golf-reference { width: min(100%, 44svh); }
   .contact-picker label { position: absolute; clip-path: inset(50%); }
   #record {
     display: grid;
