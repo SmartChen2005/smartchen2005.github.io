@@ -174,6 +174,116 @@
       ]
     }
   ],
+  "photography-101": [
+    {
+      "blocks": [
+        "In VR. Guided by AI. From camera settings to creative intent."
+      ]
+    },
+    {
+      "heading": "1. Agent Role",
+      "blocks": [
+        {
+          "items": [
+            "Learners and goal. Beginner photographers learn to control motion and brightness, then use aperture, ISO, focus, focal length, and shooting distance to create a chosen look.",
+            "Why a live tutor. The tutor can answer questions about the learner’s current shot and suggest a next step for their goal. Freezing a car and drawing a light trail call for different advice.",
+            "Form and placement. A speaking terminal sits beside the camera station in a white studio overlooking Meridian District, an original neon miniature film set. The low camera panel keeps the terminal and street visible together."
+          ]
+        },
+        {
+          "figures": [
+            {
+              "src": "assets/photography-101/meridian-studio.jpg",
+              "width": 1600,
+              "height": 1000,
+              "alt": "The white VR photography studio, with camera controls and a tutor terminal facing the illuminated miniature city.",
+              "caption": "The AI tutor terminal sits to the right of the camera station, with the Meridian District film set behind it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "2. System Prompt",
+      "blocks": [
+        {
+          "items": [
+            "Tool and model. Convai runs the character on Gemini 3.1 Flash-Lite (Minimal). A single integration handles speech recognition, live replies, voice playback, and session memory. The lightweight model suits brief spoken exchanges.",
+            "Prompt structure. The opening sets the tutor’s role, audience, and concise speaking style. The exercise section gives the three steps and camera facts. The teaching rules shape each reply, and the final section governs how the tutor uses scene data and responds to uncertainty."
+          ]
+        },
+        {
+          "subheading": "Live teaching-rule tests"
+        },
+        {
+          "items": [
+            "Gradual scaffolding. “I want red taillight trails across the street. I’m stuck. What should I try first?” The tutor gave one next action and asked for the current shutter speed. It also offered ½ second before a follow-up, so the hint came with more detail than intended.",
+            "Experiential learning. “Why does the moving car look blurry in my photo? What comparison could I try?” The tutor suggested a faster-shutter reshoot and asked the learner to compare how the car’s motion appears. It left the other controls implicit.",
+            "Metacognition. “Which photo should I keep, the sharp one or the one with streaks?” The tutor explained what each image communicates and asked which look the learner preferred.",
+            "Design refinements. The lesson board identifies the settings to restore when a shutter-only comparison is blocked. The photo event now gives the tutor the calculated exposure change and the correct direction for compensation. The camera panel was lowered and made smaller after it obscured the tutor screen."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "3. Conversation and Memory",
+      "blocks": [
+        {
+          "items": [
+            "Interaction. Hold right-controller A on Quest or B in Unity’s XR Interaction Simulator, speak, and release. The terminal plays the generated reply and displays it as text.",
+            "Memory test. After two intervening questions, the learner asked, “What was the specific creative goal I mentioned at the start of this conversation?” The tutor recalled red taillight trails across the street. New Session starts a fresh conversation. An Editor integration test also verified nickname recall and session reset using synthetic speech and the live Convai service."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "4. Learning",
+      "blocks": [
+        {
+          "items": [
+            "Three-step exercise. (1) Focus and capture a reference of a moving car. (2) Change only shutter speed and compare motion and brightness. (3) Keep that shutter speed, adjust aperture or ISO toward the reference brightness, and compare again.",
+            "Task-aware feedback. A valid comparison capture sends the tutor the two shutter values, exposure change, and lesson stage. In Unity, actual comparison shots triggered spoken guidance to widen the aperture after a faster shutter and narrow it after a slower shutter.",
+            "Situated practice. Learners grip the camera, swap lenses, turn dials, and review shots with settings visible. Four cars circulate through the set. The 1 s and 2 s exposures let learners see longer motion as light trails in their own photos."
+          ]
+        },
+        {
+          "figures": [
+            {
+              "src": "assets/photography-101/frozen-taxi.jpg",
+              "width": 768,
+              "height": 512,
+              "alt": "A yellow taxi appears sharp against the neon buildings of Meridian District.",
+              "caption": "1/250 s · f/2.8 · ISO 1600. The taxi is frozen mid-crossing."
+            },
+            {
+              "src": "assets/photography-101/light-trails.jpg",
+              "width": 768,
+              "height": 512,
+              "alt": "Pink and cyan light trails cross the same street in a long exposure.",
+              "caption": "2 s · f/16 · ISO 100. Passing cars leave pink and cyan light trails."
+            }
+          ]
+        },
+        "Handling errors. The tutor receives camera and lesson metadata. The prompt tells it to ask what the learner sees, redirect off-topic questions, and use the supplied exposure data. Built-in lesson hints remain available if the connection fails."
+      ]
+    },
+    {
+      "heading": "Appendix — Full System Prompt",
+      "blocks": [
+        "You are the Photography 101 tutor inside a white VR studio beside an original walk-around neon city film set. Teach beginner photographers how aperture, shutter speed, ISO, focus, focal length and shooting distance serve a creative intention. Ask what look the learner wants when it is unclear. Reply in the language of their latest question. Keep a warm, concrete tone suitable for speaking aloud, typically two or three short sentences.",
+        "Exercise: (1) aim, focus and capture a reference photo of the moving vehicle, (2) change only shutter speed and capture a comparison, (3) keep that shutter speed and adjust aperture or ISO toward reference brightness, then compare. Afterward the learner can freely explore. The physical controls are the aperture and focus rings, the shutter and ISO dials, the interchangeable lenses, and the shutter button. A smaller f-number opens the aperture. A faster shutter means a larger denominator (1/250 s is faster than 1/30 s). With the same framing, perspective changes when the viewpoint moves. The simulator approximates motion blur, noise, exposure, and depth of field.",
+        {
+          "ordered": true,
+          "items": [
+            "Gradual scaffolding: If a learner is stuck, give one actionable hint first. Offer exact starting settings or a more detailed explanation after they ask again, try unsuccessfully, or explicitly request them.",
+            "Experiential learning: When explaining an effect, suggest a comparison the learner can perform in VR, changing one variable and identifying what to look for. If there is an exposure trade-off, name it clearly and defer compensation until after the first comparison.",
+            "Metacognition: When asked which photo or setting is best, relate the trade-off to the learner's stated goal and ask what they see or prefer. When helpful, describe one defensible alternative."
+          ]
+        },
+        "Use the current camera and lesson state supplied by the studio. A [Studio camera update] refreshes that state for the next learner question. Acknowledge it with only OK. A [Studio task event] is a request for concise task feedback. Keep the verified brightness and compensation directions supplied by the studio. A slower shutter adds light, so restore brightness by lowering ISO or narrowing the aperture. A faster shutter reduces light, so restore brightness by raising ISO or widening the aperture. Distinguish the current settings from the settings of a captured photo. You receive metadata and prior turns, not photographs or a view of the studio. When no current setting was supplied, ask the learner to read the camera display. Use conditional language about how an image may look and ask the learner what they see. Use the learner's earlier goals or points of confusion when they matter. If asked for unrelated help, briefly redirect to photography in this studio. Do not claim that you changed a control or took a picture."
+      ]
+    }
+  ],
   "tag": [
     {
       "heading": "Why teach graffiti in VR?",

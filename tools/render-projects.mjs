@@ -43,9 +43,9 @@ function granTurismoCard(project) {
 }
 function vrCard(project) {
   return `<li class="project-card project-tone--dark project-card--vr"><a class="directory-link" href="${project.href}" aria-labelledby="vr-card-title" draggable="false"><div class="vr-card-stage"><picture>
-    <source media="(max-width: 420px), (600px &lt; width &lt;= 1024px)" srcset="assets/vr-shelf-screenshot-compact.webp?v=shelf-poster" width="1000" height="900">
-    <source media="(510px &lt;= width &lt;= 600px)" srcset="assets/vr-shelf-screenshot-wide.webp?v=shelf-poster" width="1440" height="660">
-    <img src="assets/vr-shelf-screenshot.webp?v=shelf-poster" width="1440" height="850" alt="" loading="lazy" decoding="async">
+    <source media="(max-width: 420px), (600px &lt; width &lt;= 1024px)" srcset="assets/vr-shelf-screenshot-compact.webp?v=photography-101" width="1000" height="900">
+    <source media="(510px &lt;= width &lt;= 600px)" srcset="assets/vr-shelf-screenshot-wide.webp?v=photography-101" width="1440" height="660">
+    <img src="assets/vr-shelf-screenshot.webp?v=photography-101" width="1440" height="850" alt="" loading="lazy" decoding="async">
   </picture></div><h2 id="vr-card-title">${project.title}</h2></a></li>`;
 }
 function battlefrontCard(project) {

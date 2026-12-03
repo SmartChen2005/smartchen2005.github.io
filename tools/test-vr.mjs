@@ -17,6 +17,7 @@ assert.equal(fs.readFileSync(`${root}/interaction-data.mjs`, 'utf8'), data, 'Int
 assert.equal(fs.readFileSync(`${live}/index.html`, 'utf8'), liveHtml, 'Shelf details must match the maintained source');
 const assets = JSON.parse(fs.readFileSync('tools/vr-source/sources.json', 'utf8'));
 assert.deepEqual(assets.documents.map(({ file, pages }) => [file, pages]), source.assignments.map(({ pdf, pages }) => [pdf, pages]), 'Every linked PDF has matching archive metadata');
+assert.deepEqual(assets.shelfDocuments.map(({ file, pages }) => [file, pages]), source.shelfOnly.map(({ pdf, pages }) => [pdf, pages]), 'Every new shelf PDF has matching metadata');
 for (const asset of assets.documents) {
   const bytes = fs.readFileSync(path.join(root, 'files', asset.file));
   assert(bytes.subarray(0, 5).equals(Buffer.from('%PDF-')), 'Document links must resolve to real PDFs');
@@ -62,27 +63,35 @@ for (const variant of ['', '-compact', '-wide']) {
   assert(card.includes(screenshot) && fs.existsSync(path.join('dist/projects', screenshot)));
 }
 assert(!liveHtml.includes('Original project archive'), 'The archive link stays out of the shelf poster');
-for (const record of [...source.assignments, source.concept]) {
+const shelfAssignments = [...source.assignments, ...source.shelfOnly];
+for (const record of [...shelfAssignments, source.concept]) {
   assert(liveHtml.includes(`data-project="${record.id}" aria-controls="${record.id}"`));
   const detail = liveHtml.split(`class="project-detail" id="${record.id}"`)[1]?.split('</article>')[0] ?? '';
   assert(detail.includes(`${record.title}</h2>`));
   assert(detail.includes(`id="${record.id}-summary">${record.summary}</p>`));
-  const document = detail.split('class="project-document-text">')[1]?.split('</div>')[0] ?? '';
+  const document = detail.match(/class="project-document-text">([\s\S]*?)\n {12}<\/div>/)?.[1] ?? '';
   assert(!document.includes('Demo Video:'), 'The demonstration link belongs in the media column');
   if (record.steps || record.journey) {
     const media = detail.split('class="project-resources"')[1]?.split('</aside>')[0] ?? '';
     assert.match(media, /class="project-player"[\s\S]*class="project-study"/);
     assert.equal((detail.match(/class="project-study"/g) ?? []).length, 1, 'Show the study once, below the video');
   }
-  for (const { heading } of webDocuments[record.id]) {
+  for (const { heading, blocks } of webDocuments[record.id]) {
     if (heading) assert(document.includes(`<h3>${heading}</h3>`), `Missing document section: ${record.id} / ${heading}`);
+    for (const block of blocks) {
+      for (const { src, caption, width, height, alt } of block.figures ?? []) {
+        assert(document.includes(`src="${src}" width="${width}" height="${height}" alt="${alt}"`));
+        assert(document.includes(`<figcaption>${caption}</figcaption>`));
+        assert(fs.existsSync(path.join(live, src)), `Missing document image ${src}`);
+      }
+    }
   }
 }
-for (const record of source.assignments) {
+for (const record of shelfAssignments) {
   assert(liveHtml.includes(`data-video="${record.video}" data-start="${record.start}"`));
   assert(liveHtml.includes(`href="files/${record.pdf}"`));
   assert.equal(createHash('sha256').update(fs.readFileSync(path.join(live, 'files', record.pdf))).digest('hex'),
-    assets.documents.find(document => document.file === record.pdf).sha256);
+    [...assets.documents, ...assets.shelfDocuments].find(document => document.file === record.pdf).sha256);
 }
 assert(liveHtml.includes(source.concept.presentation));
 for (const assignment of source.assignments) {

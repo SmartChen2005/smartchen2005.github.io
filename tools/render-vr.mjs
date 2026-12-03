@@ -144,19 +144,26 @@ function shelfStudy(record) {
 function shelfResources(record) {
   if (!record.video) return `${shelfStudy(record)}
           <a class="project-resource" href="${e(record.presentation)}">Open concept presentation</a>`;
+  const poster = record.poster ?? `https://i.ytimg.com/vi/${record.video}/hqdefault.jpg`;
   return `<div class="project-player">
             <button class="project-play" type="button" data-video="${record.video}" data-start="${record.start}">
-              <img src="https://i.ytimg.com/vi/${record.video}/hqdefault.jpg" loading="lazy" alt="">
+              <img src="${e(poster)}" loading="lazy" alt="">
               <span><svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M4 1.5L13 7.5 4 13.5Z" fill="currentColor"/></svg> Play demonstration</span>
             </button>
           </div>
           <a class="project-resource" href="https://www.youtube.com/watch?v=${record.video}&amp;t=${record.start}s" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>${shelfStudy(record)}`;
 }
 
+function documentFigures(figures) {
+  return `<div class="document-figures">${figures.map(figure => `<figure><img src="${e(figure.src)}" width="${figure.width}" height="${figure.height}" alt="${e(figure.alt)}" loading="lazy" decoding="async"><figcaption>${e(figure.caption)}</figcaption></figure>`).join('')}</div>`;
+}
+
 function shelfDocument(record) {
   return webDocuments[record.id].map(({ heading, blocks }) => {
     const body = blocks.map(block => {
       if (typeof block === 'string') return `<p>${e(block)}</p>`;
+      if (block.figures) return documentFigures(block.figures);
+      if (block.subheading) return `<h4>${e(block.subheading)}</h4>`;
       const list = block.ordered ? 'ol' : 'ul';
       return `<${list}>${block.items.map(item => `<li>${e(item)}</li>`).join('')}</${list}>`;
     }).join('\n              ');
@@ -188,5 +195,6 @@ const shelfPath = path.join(root, 'dist/projects/vr-for-skill-learning/index.htm
 const shelf = fs.readFileSync(shelfPath, 'utf8').replaceAll('\r\n', '\n');
 const shelfDetails = /(?<=<!-- project-details:start -->\n)[\s\S]*?(?=      <!-- project-details:end -->)/;
 if (!shelfDetails.test(shelf)) throw new Error('Missing shelf project detail markers');
-fs.writeFileSync(shelfPath, shelf.replace(shelfDetails, () => `${[...content.assignments, concept].map(shelfProject).join('\n')}\n`));
-console.log(`Rendered ${content.title}: ${content.assignments.length} assignments, videos and original PDF links.`);
+const shelfProjects = [...content.assignments, ...content.shelfOnly, concept];
+fs.writeFileSync(shelfPath, shelf.replace(shelfDetails, () => `${shelfProjects.map(shelfProject).join('\n')}\n`));
+console.log(`Rendered ${content.title}: ${shelfProjects.length} shelf projects and the original archive.`);

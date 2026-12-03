@@ -111,6 +111,18 @@
       "detail": "One player hosts a two-player session over the local network. The host validates task order and grants each object to the first valid grab request. Player poses, object state, and progress stay synchronized. A late joiner receives the current state. If a client leaves, held objects reset and completed progress remains. The session ends when the host leaves."
     }
   ],
+  "shelfOnly": [
+    {
+      "id": "photography-101",
+      "title": "Photography 101",
+      "summary": "Practice controlling motion and exposure in VR with a live photography tutor.",
+      "video": "214VJi8p_jw",
+      "poster": "assets/photography-101/meridian-studio.jpg",
+      "start": 0,
+      "pdf": "Photography_101_Design_Document.pdf",
+      "pages": 3
+    }
+  ],
   "concept": {
     "id": "tag",
     "icon": "🎨",

@@ -22,5 +22,14 @@
       "bytes": 110790,
       "sha256": "3804f1c3de092fe20f5ea02a5d54ca46a4cfe1bc50fb2cf3a33b54abde529aa0"
     }
+  ],
+  "shelfDocuments": [
+    {
+      "file": "Photography_101_Design_Document.pdf",
+      "source": "User-supplied Photography_101_Design_Document.pdf",
+      "pages": 3,
+      "bytes": 516647,
+      "sha256": "913bbf009c63ab3ca43c7905763c8b5e9139c7ed3162ccbc5470086e53e16602"
+    }
   ]
 }

@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-02 — Add Photography 101 to the VR shelf
+
+- The new camera uses the user-supplied front-view photograph, clipped to its silhouette on the yellow shelf. Move the Quest headset to its left.
+- The live shelf pairs the user-supplied three-page Photography 101 document and its extracted images with the linked YouTube demo. The PDF checksum is recorded in `tools/vr-source/sources.json`. The historical project archive remains a separate snapshot.
+- Regenerate the shelf details with `node tools/render-vr.mjs`. The Projects card captures keep their 1440 × 850, 1000 × 900, and 1440 × 660 dimensions, with the shared header hidden during capture. Regenerate the card markup with `node tools/render-projects.mjs`.
+
 ### 2026-12-01 — Play the Music Station cover forward and backward on hover
 
 - Create `dist/projects/assets/music-station-bounce.mp4` from the user-supplied `dist/projects/world-sensing-music-station/assets/prototype-motion.mp4`. In FFmpeg, use `[0:v]fps=30,split[forward][return];[return]trim=start_frame=1,reverse,trim=start_frame=1,setpts=PTS-STARTPTS[backward];[forward][backward]concat=n=2:v=1:a=0[out]` with `-map '[out]' -map_metadata -1 -an -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart`. The return leg omits the two turnaround frames so each is played once per cycle.

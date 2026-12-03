@@ -60,10 +60,20 @@
   line-height: 1.16;
   letter-spacing: -.025em;
 }
+.document-section h4 { margin: 1.2em 0 .45em; color: var(--poster-ink); font-size: 1em }
 .document-section :is(p, ol, ul) { margin-block: 0 }
 .document-section :is(ol, ul) { padding-inline-start: 1.45em }
 .document-section :is(p, ol, ul) + :is(p, ol, ul) { margin-top: .75em }
 .document-section li + li { margin-top: .4em }
+.document-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 16px;
+  margin-block: 1.25em;
+}
+.document-figures figure { margin: 0 }
+.document-figures img { display: block; width: 100%; height: auto }
+.document-figures figcaption { margin-top: .5em; font-size: .875em; line-height: 1.45 }
 .project-resources {
   grid-area: media;
   position: sticky;

@@ -215,6 +215,16 @@ body {
 .object:focus-visible img {
   filter: var(--lamp-image, brightness(1)) drop-shadow(0 0 2px var(--room-focus)) drop-shadow(0 0 3px var(--room-focus));
 }
+.camera-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: filter 180ms ease;
+}
+.camera-art image { filter: brightness(1.1) contrast(.94) }
+.object.camera:hover .camera-art { filter: drop-shadow(0 0 3px #33304488) }
+.object.camera:focus-visible .camera-art { filter: drop-shadow(0 0 2px var(--room-focus)) drop-shadow(0 0 3px var(--room-focus)) }
 .object[data-lamp]::before {
   content: '';
   position: absolute;
@@ -242,7 +252,7 @@ body {
 .object.wheel { z-index: 3 }
 .white::after, .object.wheel::after, .plant::after { display: none }
 @media (prefers-reduced-motion: reduce) {
-  .object img, .object::before { transition: none }
+  .object img, .object::before, .camera-art { transition: none }
 }
 @media (forced-colors: active) {
   .object:focus-visible { outline: 2px solid Highlight }
