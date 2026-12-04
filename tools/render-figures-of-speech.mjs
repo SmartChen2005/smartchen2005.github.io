@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import { figuresPronunciation, figuresDefinition } from './figures-cover.mjs';
 import { normalizeSiteArrows } from './site-icons.mjs';
 import { siteFavicon } from './site-favicon.mjs';
-import { studies, experimentURL, preservedEdition, studyEdition } from './figures-of-speech.mjs';
+import { studies, experimentURL, preservedEdition, studyEdition, studyImageURL } from './figures-of-speech.mjs';
 import { projectHeader, projectHeaderAssets } from './project-header.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
@@ -13,13 +13,13 @@ const revision = (item, study) => `<li><time datetime="${item[0]}">${date(item[0
 const indexStudies = [...studies].sort((a, b) => Number(b.number) - Number(a.number));
 const grid = indexStudies.map((study, index) => `<a class="specimen" href="${experimentURL(study)}" data-study="${study.id}" aria-label="Open ${escape(study.title)} study">
       <div class="specimen-top"><span>FIG. ${study.number}</span><span>${escape(study.kind)}</span></div>
-      <figure class="specimen-image specimen-image--${study.world}"><img src="assets/${study.image}" alt="${escape(study.alt)}" width="1280" height="720" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></figure>
+      <figure class="specimen-image specimen-image--${study.world}"><img src="${studyImageURL(study)}" alt="${escape(study.alt)}" width="1280" height="720" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></figure>
       <div class="specimen-caption"><h2>${escape(study.title)}</h2><p>${escape(study.location)}</p><div><time datetime="${study.first}">${date(study.first)}</time><span class="specimen-open">View study</span></div></div>
     </a>`).join('\n');
 
 const records = studies.flatMap(study => study.history.map(item => ({item, study}))).sort((a,b) => a.item[0].localeCompare(b.item[0]) || a.study.id.localeCompare(b.study.id));
 const chronology = records.map(({item,study}) => `<li><time datetime="${item[0]}">${date(item[0])}</time><a href="${experimentURL(study)}" data-study="${study.id}"><span class="record-number">FIG. ${study.number}</span><strong>${escape(study.title)}</strong><span>${escape(item[2])}</span></a></li>`).join('\n');
-const panels = studies.map(study => `<article data-panel="${study.id}" hidden><p class="study-type">${escape(study.kind)} / ${escape(study.location)}</p><p class="study-description">${escape(study.description)}</p><h3>Design perspective</h3><p>${emphasis(study.perspective)}</p><h3>Recorded development</h3><ol class="revision-list">${study.history.map(item => revision(item,study)).join('')}</ol><p class="record-note">Interactive edition preserved ${date(studyEdition(study).slice(0,10))}. Earlier development records are linked above.</p></article>`).join('\n');
+const panels = studies.map(study => `<article data-panel="${study.id}" hidden><p class="study-type">${escape(study.kind)} / ${escape(study.location)}</p><p class="study-description">${escape(study.description)}</p><h3>${escape(study.perspectiveHeading || 'Design perspective')}</h3><p>${emphasis(study.perspective)}</p><h3>Recorded development</h3><ol class="revision-list">${study.history.map(item => revision(item,study)).join('')}</ol><p class="record-note">Interactive edition preserved ${date(studyEdition(study).slice(0,10))}. Earlier development records are linked above.</p></article>`).join('\n');
 
 const html = `<!doctype html>
 <html lang="en">
@@ -31,8 +31,8 @@ const html = `<!doctype html>
   ${siteFavicon('../../')}
   <title>Figures of Speech — Smart Chen</title>
   ${projectHeaderAssets('../../')}
-  <link rel="stylesheet" href="figures.css?v=20261109-colophon">
-  <script type="module" src="figures.mjs?v=20261109-artificial-dome"></script>
+  <link rel="stylesheet" href="figures.css?v=20261204-flythrough">
+  <script type="module" src="figures.mjs?v=20261204-flythrough"></script>
 </head>
 <body>
   <a class="skip-link" href="#index">Skip to the index</a>

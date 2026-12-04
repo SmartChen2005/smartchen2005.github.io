@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { studies, experimentURL, studyEdition } from './figures-of-speech.mjs';
+import { studies, experimentURL, studyEdition, studyImageURL } from './figures-of-speech.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const archive = path.join(root, 'dist/projects/figures-of-speech');
@@ -11,9 +11,9 @@ const html = fs.readFileSync(path.join(archive,'index.html'),'utf8');
 const shallow = execFileSync('git',['rev-parse','--is-shallow-repository'],{cwd:root,encoding:'utf8'}).trim() === 'true';
 assert.equal(studies.length, new Set(studies.map(study=>study.id)).size, 'Archive IDs must remain unique');
 assert.equal(fs.readFileSync(path.join(root,'tools/figures-of-speech.mjs'),'utf8'),fs.readFileSync(path.join(archive,'catalogue.mjs'),'utf8'),'Browser data must match the editorial source');
-assert.equal(studies.length,8,'The catalogue must show eight studies');
-assert.deepEqual(studies.map(study=>study.number),['001','002','003','004','005','006','007','008'],'Visible figures must be numbered consecutively');
-assert.deepEqual([...html.matchAll(/<span>FIG\. (\d{3})<\/span>/g)].map(match=>match[1]),['008','007','006','005','004','003','002','001'],'The index must display descending figure numbers without renumbering studies');
+assert.equal(studies.length,9,'The catalogue must show nine studies');
+assert.deepEqual(studies.map(study=>study.number),['001','002','003','004','005','006','007','008','009'],'Visible figures must be numbered consecutively');
+assert.deepEqual([...html.matchAll(/<span>FIG\. (\d{3})<\/span>/g)].map(match=>match[1]),['009','008','007','006','005','004','003','002','001'],'The index must display descending figure numbers without renumbering studies');
 assert(!studies.some(study=>study.experiment==='filmmaker'),'Filmmaker must be hidden from the active catalogue');
 assert(!/data-(?:study|panel)="004"|filmmaker-isolated\.jpg|>Filmmaker</.test(html),'Hidden Filmmaker must not appear in the index, notes or chronology');
 assert(!/<iframe\b/.test(html),'The index must not boot hidden rendering contexts');
@@ -27,6 +27,18 @@ assert.equal(manifests.find(item=>item.edition==='2026-10-27-gallery-small').sou
 assert.equal(manifests.find(item=>item.edition==='2026-10-28-cursor').sourceCommit,'bb2bac9272ba2244a3e74a1edbd6c0907f2de184');
 assert.equal(manifests.find(item=>item.edition==='2026-10-28-cursor-text').sourceCommit,'24b4a5846e7016fbe8cc6ff4320b615612498a4b');
 assert.equal(manifests.find(item=>item.edition==='2026-10-28-cursor-axis').sourceCommit,'8c39410682ef59d598b8081f96efac20af10cc5d');
+const flight = studies.find(study=>study.experiment==='opening-flythrough');
+assert.equal(flight.number,'009');
+const flightManifest = manifests.find(item=>item.edition===studyEdition(flight));
+assert.equal(flightManifest.sourceCommit,'f50cc47f516df42bb1aaaa9644ae58ee6d11356f');
+for (const name of ['world-data.js','render.js','throw-avatar.js']) {
+  const payload = flightManifest.files.find(file=>file.path===`runtime/${name}`);
+  assert.equal(payload.sha256,payload.source.sha256,`${name} must preserve the original source bytes`);
+  if (!shallow) {
+    const pinned = execFileSync('git',['show',`${flightManifest.sourceCommit}:${payload.source.path}`],{cwd:root,maxBuffer:8_000_000});
+    assert.equal(crypto.createHash('sha256').update(pinned).digest('hex'),payload.sha256,`${name} must match the pinned atlas`);
+  }
+}
 function editionFiles(directory,prefix=''){
   return fs.readdirSync(directory,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?editionFiles(path.join(directory,entry.name),`${prefix}${entry.name}/`):[`${prefix}${entry.name}`]);
 }
@@ -59,7 +71,7 @@ for(const study of studies){
   assert(html.includes(`data-study="${study.id}"`),`Missing index entry ${study.id}`);
   assert(html.includes(`<span>FIG. ${study.number}</span>`),`Missing displayed figure number for ${study.title}`);
   assert(html.includes(`data-panel="${study.id}"`),`Missing study notes ${study.id}`);
-  const asset = fs.readFileSync(path.join(archive,'assets',study.image));
+  const asset = fs.readFileSync(path.join(archive,studyImageURL(study)));
   if(study.id === '010') {
     const artwork = asset.toString('utf8');
     assert(artwork.includes('data-surface="shallow-concave"') && artwork.includes('#061b62') && artwork.includes('data-light-grid="projected"'),'Blue sky must use native projected lights on its shallow blue surface');

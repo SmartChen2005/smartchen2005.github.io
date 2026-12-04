@@ -1,4 +1,4 @@
-import { studies, experimentURL, studyEdition } from './catalogue.mjs?rev=20261109-artificial-dome';
+import { studies, experimentURL, studyEdition, studyImageURL } from './catalogue.mjs?rev=20261204-flythrough';
 
 const dialog = document.querySelector('.study-dialog');
 const close = document.querySelector('#close-study');
@@ -23,7 +23,7 @@ function openStudy(study, source) {
   document.querySelector('#study-number').textContent = `FIG. ${study.number}`;
   document.querySelector('#study-title').textContent = study.title;
   const poster = document.querySelector('#study-poster');
-  poster.src = `assets/${study.image}`; poster.alt = study.alt;
+  poster.src = studyImageURL(study); poster.alt = study.alt;
   document.querySelector('#preview-instruction').textContent = study.instruction;
   document.querySelector('#new-page-link').href = experimentURL(study);
   for (const panel of document.querySelectorAll('[data-panel]')) panel.hidden = panel.dataset.panel !== study.id;

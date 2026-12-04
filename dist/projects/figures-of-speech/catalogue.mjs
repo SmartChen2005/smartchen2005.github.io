@@ -119,9 +119,24 @@ export const studies = [
       ['2026-11-09', '995f8f0', 'The flat blue sky is preserved as an independent Figures of Speech study.'],
     ],
   },
+  {
+    id: '011', title: 'Gran Turismo: Opening Flythrough', kind: 'Motion / Cinematography', location: 'Gran Turismo / World Atlas',
+    image: 'flight.jpg', editionPoster: true, alt: 'The green canopy of the World Tree rises among scattered ruins against a dark sky.',
+    experiment: 'opening-flythrough', edition: '2026-12-04-gran-turismo-flight', world: 'flight', first: '2026-11-17', revised: '2026-11-29',
+    description: 'One continuous virtual-camera shot through the ruins of Gran Turismo, from the World Tree to the longship.',
+    perspectiveHeading: 'Cinematography',
+    perspective: 'The opening works as a moving establishing shot. An ascending orbit around the World Tree uses foreground parallax to map the ruins. The camera briefly tracks the Star Stone, then leads it to the impact. It arcs around the portal, pushes in toward Tavi, and pulls away before settling at the longship. Changes in viewpoint and scale guide the eye between landmarks in a single take.',
+    instruction: 'Play the full shot or drag the timeline to study the changing frame.',
+    history: [
+      ['2026-11-17', '8e9b45e', 'The standalone World Atlas opens with a virtual-camera flythrough.'],
+      ['2026-11-20', '8481643', 'The sequence adds the Star Stone throw and the encounter with Tavi.'],
+      ['2026-11-29', '6b6ce78', 'The updated Atlas supplies the preserved scene and camera path.'],
+    ],
+  },
 // Keep source IDs stable while numbering only the visible catalogue entries.
 ].filter(study => !study.hidden).map((study, index) => ({ ...study, number: String(index + 1).padStart(3, '0') }));
 
 export const preservedEdition = '2026-10-27';
 export const studyEdition = study => study.edition || preservedEdition;
 export const experimentURL = study => `editions/${studyEdition(study)}/${study.experiment}/`;
+export const studyImageURL = study => `${study.editionPoster ? experimentURL(study) : 'assets/'}${study.image}`;

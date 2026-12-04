@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="{{description}}">
+  <title>{{title}} | Figures of Speech</title>
+  <link rel="stylesheet" href="flight-player.css">
+  <script type="module" src="flight-player.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="study-heading">
+      <p>Figures of Speech / Fig. {{number}}</p>
+      <h1>{{title}}</h1>
+    </header>
+    <section class="flight-player" aria-label="Opening flythrough player">
+      <div class="flight-picture" id="picture">
+        <img id="flight-poster" src="{{image}}" width="1280" height="720" alt="{{alt}}">
+        <canvas id="sky" aria-hidden="true" hidden></canvas>
+        <canvas id="mesh" role="img" aria-label="A virtual-camera flight from the World Tree past the Star Stone, portal and Tavi to the longship." hidden></canvas>
+      </div>
+      <div class="flight-controls" id="controls" hidden>
+        <button type="button" id="play">Play</button>
+        <input id="seek" type="range" min="0" max="40" step="0.05" value="0" aria-label="Shot position">
+        <span id="time" aria-hidden="true">0:00 / 0:40</span>
+      </div>
+      <p class="flight-status" id="flight-status" role="status" hidden></p>
+      <noscript><p class="flight-status">Enable JavaScript to play the 3D shot.</p></noscript>
+    </section>
+    <section class="study-notes" aria-labelledby="perspective">
+      <h2 id="perspective">{{perspectiveHeading}}</h2>
+      <p>{{perspective}}</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -105,6 +105,11 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-04 — Preserve the Gran Turismo opening in Figures of Speech
+
+- FIG. 009 presents the full real-time shot from the World Tree through the Longship arrival, with play, pause, replay and a scrubber. The source opening uses scroll as its timebase. The study assigns it 40 seconds and preserves the camera choreography before the transition to the survey map.
+- `node tools/freeze-gran-turismo-flight.mjs` verifies the frozen edition, whose 3D assets and camera code come from `f50cc47`. To build a draft before freezing, use `--draft` and capture a 1280 × 720 JPEG of the World Tree orbit as `flight.jpg` beside the player. Regenerate the catalogue with `node tools/render-figures-of-speech.mjs`.
+
 ### 2026-12-02 — Add Photography 101 to the VR shelf
 
 - The new camera uses the user-supplied front-view photograph, clipped to its silhouette on the yellow shelf. Move the Quest headset to its left.

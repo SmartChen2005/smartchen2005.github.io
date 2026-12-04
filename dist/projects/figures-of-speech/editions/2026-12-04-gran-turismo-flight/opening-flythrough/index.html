@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="One continuous virtual-camera shot through the ruins of Gran Turismo, from the World Tree to the longship.">
+  <title>Gran Turismo: Opening Flythrough | Figures of Speech</title>
+  <link rel="stylesheet" href="flight-player.css">
+  <script type="module" src="flight-player.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="study-heading">
+      <p>Figures of Speech / Fig. 009</p>
+      <h1>Gran Turismo: Opening Flythrough</h1>
+    </header>
+    <section class="flight-player" aria-label="Opening flythrough player">
+      <div class="flight-picture" id="picture">
+        <img id="flight-poster" src="flight.jpg" width="1280" height="720" alt="The green canopy of the World Tree rises among scattered ruins against a dark sky.">
+        <canvas id="sky" aria-hidden="true" hidden></canvas>
+        <canvas id="mesh" role="img" aria-label="A virtual-camera flight from the World Tree past the Star Stone, portal and Tavi to the longship." hidden></canvas>
+      </div>
+      <div class="flight-controls" id="controls" hidden>
+        <button type="button" id="play">Play</button>
+        <input id="seek" type="range" min="0" max="40" step="0.05" value="0" aria-label="Shot position">
+        <span id="time" aria-hidden="true">0:00 / 0:40</span>
+      </div>
+      <p class="flight-status" id="flight-status" role="status" hidden></p>
+      <noscript><p class="flight-status">Enable JavaScript to play the 3D shot.</p></noscript>
+    </section>
+    <section class="study-notes" aria-labelledby="perspective">
+      <h2 id="perspective">Cinematography</h2>
+      <p>The opening works as a moving establishing shot. An ascending orbit around the World Tree uses foreground parallax to map the ruins. The camera briefly tracks the Star Stone, then leads it to the impact. It arcs around the portal, pushes in toward Tavi, and pulls away before settling at the longship. Changes in viewpoint and scale guide the eye between landmarks in a single take.</p>
+    </section>
+  </main>
+</body>
+</html>

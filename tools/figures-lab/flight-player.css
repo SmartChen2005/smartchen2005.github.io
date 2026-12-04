@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light;
+  background: #fff;
+  color: #181818;
+  font-family: Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+
+main {
+  width: min(100% - 40px, 1120px);
+  margin: clamp(24px, 5vw, 64px) auto;
+}
+
+.study-heading { margin-bottom: 20px; }
+.study-heading p, .study-notes h2 { margin: 0; font-size: .8125rem; }
+h1 {
+  margin: 10px 0 0;
+  font-size: clamp(26px, 5vw, 52px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.06;
+}
+
+.flight-picture {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(ellipse at center, #271f28, var(--sky, #150f15) 62%, #100c10);
+}
+
+.flight-picture > * {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flight-controls {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 12px;
+  border-bottom: 1px solid #ccc;
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.flight-controls button, .flight-controls input { min-height: 44px; }
+.flight-controls button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.flight-controls input { width: 100%; margin: 0; accent-color: #061b62; cursor: pointer; }
+.flight-controls :focus-visible { outline: 2px solid #061b62; outline-offset: -3px; }
+.flight-status { margin: 0; padding: 12px; font-size: .875rem; }
+.study-notes { max-width: 63ch; margin-top: 28px; }
+.study-notes p { margin: 10px 0 0; font: 1rem/1.6 Georgia, serif; }
+
+.embedded main { width: auto; margin: 0; }
+.embedded .study-heading, .embedded .study-notes { display: none; }
+.embedded .flight-controls { border-bottom: 0; }

@@ -1,0 +1,67 @@
+{
+  "edition": "2026-12-04-gran-turismo-flight",
+  "sourceCommit": "f50cc47f516df42bb1aaaa9644ae58ee6d11356f",
+  "preserved": "2026-12-04",
+  "description": "The Gran Turismo opening from first frame through Longship arrival, preserved as a playable real-time 3D cinematography study.",
+  "studies": [
+    {
+      "slug": "opening-flythrough",
+      "kind": "flight",
+      "title": "Gran Turismo: Opening Flythrough"
+    }
+  ],
+  "files": [
+    {
+      "path": "runtime/world-data.js",
+      "sha256": "89d589f610f8d25d4e7d1781d6cd05ff54ae4da154ba67b9279a51350a8e0f6c",
+      "source": {
+        "path": "dist/projects/gran-turismo/world-data.js",
+        "sha256": "89d589f610f8d25d4e7d1781d6cd05ff54ae4da154ba67b9279a51350a8e0f6c"
+      }
+    },
+    {
+      "path": "runtime/render.js",
+      "sha256": "c3d703ac91634949ddf199265ae05588e25c647bc6d1403002e8e04e9f23aa72",
+      "source": {
+        "path": "dist/projects/gran-turismo/render.js",
+        "sha256": "c3d703ac91634949ddf199265ae05588e25c647bc6d1403002e8e04e9f23aa72"
+      }
+    },
+    {
+      "path": "runtime/throw-avatar.js",
+      "sha256": "a30ede7a8d2d46a0c0f6f494e13b3d3f61408fa346de8aef7da8137556b320d5",
+      "source": {
+        "path": "dist/projects/gran-turismo/throw-avatar.js",
+        "sha256": "a30ede7a8d2d46a0c0f6f494e13b3d3f61408fa346de8aef7da8137556b320d5"
+      }
+    },
+    {
+      "path": "runtime/flight.mjs",
+      "sha256": "41fd0cc2ac3e7b0878862a83d06d128ffce75597ca723686194d96ebb9eb6417",
+      "source": {
+        "path": "dist/projects/gran-turismo/atlas.js",
+        "sha256": "0efe3c938387d7507e462bd95e7bb4547620415799460a61fc820188af138267"
+      },
+      "adaptation": "Original perspective camera, scene lighting, star field, throw choreography and Tavi placement. Driven over the full 0–1 range independently of Atlas scroll and docking."
+    },
+    {
+      "path": "opening-flythrough/flight-player.mjs",
+      "sha256": "9b510143c090712e0578cfb42a2b4793943ee3af56f089fb2bb0c98b5f553b70"
+    },
+    {
+      "path": "opening-flythrough/flight-player.css",
+      "sha256": "a1909ed9080e32ab2c7189be8777fe8edacb3d170914d238ed5c5ccffef5aafd"
+    },
+    {
+      "path": "opening-flythrough/index.html",
+      "sha256": "42a591b811d3190725d7c4573059e92bb5f00f75eeeb42ab8de9a07fd91ca11a"
+    },
+    {
+      "path": "opening-flythrough/flight.jpg",
+      "sha256": "81cd2a1b017e19f3ccf55f6019852c09438b445cbcec97d76735bc75f2e91412",
+      "source": {
+        "description": "1280 × 720 render from the isolated scene during the opening World Tree orbit."
+      }
+    }
+  ]
+}
