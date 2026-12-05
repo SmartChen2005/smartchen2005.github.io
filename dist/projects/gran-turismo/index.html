@@ -7,7 +7,7 @@
   <meta name="description" content="Explore the ruins of a lost home in the Gran Turismo interactive world atlas.">
   <title>Gran Turismo | World Atlas</title>
   <link rel="icon" href="../../favicon.ico">
-  <link rel="stylesheet" href="atlas.css?v=design-document-link">
+  <link rel="stylesheet" href="atlas.css?v=gear-previews">
   <link rel="stylesheet" href="../../project-header.css?v=20261027-aligned">
   <link rel="stylesheet" href="../../gallery-entry.css?rev=20261024-shared-entry">
   <script type="module" src="../../gallery-entry.mjs?rev=20261024-shared-entry"></script>
@@ -19,7 +19,7 @@
   <script src="field-notes.js" defer></script>
   <script src="render.js" defer></script>
   <script src="throw-avatar.js" defer></script>
-  <script src="atlas.js?v=resource-previews" defer></script>
+  <script src="atlas.js?v=gear-previews" defer></script>
 </head>
 <body>
   <header class="project-header project-header--dark project-header--overlay" data-project-header>
@@ -110,20 +110,23 @@
           </div>
           <div class="resource-gear">
             <figure>
-              <div class="resource-media">
+              <button class="resource-media" type="button" data-resource-preview aria-label="Preview the player belt gauges">
                 <img src="resource-visuals/belt-gauges.png" width="1200" height="800" alt="Three round belt dials. Oxygen on the left, compass in the center, and fuel on the right." loading="lazy">
-              </div>
+                <img class="resource-alternate" src="resource-visuals/belt-hover-10.png" width="1200" height="800" alt="" loading="lazy">
+                <video src="resource-visuals/belt-hover.mp4" width="1200" height="800" preload="none" muted playsinline disablepictureinpicture aria-hidden="true"></video>
+              </button>
               <figcaption>Player Belt <span>Compass, oxygen, and fuel</span></figcaption>
             </figure>
             <figure>
-              <button class="resource-media" type="button" data-resource-toggle aria-pressed="false" aria-label="Show the thruster firing">
+              <button class="resource-media" type="button" data-resource-preview aria-label="Preview the handheld thruster firing">
                 <img src="resource-visuals/thruster-idle.png" width="1200" height="800" alt="" loading="lazy">
-                <img class="resource-alternate" src="resource-visuals/thruster-firing.png" width="1200" height="800" alt="" loading="lazy">
+                <img class="resource-alternate" src="resource-visuals/thruster-hover-10.png" width="1200" height="800" alt="" loading="lazy">
+                <video src="resource-visuals/thruster-hover.mp4" width="1200" height="800" preload="none" muted playsinline disablepictureinpicture aria-hidden="true"></video>
               </button>
               <figcaption>Handheld Thruster</figcaption>
             </figure>
             <figure>
-              <button class="resource-media" id="resource-star-stone" type="button" aria-label="Preview Star Stone in flight">
+              <button class="resource-media" type="button" data-resource-preview aria-label="Preview Star Stone in flight">
                 <img src="resource-visuals/starstone-flight.png" width="1200" height="800" alt="" loading="lazy">
                 <img class="resource-alternate" src="resource-visuals/starstone-hover-10.png" width="1200" height="800" alt="" loading="lazy">
                 <video src="resource-visuals/starstone-hover.mp4" width="1200" height="800" preload="none" muted playsinline disablepictureinpicture aria-hidden="true"></video>

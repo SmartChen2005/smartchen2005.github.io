@@ -105,6 +105,11 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-05 — Animate the Gran Turismo belt and thruster visuals
+
+- Copy the belt and thruster hover clips and their final stills from `Gran Turismo Resource Visuals 2026-12-05`. Both use the same one-shot playback and reduced-motion still behavior as Star Stone. The unused thruster firing still is preserved in Git history.
+- Give both opening links the same flight control typography.
+
 ### 2026-12-05 — Publish the supplied Gran Turismo resource visuals
 
 - Copy the stills and the 1.2-second hover clip from `Gran Turismo Resource Visuals 2026-12-05` into the Atlas `resource-visuals/` directory. The clip uses all ten supplied Star Stone states in order. The first and last stills provide the resting and reduced-motion views.

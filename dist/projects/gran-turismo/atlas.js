@@ -47,9 +47,7 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 820px)');
   const resourceToggles = resources.slide.querySelectorAll('[data-resource-toggle]');
-  const starStonePreview = $('resource-star-stone');
-  const starStoneVideo = starStonePreview.querySelector('video');
-  let hoveringStarStone = false, keepStarStoneFrame = false;
+  const resourcePreviews = Array.from(resources.slide.querySelectorAll('[data-resource-preview]'), bindResourcePreview);
   const markerArt = {
     ship: ['▰', '#d6e9ed'], checkpoint: ['◆', '#e1f4f2'], portal: ['◇', '#cfbdf2'],
     fuel: ['■', '#83bbff'], oxygen: ['●', '#9bedd7'], blackHole: ['◎', '#ea9aab'],
@@ -862,21 +860,60 @@
     timelineIntroTimer = setTimeout(tick, timelineTickMs);
   }
 
-  function finishStarStonePreview() {
-    if (hoveringStarStone || keepStarStoneFrame) starStonePreview.dataset.flightPreview = 'last';
-    else delete starStonePreview.dataset.flightPreview;
-  }
+  function bindResourcePreview(button) {
+    const video = button.querySelector('video');
+    let hovering = false, keepLastFrame = false;
 
-  function playStarStonePreview() {
-    if (motion.matches) {
-      finishStarStonePreview();
-      return;
+    function finish() {
+      if (hovering || keepLastFrame) button.dataset.previewState = 'last';
+      else delete button.dataset.previewState;
     }
-    if (!starStoneVideo.paused) return;
-    starStoneVideo.currentTime = 0;
-    starStoneVideo.play().catch(() => {
-      if (starStoneVideo.paused) finishStarStonePreview();
+
+    function pause() {
+      video.pause();
+      finish();
+    }
+
+    function play() {
+      if (motion.matches) {
+        finish();
+        return;
+      }
+      if (!video.paused) return;
+      video.currentTime = 0;
+      video.play().catch(() => {
+        if (video.paused) finish();
+      });
+    }
+
+    button.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse') return;
+      hovering = true;
+      play();
     });
+    button.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse') return;
+      hovering = false;
+      if (video.paused) finish();
+    });
+    button.addEventListener('click', () => {
+      keepLastFrame = !hovering;
+      play();
+    });
+    video.addEventListener('playing', () => {
+      if (!video.paused) button.dataset.previewState = 'playing';
+    });
+    video.addEventListener('ended', finish);
+    video.addEventListener('error', finish);
+
+    return {
+      video,
+      pause,
+      reset() {
+        hovering = keepLastFrame = false;
+        pause();
+      },
+    };
   }
 
   function showMilestone(index) {
@@ -885,15 +922,13 @@
     const previousSlide = milestones[milestoneIndex].slide;
     if (previousSlide) previousSlide.hidden = true;
     if (previousSlide === resources.slide) {
-      hoveringStarStone = keepStarStoneFrame = false;
-      starStoneVideo.pause();
-      finishStarStonePreview();
+      resourcePreviews.forEach(preview => preview.reset());
       resourceToggles.forEach(button => button.setAttribute('aria-pressed', 'false'));
     }
     surveyConsole.hidden = Boolean(entry.slide);
     if (entry.slide) {
       entry.slide.hidden = false;
-      if (entry === resources && !motion.matches) starStoneVideo.preload = 'auto';
+      if (entry === resources && !motion.matches) resourcePreviews.forEach(({ video }) => { video.preload = 'auto'; });
       milestoneIndex = index;
       describeMilestone(index, entry);
       update({ fly: true });
@@ -988,25 +1023,6 @@
   for (const button of resourceToggles) {
     button.addEventListener('click', () => button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') === 'false')));
   }
-  starStonePreview.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'mouse') return;
-    hoveringStarStone = true;
-    playStarStonePreview();
-  });
-  starStonePreview.addEventListener('pointerleave', event => {
-    if (event.pointerType !== 'mouse') return;
-    hoveringStarStone = false;
-    if (starStoneVideo.paused) finishStarStonePreview();
-  });
-  starStonePreview.addEventListener('click', () => {
-    keepStarStoneFrame = !hoveringStarStone;
-    playStarStonePreview();
-  });
-  starStoneVideo.addEventListener('playing', () => {
-    if (!starStoneVideo.paused) starStonePreview.dataset.flightPreview = 'playing';
-  });
-  starStoneVideo.addEventListener('ended', finishStarStonePreview);
-  starStoneVideo.addEventListener('error', finishStarStonePreview);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && timelineIntroTimer) stopTimelineIntro();
   });
@@ -1091,10 +1107,7 @@
     });
   }
   motion.addEventListener('change', () => {
-    if (motion.matches) {
-      starStoneVideo.pause();
-      finishStarStonePreview();
-    }
+    if (motion.matches) resourcePreviews.forEach(preview => preview.pause());
     update({ fly: true });
   });
   const resize = new ResizeObserver(() => update({ map: true, fly: true, record: true }));

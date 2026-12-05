@@ -173,7 +173,7 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
   margin-inline-start: auto;
   padding-inline: .5rem;
   color: #fff;
-  font: 600 .75rem/1.2 var(--mono);
+  font: var(--flight-control-font);
   text-align: center;
   pointer-events: auto;
 }
@@ -381,8 +381,8 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
   opacity: 0;
   pointer-events: none;
 }
-.resource-media:is([aria-pressed='true'], [data-flight-preview='last']) .resource-alternate,
-.resource-media[data-flight-preview='playing'] video { opacity: 1; }
+.resource-media:is([aria-pressed='true'], [data-preview-state='last']) .resource-alternate,
+.resource-media[data-preview-state='playing'] video { opacity: 1; }
 @media (hover: hover) {
   .resource-media[data-resource-toggle]:hover .resource-alternate { opacity: 1; }
 }
