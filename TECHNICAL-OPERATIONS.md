@@ -105,6 +105,11 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-05 — Publish the supplied Gran Turismo resource visuals
+
+- Copy the stills and the 1.2-second hover clip from `Gran Turismo Resource Visuals 2026-12-05` into the Atlas `resource-visuals/` directory. The clip uses all ten supplied Star Stone states in order. The first and last stills provide the resting and reduced-motion views.
+- Hover to see both shrines depleted or the handheld thruster firing. Tap or use the keyboard to preview the same states. The belt shows its three gauges. The previous shrine reference sheet is preserved in Git history.
+
 ### 2026-12-05 — Add the Gran Turismo Resource Management timeline entry
 
 - Place the illustrated entry after A Space Golf. It shares the map-free article shell with the Watchmen origin and reserves screenshot positions for the player belt, handheld thruster, and Star Stone in flight.

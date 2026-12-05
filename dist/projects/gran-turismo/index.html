@@ -7,7 +7,7 @@
   <meta name="description" content="Explore the ruins of a lost home in the Gran Turismo interactive world atlas.">
   <title>Gran Turismo | World Atlas</title>
   <link rel="icon" href="../../favicon.ico">
-  <link rel="stylesheet" href="atlas.css?v=resource-management">
+  <link rel="stylesheet" href="atlas.css?v=resource-previews">
   <link rel="stylesheet" href="../../project-header.css?v=20261027-aligned">
   <link rel="stylesheet" href="../../gallery-entry.css?rev=20261024-shared-entry">
   <script type="module" src="../../gallery-entry.mjs?rev=20261024-shared-entry"></script>
@@ -19,7 +19,7 @@
   <script src="field-notes.js" defer></script>
   <script src="render.js" defer></script>
   <script src="throw-avatar.js" defer></script>
-  <script src="atlas.js?v=resource-management" defer></script>
+  <script src="atlas.js?v=resource-previews" defer></script>
 </head>
 <body>
   <header class="project-header project-header--dark project-header--overlay" data-project-header>
@@ -93,29 +93,40 @@
         <div class="resource-visuals">
           <div class="resource-shrines">
             <figure>
-              <div class="resource-shrine">
-                <img src="space-golf-resources-preview.png" width="1500" height="1190" alt="Blue fuel crystals clustered on a floating shrine" loading="lazy">
-              </div>
+              <button class="resource-media" type="button" data-resource-toggle aria-pressed="false" aria-label="Show the depleted Fuel Shrine">
+                <img src="resource-visuals/fuel-shrine-available.png" width="1200" height="800" alt="" loading="lazy">
+                <img class="resource-alternate" src="resource-visuals/fuel-shrine-spent.png" width="1200" height="800" alt="" loading="lazy">
+              </button>
               <figcaption>Fuel Shrine</figcaption>
             </figure>
             <figure>
-              <div class="resource-shrine resource-shrine--oxygen">
-                <img src="space-golf-resources-preview.png" width="1500" height="1190" alt="Pale cyan oxygen flowing from a stone arch into a circular basin" loading="lazy">
-              </div>
+              <button class="resource-media" type="button" data-resource-toggle aria-pressed="false" aria-label="Show the depleted Oxygen Shrine">
+                <img src="resource-visuals/oxygen-shrine-available.png" width="1200" height="800" alt="" loading="lazy">
+                <img class="resource-alternate" src="resource-visuals/oxygen-shrine-spent.png" width="1200" height="800" alt="" loading="lazy">
+              </button>
               <figcaption>Oxygen Shrine</figcaption>
             </figure>
           </div>
           <div class="resource-gear">
             <figure>
-              <div class="resource-placeholder" aria-hidden="true"></div>
+              <div class="resource-media">
+                <img src="resource-visuals/belt-gauges.png" width="1200" height="800" alt="Three round belt dials. Oxygen on the left, compass in the center, and fuel on the right." loading="lazy">
+              </div>
               <figcaption>Player Belt <span>Compass, oxygen, and fuel</span></figcaption>
             </figure>
             <figure>
-              <div class="resource-placeholder" aria-hidden="true"></div>
+              <button class="resource-media" type="button" data-resource-toggle aria-pressed="false" aria-label="Show the thruster firing">
+                <img src="resource-visuals/thruster-idle.png" width="1200" height="800" alt="" loading="lazy">
+                <img class="resource-alternate" src="resource-visuals/thruster-firing.png" width="1200" height="800" alt="" loading="lazy">
+              </button>
               <figcaption>Handheld Thruster</figcaption>
             </figure>
             <figure>
-              <div class="resource-placeholder" aria-hidden="true"></div>
+              <button class="resource-media" id="resource-star-stone" type="button" aria-label="Preview Star Stone in flight">
+                <img src="resource-visuals/starstone-flight.png" width="1200" height="800" alt="" loading="lazy">
+                <img class="resource-alternate" src="resource-visuals/starstone-hover-10.png" width="1200" height="800" alt="" loading="lazy">
+                <video src="resource-visuals/starstone-hover.mp4" width="1200" height="800" preload="none" muted playsinline disablepictureinpicture aria-hidden="true"></video>
+              </button>
               <figcaption>Star Stone in Flight</figcaption>
             </figure>
           </div>
