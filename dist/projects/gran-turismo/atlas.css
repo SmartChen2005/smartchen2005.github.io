@@ -139,7 +139,7 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
   width: var(--video-width);
   max-width: 100%;
 }
-.flight-player, body > .music-toggle {
+.flight-player, .flight-design-link, body > .music-toggle {
   background: #150f15eb;
   border: 1px solid #ffffff66;
 }
@@ -151,7 +151,7 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
   border: 0;
 }
 .flight-media iframe:not([src]) { display: none; }
-.flight-media a {
+.flight-player > a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -162,7 +162,22 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
   font: var(--flight-control-font);
   white-space: nowrap;
 }
-.flight-player:has(a:hover), body > .music-toggle:hover:enabled { border-color: #fff; background: #150f15eb; }
+.flight-design-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 36px;
+  margin-block-start: 6px;
+  margin-inline-start: auto;
+  padding-inline: .5rem;
+  color: #fff;
+  font: 600 .75rem/1.2 var(--mono);
+  text-align: center;
+  pointer-events: auto;
+}
+.flight-player:has(> a:hover), .flight-design-link:hover, body > .music-toggle:hover:enabled { border-color: #fff; background: #150f15eb; }
 .flight-media .flight-arrival {
   margin-top: .6rem;
   font-size: clamp(1rem, 2vw, 1.9rem);
@@ -211,7 +226,7 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
     opacity: 1;
     transform: none;
   }
-  .has-flythrough .flight-media a {
+  .has-flythrough .flight-player > a {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -219,8 +234,9 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
     opacity: clamp(0, 1 - 2 * var(--video-opening), 1);
     visibility: hidden;
   }
-  .has-flythrough .flight-media[data-link] a { visibility: visible; }
-  .has-flythrough .flight-media a:focus-visible { outline-offset: -3px; }
+  .has-flythrough .flight-media[data-link] .flight-player > a { visibility: visible; }
+  .has-flythrough .flight-media:not([data-link]) .flight-design-link { display: none; }
+  .has-flythrough .flight-player > a:focus-visible { outline-offset: -3px; }
   .has-flythrough .flight-copy > [data-cue] {
     position: absolute;
     bottom: clamp(52px, 11svh, 155px);
