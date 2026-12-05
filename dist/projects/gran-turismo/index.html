@@ -7,7 +7,7 @@
   <meta name="description" content="Explore the ruins of a lost home in the Gran Turismo interactive world atlas.">
   <title>Gran Turismo | World Atlas</title>
   <link rel="icon" href="../../favicon.ico">
-  <link rel="stylesheet" href="atlas.css?v=space-golf-fit">
+  <link rel="stylesheet" href="atlas.css?v=resource-management">
   <link rel="stylesheet" href="../../project-header.css?v=20261027-aligned">
   <link rel="stylesheet" href="../../gallery-entry.css?rev=20261024-shared-entry">
   <script type="module" src="../../gallery-entry.mjs?rev=20261024-shared-entry"></script>
@@ -19,7 +19,7 @@
   <script src="field-notes.js" defer></script>
   <script src="render.js" defer></script>
   <script src="throw-avatar.js" defer></script>
-  <script src="atlas.js?v=flight-video-fullscreen" defer></script>
+  <script src="atlas.js?v=resource-management" defer></script>
 </head>
 <body>
   <header class="project-header project-header--dark project-header--overlay" data-project-header>
@@ -73,14 +73,52 @@
         </div>
       </header>
 
-      <article class="origin-slide" id="origin-slide" aria-labelledby="origin-title" hidden>
+      <article class="timeline-slide origin-slide" id="origin-slide" aria-labelledby="origin-title" hidden>
         <img class="origin-cover" src="watchmen-cover.webp" width="768" height="979" alt="Watchmen comic cover with Rorschach in front of the other Watchmen characters" loading="lazy">
         <div class="origin-details">
-          <div class="origin-story">
+          <div class="timeline-story">
             <h2 id="origin-title">A “Squid Game”</h2>
             <p>I’m a huge fan of Alan Moore’s <cite>Watchmen</cite> comic. The giant squid at the end of the comic and the squid rain in the HBO series gave me an idea for a VR combat game where you’d look up and fight off alien squid falling from the sky.</p>
           </div>
           <img class="origin-rain" src="watchmen-squid-rain.webp" width="1280" height="706" alt="Alien squid tumbling through a gray sky in the HBO Watchmen series" loading="lazy">
+        </div>
+      </article>
+
+      <article class="timeline-slide resource-slide" id="resource-slide" aria-labelledby="resource-title" hidden>
+        <div class="timeline-story">
+          <h2 id="resource-title">Resource Management</h2>
+          <p>I turned the throwing prototype into a game about managing fuel and oxygen. The thruster gives you fast, precise movement, but burns through fuel. Once it runs dry, the Star Stone is your way forward.</p>
+          <p>The Star Stone flies faster and can take you farther without using fuel. Throws are less predictable, and you can keep trying as long as your oxygen lasts. Refill along the route to make it to your destination.</p>
+        </div>
+        <div class="resource-visuals">
+          <div class="resource-shrines">
+            <figure>
+              <div class="resource-shrine">
+                <img src="space-golf-resources-preview.png" width="1500" height="1190" alt="Blue fuel crystals clustered on a floating shrine" loading="lazy">
+              </div>
+              <figcaption>Fuel Shrine</figcaption>
+            </figure>
+            <figure>
+              <div class="resource-shrine resource-shrine--oxygen">
+                <img src="space-golf-resources-preview.png" width="1500" height="1190" alt="Pale cyan oxygen flowing from a stone arch into a circular basin" loading="lazy">
+              </div>
+              <figcaption>Oxygen Shrine</figcaption>
+            </figure>
+          </div>
+          <div class="resource-gear">
+            <figure>
+              <div class="resource-placeholder" aria-hidden="true"></div>
+              <figcaption>Player Belt <span>Compass, oxygen, and fuel</span></figcaption>
+            </figure>
+            <figure>
+              <div class="resource-placeholder" aria-hidden="true"></div>
+              <figcaption>Handheld Thruster</figcaption>
+            </figure>
+            <figure>
+              <div class="resource-placeholder" aria-hidden="true"></div>
+              <figcaption>Star Stone in Flight</figcaption>
+            </figure>
+          </div>
         </div>
       </article>
 

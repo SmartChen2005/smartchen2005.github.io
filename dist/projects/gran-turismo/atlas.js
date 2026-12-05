@@ -26,13 +26,22 @@
     return { element, start, stop: Number(stop), button };
   });
   const timeline = $('map-history'), history = window.GRAND_TURISMO_HISTORY;
-  const originSlide = $('origin-slide'), surveyConsole = $('survey-console');
-  const origin = { title: $('origin-title').textContent, summary: 'The Watchmen inspiration behind the first VR concept.' };
+  const surveyConsole = $('survey-console');
+  const origin = {
+    slide: $('origin-slide'), title: $('origin-title').textContent,
+    summary: 'The Watchmen inspiration behind the first VR concept.',
+  };
+  const resources = {
+    slide: $('resource-slide'), title: $('resource-title').textContent,
+    summary: 'Balance thrust and throws against limited fuel and oxygen.',
+  };
   const latest = {
     title: 'Current survey',
     summary: 'The World Tree, music stars, and Tavi encounters expanded the route.',
   };
-  const milestones = [origin, ...(history?.milestones ?? []), latest];
+  const mapMilestones = history?.milestones ?? [];
+  const afterPrototype = mapMilestones.findIndex(({ map }) => map.prototype) + 1;
+  const milestones = [origin, ...mapMilestones.slice(0, afterPrototype), resources, ...mapMilestones.slice(afterPrototype), latest];
   const currentIndex = milestones.length - 1;
   const timelineTickMs = 850;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -554,7 +563,7 @@
       showMilestone(currentIndex);
       return true;
     }
-    if (!originSlide.hidden) {
+    if (surveyConsole.hidden) {
       updateChapters(1, 1, viewportHeight);
       updateFlightMedia(0, false);
       setDocked(true);
@@ -852,10 +861,11 @@
   function showMilestone(index) {
     if (index === milestoneIndex) return;
     const entry = milestones[index];
-    const showOrigin = entry === origin;
-    originSlide.hidden = !showOrigin;
-    surveyConsole.hidden = showOrigin;
-    if (showOrigin) {
+    const previousSlide = milestones[milestoneIndex].slide;
+    if (previousSlide) previousSlide.hidden = true;
+    surveyConsole.hidden = Boolean(entry.slide);
+    if (entry.slide) {
+      entry.slide.hidden = false;
       milestoneIndex = index;
       describeMilestone(index, entry);
       update({ fly: true });

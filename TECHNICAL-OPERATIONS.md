@@ -105,6 +105,11 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-05 — Add the Gran Turismo Resource Management timeline entry
+
+- Place the illustrated entry after A Space Golf. It shares the map-free article shell with the Watchmen origin and reserves screenshot positions for the player belt, handheld thruster, and Star Stone in flight.
+- `dist/projects/gran-turismo/space-golf-resources-preview.png` is the unchanged `docs/SPACE_GOLF_RESOURCES_PREVIEW.png` from the SquidGame Unity project. The Atlas displays the two active shrine illustrations from the reference sheet.
+
 ### 2026-12-04 — Preserve the Gran Turismo opening in Figures of Speech
 
 - FIG. 009 presents the full real-time shot from the World Tree through the Longship arrival, with play, pause, replay and a scrubber. The source opening uses scroll as its timebase. The study assigns it 40 seconds and preserves the camera choreography before the transition to the survey map.
