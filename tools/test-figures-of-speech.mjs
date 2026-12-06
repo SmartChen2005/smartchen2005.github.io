@@ -76,6 +76,15 @@ for(const study of studies){
     const artwork = asset.toString('utf8');
     assert(artwork.includes('data-surface="shallow-concave"') && artwork.includes('#061b62') && artwork.includes('data-light-grid="projected"'),'Blue sky must use native projected lights on its shallow blue surface');
     assert(Number(artwork.match(/data-arc-radians="([^"]+)"/)[1]) < Math.PI,'The inward arc must be shallower than a semicircle');
+    const motion = manifests.find(item => item.edition === studyEdition(study));
+    const still = manifests.find(item => item.edition === '2026-11-09-artificial-dome');
+    for (const suffix of ['', '-mobile']) {
+      const original = still.files.find(file => file.path === `blue-starry-sky/surface${suffix}.svg`);
+      const settled = motion.files.find(file => file.path === `runtime/projects/assets/blue-concave-sky${suffix}.svg`);
+      assert.equal(settled.sha256, original.sha256, 'Motion must settle on the exact archived dome artwork');
+    }
+    const timeline = motion.files.find(file => file.path === 'runtime/home-game-sky.mjs');
+    assert.equal(timeline.sha256, timeline.source.sha256, 'The independent study preserves the shared homepage timing and painting');
   } else {
     assert(asset.length>2000,`Missing or empty real thumbnail ${study.image}`);
     assert.equal(asset.subarray(0,3).toString('hex'),'ffd8ff',`Expected a real JPEG capture for ${study.id}`);

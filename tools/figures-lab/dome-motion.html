@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061b62">
+  <title>Artificial Dome</title>
+  <style>
+    :root { color-scheme: dark; background: #061b62; color: #fff; }
+    body { margin: 0; }
+    main { position: fixed; inset: 0; overflow: hidden; background: #f5f5f3; }
+    canvas, picture, picture img, button { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+    picture img { object-fit: fill; }
+    canvas { display: none; }
+    main[data-playing] canvas { display: block; }
+    button { padding: 0; border: 0; background: none; cursor: pointer; }
+    button[hidden] { display: none; }
+    button:focus-visible { outline: 2px solid #5682db; outline-offset: -6px; }
+    h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+    @media (forced-colors: active) {
+      :root, main { background: Canvas; color: CanvasText; }
+      main canvas, main[data-playing] canvas, picture, button { display: none; }
+      h1 { width: auto; height: auto; inset: 24px; clip-path: none; }
+    }
+    @media print {
+      main { position: relative; height: 100vh; }
+      main canvas, main[data-playing] canvas, button { display: none; }
+      picture { opacity: 1 !important; }
+    }
+  </style>
+  <script type="module" src="dome-motion.mjs" blocking="render"></script>
+</head>
+<body>
+  <main>
+    <h1>Artificial Dome — Inspired by Untergrundbahn, German underground metro station.</h1>
+    <canvas aria-hidden="true"></canvas>
+    <picture>
+      <source media="(max-width: 600px) and (orientation: portrait)" srcset="../runtime/projects/assets/blue-concave-sky-mobile.svg">
+      <img src="../runtime/projects/assets/blue-concave-sky.svg" width="1280" height="720" alt="Evenly spaced white lights recede across a shallow, deep-blue curve.">
+    </picture>
+    <button type="button" aria-label="Replay the Artificial Dome light reveal" hidden></button>
+  </main>
+</body>
+</html>

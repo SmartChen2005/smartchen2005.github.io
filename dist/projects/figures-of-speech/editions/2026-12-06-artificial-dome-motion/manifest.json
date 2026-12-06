@@ -1,0 +1,64 @@
+{
+  "edition": "2026-12-06-artificial-dome-motion",
+  "sourceCommit": "2d268d7d3050f74fdf137afd6aa497404792d131",
+  "preserved": "2026-12-06",
+  "description": "The Game Designer light reveal plays independently and settles into the original Artificial Dome surface.",
+  "source": "tools/render-artificial-dome-motion.mjs",
+  "studies": [
+    {
+      "slug": "blue-starry-sky",
+      "kind": "sky",
+      "title": "Artificial Dome"
+    }
+  ],
+  "files": [
+    {
+      "path": "blue-starry-sky/index.html",
+      "sha256": "c99372e35a2997ef826ff1fe76e5153603830374644ae689281f2907e37a2916"
+    },
+    {
+      "path": "blue-starry-sky/dome-motion.mjs",
+      "sha256": "62fa1bd675d35d27d250d432352aebd3f7f43e9c648a74229279c526a12ef789"
+    },
+    {
+      "path": "runtime/home-game-sky.mjs",
+      "sha256": "3e36d85c67e2c241a421783e5daed1efae59f71265a2d3e3f84b9157cf80eb1d",
+      "source": {
+        "path": "dist/home-game-sky.mjs",
+        "sha256": "3e36d85c67e2c241a421783e5daed1efae59f71265a2d3e3f84b9157cf80eb1d"
+      }
+    },
+    {
+      "path": "runtime/home-paper.mjs",
+      "sha256": "119537e342f8073f60f8da7cb2d6b61cc90f9f5a9f65d3f84659b8105db303cc",
+      "source": {
+        "path": "dist/home-paper.mjs",
+        "sha256": "119537e342f8073f60f8da7cb2d6b61cc90f9f5a9f65d3f84659b8105db303cc"
+      }
+    },
+    {
+      "path": "runtime/projects-sky.mjs",
+      "sha256": "ec4e5f6945b1acd688f09a8054c1a6803c52fc578972f6e94743cae8ebef73ed",
+      "source": {
+        "path": "dist/projects-sky.mjs",
+        "sha256": "ec4e5f6945b1acd688f09a8054c1a6803c52fc578972f6e94743cae8ebef73ed"
+      }
+    },
+    {
+      "path": "runtime/projects/assets/blue-concave-sky.svg",
+      "sha256": "d3d756c2ed286c9e0eb0ea7483fc8ea9813cfb9489d486690ddd93a3a08f4d79",
+      "source": {
+        "path": "dist/projects/assets/blue-concave-sky.svg",
+        "sha256": "d3d756c2ed286c9e0eb0ea7483fc8ea9813cfb9489d486690ddd93a3a08f4d79"
+      }
+    },
+    {
+      "path": "runtime/projects/assets/blue-concave-sky-mobile.svg",
+      "sha256": "5326e88512c513621739122764b1b3367ea8c7605dab5fa367361056116a094d",
+      "source": {
+        "path": "dist/projects/assets/blue-concave-sky-mobile.svg",
+        "sha256": "5326e88512c513621739122764b1b3367ea8c7605dab5fa367361056116a094d"
+      }
+    }
+  ]
+}

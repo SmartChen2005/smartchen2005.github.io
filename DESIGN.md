@@ -22,6 +22,8 @@ The Index displays figure numbers in descending DOM order, FIG. 008 through FIG.
 
 Notion's Figures of Speech page (`408abc37-a86f-80d0-a20e-c3ce996a3b22`, Fig. 008, edited 2026-11-09T21:56:28.759Z) owns the current blue study's text: title **Artificial Dome**, description **#061B62**, perspective **Inspired by Untergrundbahn, German underground metro station.** The targeted source snapshot is `tools/figures-notion/artificial-dome.json`; `tools/render-artificial-dome.mjs` verifies this copy and creates the text-revised `2026-11-09-artificial-dome` edition with byte-identical SVGs. This supersedes the earlier 蓝色星空 title and Chinese description while preserving their immutable editions and all surface geometry.
 
+Opening FIG. 008 starts the Game Designer light reveal. The dots emerge from the center over the homepage's paper color before the deep-blue surface fades in. The final frame is the original responsive Artificial Dome artwork. Click the surface to replay. Reduced motion opens on the final frame. `tools/render-artificial-dome-motion.mjs` freezes the shared homepage renderer and Projects artwork into the new independent edition.
+
 The catalogue footer contains only the existing Virgil Abloh / Figures of Speech, 2019 visual-reference paragraph, aligned at the left content edge. Remove the design/development credit and index-opened/continuation paragraphs. The renderer and route stylesheet own this treatment on desktop and phones.
 
 ## Projects — Figures typography cover (2026-11-09)

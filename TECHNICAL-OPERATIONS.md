@@ -105,6 +105,11 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-06 — Play the Game Designer reveal in Artificial Dome
+
+- FIG. 008 opens in the `2026-12-06-artificial-dome-motion` edition. The homepage light reveal runs once and settles on the original Artificial Dome image. The surface can replay it and reduced motion uses the still.
+- `node tools/render-artificial-dome-motion.mjs` snapshots the desktop and phone artwork and shared Game Designer renderer from `2d268d7`. Run `node tools/render-figures-of-speech.mjs` to update the catalogue.
+
 ### 2026-12-06 — Reverse the Projects return and align the Gallery handoff
 
 - The Projects VegShark.com link plays the shared Game Designer sky timeline in reverse. Filmmaker hover and keyboard focus show the clicked viewfinder's four corners. The archived hover photos remain available and the homepage no longer requests them.

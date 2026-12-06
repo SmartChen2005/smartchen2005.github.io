@@ -1,4 +1,4 @@
-import { studies, experimentURL, studyEdition, studyImageURL } from './catalogue.mjs?rev=20261204-flythrough';
+import { studies, experimentURL, studyEdition, studyImageURL } from './catalogue.mjs?rev=20261206-dome-motion';
 
 const dialog = document.querySelector('.study-dialog');
 const close = document.querySelector('#close-study');
