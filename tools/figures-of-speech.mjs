@@ -110,14 +110,16 @@ export const studies = [
     // Text synced from Notion Figures of Speech / Fig. 008 on 2026-11-09.
     id: '010', title: 'Artificial Dome', kind: 'Surface / Pattern', location: 'Projects / Background',
     image: 'blue-concave-sky.svg', alt: 'A shallow blue surface curves into the screen, with regular white lights receding at the center.', experiment: 'blue-starry-sky',
-    edition: '2026-12-06-artificial-dome-motion', world: 'sky', first: '2026-11-09', revised: '2026-12-06',
+    edition: '2026-12-06-artificial-dome-hover', world: 'sky', first: '2026-11-09', revised: '2026-12-06',
     description: '#061B62',
     perspective: 'Inspired by Untergrundbahn, German underground metro station.',
-    instruction: '光点从中央向两侧浮现，随后蓝色天幕渐入。点击天幕可重播。',
+    instruction: '将鼠标移入天幕，蓝底淡去，只留下光点。移开后，蓝底渐回。键盘聚焦也可预览。',
     history: [
       ['2026-11-09', 'b9281de', 'The blue background and regular white lights are introduced on Projects.'],
       ['2026-11-09', '995f8f0', 'The flat blue sky is preserved as an independent Figures of Speech study.'],
       ['2026-12-06', '70438c1', 'Game Designer introduces the center-out light reveal and the blue Projects handoff.'],
+      ['2026-12-06', 'c56a38a', 'Artificial Dome opens with the homepage light reveal and settles on the original blue surface.'],
+      ['2026-12-06', '94eb155', 'Hover reveals the points on paper. Leaving the surface restores the blue.'],
     ],
   },
   {

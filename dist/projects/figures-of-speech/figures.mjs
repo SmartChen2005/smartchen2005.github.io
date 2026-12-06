@@ -1,4 +1,4 @@
-import { studies, experimentURL, studyEdition, studyImageURL } from './catalogue.mjs?rev=20261206-dome-motion';
+import { studies, experimentURL, studyEdition, studyImageURL } from './catalogue.mjs?rev=20261206-dome-hover';
 
 const dialog = document.querySelector('.study-dialog');
 const close = document.querySelector('#close-study');

@@ -105,6 +105,11 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-06 — Show the Artificial Dome dots on hover
+
+- FIG. 008 opens in the `2026-12-06-artificial-dome-hover` edition. Hover or keyboard focus reveals the dots on paper. Moving away fades the original blue image back in. The catalogue instruction and Recorded Development describe the new interaction.
+- Verify both motion editions with `node tools/render-artificial-dome-motion.mjs` and `node tools/render-artificial-dome-motion.mjs --hover`. Regenerate the catalogue with `node tools/render-figures-of-speech.mjs`.
+
 ### 2026-12-06 — Play the Game Designer reveal in Artificial Dome
 
 - FIG. 008 opens in the `2026-12-06-artificial-dome-motion` edition. The homepage light reveal runs once and settles on the original Artificial Dome image. The surface can replay it and reduced motion uses the still.

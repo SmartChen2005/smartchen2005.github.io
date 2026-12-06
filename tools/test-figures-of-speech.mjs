@@ -78,6 +78,9 @@ for(const study of studies){
     assert(Number(artwork.match(/data-arc-radians="([^"]+)"/)[1]) < Math.PI,'The inward arc must be shallower than a semicircle');
     const motion = manifests.find(item => item.edition === studyEdition(study));
     const still = manifests.find(item => item.edition === '2026-11-09-artificial-dome');
+    assert(motion.files.some(file => file.path === 'blue-starry-sky/dome-hover.mjs'), 'Artificial Dome opens the hover edition');
+    assert(study.history.some(([, , entry]) => entry.includes('Hover reveals the points on paper')),
+      'Recorded development includes the latest hover behavior');
     for (const suffix of ['', '-mobile']) {
       const original = still.files.find(file => file.path === `blue-starry-sky/surface${suffix}.svg`);
       const settled = motion.files.find(file => file.path === `runtime/projects/assets/blue-concave-sky${suffix}.svg`);
