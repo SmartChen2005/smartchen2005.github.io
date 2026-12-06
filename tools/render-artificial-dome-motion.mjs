@@ -4,14 +4,16 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const edition = '2026-12-06-artificial-dome-motion';
+const hover = process.argv.includes('--hover');
+const edition = hover ? '2026-12-06-artificial-dome-hover' : '2026-12-06-artificial-dome-motion';
+const entry = hover ? 'dome-hover' : 'dome-motion';
 const sourceCommit = '2d268d7d3050f74fdf137afd6aa497404792d131';
 const output = `dist/projects/figures-of-speech/editions/${edition}`;
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const template = name => fs.readFileSync(`tools/figures-lab/${name}`, 'utf8').replace(/\r\n/g, '\n');
 const payloads = [
-  { path: 'blue-starry-sky/index.html', bytes: template('dome-motion.html') },
-  { path: 'blue-starry-sky/dome-motion.mjs', bytes: template('dome-motion.mjs') },
+  { path: 'blue-starry-sky/index.html', bytes: template(`${entry}.html`) },
+  { path: `blue-starry-sky/${entry}.mjs`, bytes: template(`${entry}.mjs`) },
 ];
 
 for (const file of ['home-game-sky.mjs', 'home-paper.mjs', 'projects-sky.mjs',
@@ -23,7 +25,9 @@ for (const file of ['home-game-sky.mjs', 'home-paper.mjs', 'projects-sky.mjs',
 
 const manifest = JSON.stringify({
   edition, sourceCommit, preserved: '2026-12-06',
-  description: 'The Game Designer light reveal plays independently and settles into the original Artificial Dome surface.',
+  description: hover
+    ? 'The original blue dome fades to its point pattern on hover or focus and returns on exit.'
+    : 'The Game Designer light reveal plays independently and settles into the original Artificial Dome surface.',
   source: 'tools/render-artificial-dome-motion.mjs',
   studies: [{ slug: 'blue-starry-sky', kind: 'sky', title: 'Artificial Dome' }],
   files: payloads.map(({ path: file, bytes, source }) => ({ path: file, sha256: digest(bytes), ...(source && { source }) })),

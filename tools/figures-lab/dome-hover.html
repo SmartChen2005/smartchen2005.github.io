@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061b62">
+  <title>Artificial Dome</title>
+  <style>
+    :root { color-scheme: dark; background: #061b62; color: #fff; }
+    body { margin: 0; }
+    main { position: fixed; inset: 0; overflow: hidden; background: #f5f5f3; }
+    canvas, picture, picture img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+    picture img { object-fit: fill; }
+    canvas { display: none; }
+    main[data-lights-ready] canvas { display: block; }
+    main[data-lights-ready] picture { transition: opacity 320ms cubic-bezier(.22, .61, .36, 1); }
+    main[data-loading] picture, main[data-lights-ready]:not([data-blue-ready]) picture,
+    main[data-lights-ready]:focus-visible picture { opacity: 0; }
+    main:focus-visible { outline: 2px solid #486cc8; outline-offset: -6px; }
+    @media (hover: hover) and (pointer: fine) {
+      main[data-lights-ready]:hover picture { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main[data-lights-ready] picture { transition: none; }
+    }
+    h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+    @media (forced-colors: active) {
+      :root, main { background: Canvas; color: CanvasText; }
+      main canvas, main[data-lights-ready] canvas, picture { display: none; }
+      h1 { width: auto; height: auto; inset: 24px; clip-path: none; }
+    }
+    @media print {
+      main { position: relative; height: 100vh; }
+      main canvas, main[data-lights-ready] canvas { display: none; }
+      picture { opacity: 1 !important; }
+    }
+  </style>
+  <script type="module" src="dome-hover.mjs" blocking="render"></script>
+</head>
+<body>
+  <main aria-labelledby="dome-title">
+    <h1 id="dome-title">Artificial Dome — Inspired by Untergrundbahn, German underground metro station.</h1>
+    <canvas aria-hidden="true"></canvas>
+    <picture>
+      <source media="(max-width: 600px) and (orientation: portrait)" srcset="../runtime/projects/assets/blue-concave-sky-mobile.svg">
+      <img src="../runtime/projects/assets/blue-concave-sky.svg" width="1280" height="720" alt="Evenly spaced white lights recede across a shallow, deep-blue curve.">
+    </picture>
+  </main>
+</body>
+</html>
