@@ -1,7 +1,7 @@
 import { createMotorsport } from './home-motorsport.mjs?rev=20261027-restored';
 import { createExhibition } from './home-exhibition.mjs';
-import { installGameEntrance } from './home-game-entrance.mjs?rev=20261125-paper-return';
-import { installPhotoTransition } from './home-photo-transition.mjs?rev=20261024-shared-entry';
+import { installGameEntrance } from './home-game-entrance.mjs?rev=20261206-blue-sky';
+import { installPhotoTransition } from './home-photo-transition.mjs?rev=20261206-blue-sky';
 import { createBusinessCard } from './home-business-card.mjs';
 
 const composition = document.querySelector('.composition');
@@ -60,7 +60,7 @@ nameTrigger.setAttribute('aria-expanded', 'false');
 const businessCard = createBusinessCard(cardDock, portrait, document.querySelector('.sentence'), nameTrigger);
 // The Projects return shows this composition inside an inert frame without nested destination previews.
 const topLevel = window.top === window;
-const gameTransition = topLevel ? installGameEntrance(document.querySelector('.identity-games'), document.querySelector('.game-objects'), {
+const gameTransition = topLevel ? installGameEntrance(document.querySelector('.identity-games'), document.querySelector('.game-sky'), {
   begin() { hovered = 'games'; render(); },
   reset() { clear(); measure(); },
   blocked: () => photoTransition.active,

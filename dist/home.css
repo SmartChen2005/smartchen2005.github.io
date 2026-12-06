@@ -87,8 +87,7 @@ body[data-motor-playing] .sentence { visibility: hidden; pointer-events: none; }
 
 /* Decorative background worlds never capture input. */
 .world-stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.game-objects { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
-body[data-world='games'] .game-objects { visibility: visible; }
+.game-sky { position: absolute; inset: 0; width: 100%; height: 100%; }
 body[data-world='games'] .sentence {
   text-shadow: 0 0 3px var(--paper), 0 0 7px var(--paper), 0 0 12px var(--paper);
 }
@@ -189,19 +188,13 @@ body[data-world='cars'] { --game-underline: var(--motor-accent); }
   transition-delay: 0s;
 }
 .portrait[hidden] { display: none; }
-/* The paper and native heading share the same moving edge above the Projects preview. */
-.game-destination, .game-paper, .game-curl {
+/* The live Projects preview fades over the matching sky. */
+.game-destination {
   position: fixed; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none;
+  z-index: 8; visibility: hidden; opacity: 0;
 }
-.game-destination { z-index: 4; visibility: hidden; }
 body[data-game-transition] { overflow: hidden; }
-body[data-game-transition] .homepage { pointer-events: none; }
-body[data-game-transition='peel'] .game-destination { visibility: visible; }
-.game-paper { z-index: 5; background: var(--paper); clip-path: var(--game-paper-edge); }
-body[data-game-transition='peel'] .homepage {
-  position: relative; z-index: 6; clip-path: var(--game-heading-edge);
-}
-.game-curl { z-index: 7; }
+body[data-game-transition] .game-destination { visibility: visible; }
 body[data-photo-transition] .business-card-dock { visibility: hidden; }
 body[data-photo-transition] .identity-photo::before, body[data-photo-transition] .identity-photo::after { visibility: hidden; }
 @media (max-width: 700px) and (pointer: coarse) {

@@ -31,6 +31,13 @@ for (const [width, height] of [[1440, 900], [1920, 1080], [535, 673], [390, 844]
   }
   const origin = { left: width * .48, top: height * .5, width: 118, height: 42 };
   const destination = { left: 24, top: 32, width: Math.min(260, width - 48), height: 87, fontSize: 28 };
+  if (width < 700 && width < height) {
+    for (const time of [900, 1150, 1450]) {
+      const state = photoTransitionFrame(time, width, height, origin, destination);
+      const rim = museum[0].points.map(point => projectGalleryPoint(point, galleryCamera(time), width, height));
+      assert(Math.max(...rim.map(point => point.y)) < state.brand.y, 'The phone oculus must remain above the Gallery title');
+    }
+  }
   const savedOrigin = structuredClone(origin), savedDestination = structuredClone(destination);
   const first = photoTransitionFrame(0, width, height, origin, destination);
   assert.deepEqual(first.rear, { x: origin.left - 12, y: origin.top - 8, width: origin.width + 24, height: origin.height + 16 }, 'Viewfinder corners must inherit the clicked word bounds');
@@ -131,6 +138,7 @@ async function harness(options = {}) {
     getBoundingClientRect: () => ({ left: 650, top: 425, width: 118, height: 42 }) });
   if (options.download) link.setAttribute('download', '');
   const sandbox = { document, window, URL, createGalleryArchitecture, drawGalleryArchitecture,
+    loadProjectsSky: () => Promise.resolve(),
     location: { href: 'https://example.test/', origin: 'https://example.test', assign: href => navigations.push(href) },
     matchMedia: query => query.includes('forced-colors') ? forced : reduce,
     fetch: async () => { if (options.fetchFailure) throw new Error('Unavailable'); return { ok: options.responseOK !== false, text: async () => '<svg></svg>' }; },

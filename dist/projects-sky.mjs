@@ -1,0 +1,59 @@
+// Read the same responsive artwork that Projects paints as its fixed background.
+const artwork = new Map();
+
+function makeLight(glow, ink) {
+  const stamp = document.createElement('canvas');
+  stamp.width = stamp.height = 48;
+  const context = stamp.getContext('2d');
+  const center = stamp.width / 2;
+  const halo = context.createRadialGradient(center, center, 0, center, center, center);
+  for (const [offset, opacity] of glow) halo.addColorStop(offset, `rgba(${ink}, ${opacity})`);
+  context.fillStyle = halo;
+  context.fillRect(0, 0, stamp.width, stamp.height);
+  return stamp;
+}
+
+export function loadProjectsSky() {
+  const mobile = matchMedia('(max-width: 600px) and (orientation: portrait)').matches;
+  const file = mobile ? 'blue-concave-sky-mobile.svg' : 'blue-concave-sky.svg';
+  if (!artwork.has(file)) {
+    const pending = fetch(new URL(`projects/assets/${file}`, import.meta.url)).then(async response => {
+      if (!response.ok) throw new Error('Projects sky is unavailable');
+      const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
+      const [, , width, height] = svg.getAttribute('viewBox').split(/\s+/).map(Number);
+      const stops = [...svg.querySelectorAll('#blue stop')].map(stop => [
+        Number(stop.getAttribute('offset')), stop.getAttribute('stop-color'),
+      ]);
+      const glow = [...svg.querySelectorAll('#glow stop')].map(stop => [
+        Number(stop.getAttribute('offset')), Number(stop.getAttribute('stop-opacity')),
+      ]);
+      const dots = [...svg.querySelectorAll('[data-light-grid] > g')].map(light => {
+        const [x, y] = light.getAttribute('transform').match(/[\d.\-]+/g).map(Number);
+        const [halo, core] = light.children;
+        return { x: x / width, y: y / height, halo: Number(halo.getAttribute('r')),
+          core: Number(core.getAttribute('r')), opacity: Number(core.getAttribute('opacity')) };
+      });
+      if (!width || !height || !dots.length || !stops.length || !glow.length) throw new Error('Invalid Projects sky');
+      return { width, height, stops, dots, white: makeLight(glow, '255, 255, 255'), blue: makeLight(glow, '6, 27, 98') };
+    }).catch(error => { artwork.delete(file); throw error; });
+    artwork.set(file, pending);
+  }
+  return artwork.get(file);
+}
+
+export function projectsSkyGradient(context, stops, left, right) {
+  const gradient = context.createLinearGradient(left, 0, right, 0);
+  for (const [offset, color] of stops) gradient.addColorStop(offset, color);
+  return gradient;
+}
+
+export function drawSkyDot(context, stamp, dot, x, y, rx, ry, opacity, ink) {
+  context.globalAlpha = opacity;
+  context.drawImage(stamp, x - rx, y - ry, 2 * rx, 2 * ry);
+  const core = dot.core / dot.halo;
+  context.globalAlpha = opacity * dot.opacity;
+  context.fillStyle = ink;
+  context.beginPath();
+  context.ellipse(x, y, rx * core, ry * core, 0, 0, Math.PI * 2);
+  context.fill();
+}

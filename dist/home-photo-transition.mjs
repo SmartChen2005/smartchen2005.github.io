@@ -1,4 +1,5 @@
-import { createGalleryArchitecture, drawGalleryArchitecture } from './home-gallery-architecture.mjs?rev=20261014-no-steps';
+import { createGalleryArchitecture, drawGalleryArchitecture } from './home-gallery-architecture.mjs?rev=20261206-blue-sky';
+import { loadProjectsSky } from './projects-sky.mjs';
 // A viewfinder opens into an imagined art museum, then becomes the Gallery masthead.
 const architecture = createGalleryArchitecture();
 export const PHOTO_TRANSITION_DURATION = 3000;
@@ -60,6 +61,7 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
 
   function prepare() {
     if (preview || reduce.matches || forced.matches || destination.origin !== location.origin) return;
+    loadProjectsSky().catch(() => {});
     preview = document.createElement('iframe');
     preview.className = 'photo-destination';
     preview.title = 'The Gallery page preview';
@@ -146,6 +148,8 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
       target = { left: rect.left, top: rect.top, width: rect.width, height: rect.height, fontSize: parseFloat(styles.fontSize) };
     } catch { return; }
     const width = innerWidth, height = innerHeight, origin = link.getBoundingClientRect();
+    let sky;
+    loadProjectsSky().then(art => { sky = art; }, () => {});
     event.preventDefault();
     active = true;
     heading.style.visibility = 'hidden';
@@ -198,7 +202,7 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
       context.stroke();
       context.save();
       context.beginPath(); context.rect(r.x, r.y, r.width, r.height); context.clip();
-      drawGalleryArchitecture(context, architecture, state.time, width, height, state.roomOpacity * state.open);
+      drawGalleryArchitecture(context, architecture, state.time, width, height, state.roomOpacity * state.open, sky);
       context.restore();
       const b = state.brand;
       // Keep the traced wordmark readable within the increasingly detailed interior.

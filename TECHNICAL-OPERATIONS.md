@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-06 — Carry the Projects sky through both homepage entrances
+
+- `archive/game-designer-paper-2026-12-06` preserves the homepage's drifting objects and paper curl at `fb7551c`.
+- Game Designer reveals lights from the center during hover, then brings in the blue surface and Projects on click. The Gallery entrance projects those same lights above the museum's oculus using the existing camera. Both use the published desktop and phone Projects artwork.
+- Regenerate the Projects directory with `node tools/render-projects.mjs`. Verify with the homepage, Game Designer, Gallery transition and site validation scripts.
+
 ### 2026-12-05 — Animate the Gran Turismo belt and thruster visuals
 
 - Copy the belt and thruster hover clips and their final stills from `Gran Turismo Resource Visuals 2026-12-05`. Both use the same one-shot playback and reduced-motion still behavior as Star Stone. The unused thruster firing still is preserved in Git history.

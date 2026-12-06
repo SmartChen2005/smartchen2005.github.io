@@ -1,95 +1,65 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import {
-  scatterObjects, driftObjects, prepareObjectExit, objectExitFrame,
-} from '../dist/home-game-entrance.mjs';
+import { gameSkyDotReveal, gameSkyFrame } from '../dist/home-game-entrance.mjs';
 import { paperPeelFrame } from '../dist/home-paper.mjs';
 
-const names = ['mini-key', 'green-wallet', 'pocketknife', 'mini-cooper', 'bmw-z4'];
-const sprites = names.map(name => ({ name, scale: 1, widthRatio: .8, heightRatio: 1 }));
-let seed = 69;
-const random = () => {
-  seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
-  return seed / 2 ** 32;
-};
-const area = polygon => Math.abs(polygon.reduce((sum, [x, y], i) => {
-  const [nextX, nextY] = polygon[(i + 1) % polygon.length];
-  return sum + x * nextY - y * nextX;
-}, 0) / 2);
-
-let totalBytes = 0;
-for (const name of names) {
-  const bytes = readFileSync(new URL(`../dist/assets/game-objects/${name}.webp`, import.meta.url));
-  assert.equal(bytes.toString('ascii', 8, 16), 'WEBPVP8X');
-  assert(bytes[20] & 0x10, `${name} needs a transparent alpha channel`);
-  assert.equal(bytes[20] & 0x2c, 0, `${name} must ship without camera metadata or embedded profile`);
-  totalBytes += bytes.length;
+for (const from of [0, .15, .67]) {
+  const first = gameSkyFrame(0, from);
+  assert.deepEqual(first, { spread: from, blue: 0, sentence: 1, page: 0, done: false });
+  let previous = first;
+  for (let time = 1; time <= 1170; time++) {
+    const frame = gameSkyFrame(time, from);
+    assert(frame.spread >= previous.spread && frame.blue >= previous.blue && frame.page >= previous.page);
+    assert(frame.sentence <= previous.sentence);
+    if (frame.blue > 0) assert(frame.spread > .98, 'The dots reach the sides before the blue takes over');
+    if (frame.page > 0) assert.equal(frame.blue, 1, 'Projects appears over the completed sky');
+    if (frame.blue >= .25) assert.equal(frame.sentence, 0, 'The sentence has faded before the background becomes dark');
+    previous = frame;
+  }
+  assert.deepEqual(previous, { spread: 1, blue: 1, sentence: 0, page: 1, done: true });
 }
-assert(totalBytes < 85_000);
+
+for (const y of [.05, .5, .95]) {
+  assert.equal(gameSkyDotReveal(.5, y, 0), 0);
+  assert(gameSkyDotReveal(.5, y, .16) > .5);
+  assert.equal(gameSkyDotReveal(.05, y, .67), 0);
+  assert.equal(gameSkyDotReveal(.95, y, .67), 0);
+  for (let progress = 0; progress <= 100; progress++) {
+    const alpha = [0, .15, .3, .5, .7, .85, 1].map(x => gameSkyDotReveal(x, y, progress / 100));
+    assert(alpha[0] <= alpha[1] && alpha[1] <= alpha[2] && alpha[2] <= alpha[3]);
+    assert(alpha[3] >= alpha[4] && alpha[4] >= alpha[5] && alpha[5] >= alpha[6]);
+    for (let i = 0; i < 3; i++) assert(Math.abs(alpha[i] - alpha[6 - i]) < 1e-9);
+  }
+  assert.equal(gameSkyDotReveal(0, y, 1), 1);
+  assert.equal(gameSkyDotReveal(1, y, 1), 1);
+}
+
+// Projects still uses the paper geometry when its homepage link is activated.
+function area(polygon) {
+  return Math.abs(polygon.reduce((sum, [x, y], i) => {
+    const [nextX, nextY] = polygon[(i + 1) % polygon.length];
+    return sum + x * nextY - y * nextX;
+  }, 0) / 2);
+}
 
 for (const [width, height] of [[1440, 900], [390, 844], [844, 390], [3840, 2160]]) {
-  const items = scatterObjects(width, height, sprites, random);
-  assert.deepEqual(new Set(items.map(({ sprite }) => sprite)), new Set(sprites));
-  assert.equal(new Set(items.map(({ x, y }) => `${x > width / 2}-${y > height / 2}`)).size, 4);
-  const first = { ...items[0] };
-  driftObjects(items, width, height, 1 / 60, sprites, random);
-  assert(items[0].x < first.x && items[0].y > first.y);
-  const size = items.length;
-  for (let frame = 0; frame < 1800; frame++) {
-    driftObjects(items, width, height, 1 / 60, sprites, random);
-    assert.equal(items.length, size);
-    assert(items.every(({ x, y }) => x > -65 && y < height + 65 && x < width + 65 && y > -65));
-  }
-
-  const indexed = items.map((item, id) => ({ ...item, id }));
-  const offscreen = { ...first, id: -1, x: width + first.size };
-  const exit = prepareObjectExit([...indexed, offscreen], width, height);
-  const start = objectExitFrame(exit, 0);
-  assert(start.length > 0 && start.length <= size);
-  assert(start.every(item => item.id !== offscreen.id), 'An offscreen incoming object must stay out');
-  assert.deepEqual(start, exit.items, 'Click must start with the last hover pose');
-  const next = objectExitFrame(exit, .000001);
-  for (const item of next) {
-    const initial = indexed[item.id];
-    assert(Math.abs((item.x - initial.x) / .000001 - item.vx) < .02);
-    assert(Math.abs((item.y - initial.y) / .000001 - item.vy) < .02);
-    const radius = item.size * Math.hypot(item.sprite.widthRatio, item.sprite.heightRatio) / 2;
-    assert(initial.x + item.vx * item.leavesAt <= -radius + 1e-8 ||
-      initial.y + item.vy * item.leavesAt >= height + radius - 1e-8, 'Each path must end outside the viewport');
-  }
-  let previous = new Map(start.map(item => [item.id, item]));
-  for (let frame = 1; frame <= 60; frame++) {
-    const remaining = objectExitFrame(exit, exit.duration * frame / 60);
-    for (const item of remaining) {
-      const last = previous.get(item.id);
-      assert(last, 'Only objects moving at the moment of click can appear during exit');
-      assert(item.x < last.x && item.y > last.y && item.size === last.size);
-      assert(Math.abs((item.y - last.y) / (last.x - item.x) + item.vy / item.vx) < 1e-8);
-    }
-    previous = new Map(remaining.map(item => [item.id, item]));
-  }
-  assert.equal(previous.size, 0, 'Every object must leave before the paper curls');
-
-  const startsAt = paperPeelFrame(width, height, .08);
-  assert(startsAt.paper.some(([x, y]) => y === 0 && x > 0 && x < width));
-  assert(startsAt.paper.some(([x, y]) => x === width && y > 0 && y < height));
-  assert(!startsAt.paper.some(([x, y]) => x === width && y === 0));
-  assert(startsAt.paper.some(([x, y]) => x === width && y === height));
+  const { paper: start } = paperPeelFrame(width, height, .08);
+  assert(start.some(([x, y]) => y === 0 && x > 0 && x < width));
+  assert(start.some(([x, y]) => x === width && y > 0 && y < height));
+  assert(!start.some(([x, y]) => x === width && y === 0));
+  assert(start.some(([x, y]) => x === width && y === height));
   assert.equal(paperPeelFrame(width, height, 0).depth, 0);
   const diagonal = paperPeelFrame(width, height, .5);
-  assert(Math.abs(Math.tan(diagonal.angle) - first.vy / first.vx) < 1e-10, 'The fold follows the objects');
   assert(diagonal.depth > 20 && diagonal.end - diagonal.start > Math.min(width, height));
-  const finishesAt = paperPeelFrame(width, height, .92);
-  assert(finishesAt.paper.some(([x, y]) => x === 0 && y === height));
-  assert(finishesAt.paper.every(([x, y]) => x < width / 2 && y > height / 2));
+  const { paper: end } = paperPeelFrame(width, height, .92);
+  assert(end.some(([x, y]) => x === 0 && y === height));
+  assert(end.every(([x, y]) => x < width / 2 && y > height / 2));
   let previousArea = width * height;
   for (let frame = 1; frame <= 90; frame++) {
-    const { paper } = paperPeelFrame(width, height, frame / 90);
-    const next = area(paper);
+    const next = area(paperPeelFrame(width, height, frame / 90).paper);
     assert(next < previousArea);
     previousArea = next;
   }
   assert.equal(previousArea, 0);
 }
 
-console.log('Passed: five transparent WebP cutouts; bounded diagonal streams; uninterrupted diagonal exits; matching upper-right to lower-left curl on four viewport sizes.');
+console.log('Passed: center-out dot timing and symmetry; click continuity and blue-to-Projects arrival; paper geometry for the existing homepage return.');
