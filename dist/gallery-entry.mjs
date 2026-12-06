@@ -1,4 +1,4 @@
-import { installPhotoTransition } from './home-photo-transition.mjs?rev=20261206-entrance-performance';
+import { installPhotoTransition } from './home-photo-transition.mjs?rev=20261206-gallery-alignment';
 
 // Only visible host documents need to prepare a Gallery destination.
 const galleryPath = new URL('./gallery/', import.meta.url).pathname;

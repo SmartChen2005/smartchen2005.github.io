@@ -104,49 +104,20 @@ body[data-world='games'] .identity { text-shadow: inherit; }
 body[data-motor-fallback] .motor-scene, body[data-motor-fallback] .motor-foreground { visibility: hidden; }
 body[data-motor-fallback] .sentence { color: var(--ink); }
 .motor-scene.is-exiting { visibility: visible; opacity: 0; transition: opacity 380ms ease-out; }
-.photo-scene { position: absolute; inset: 0; visibility: hidden; }
-body[data-world='photo'] .photo-scene { visibility: visible; }
-.identity-photo::before {
-  content: 'THE GALLERY' / ''; position: absolute; left: 0; top: -15px;
-  font: 10px/1 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  letter-spacing: .025em; opacity: 0; transition: opacity 160ms ease;
-}
 .identity-photo::after {
-  content: ''; position: absolute; inset: -6px -9px; opacity: 0;
-  background: linear-gradient(currentColor,currentColor) left top/8px 1px no-repeat,
-    linear-gradient(currentColor,currentColor) left top/1px 8px no-repeat,
-    linear-gradient(currentColor,currentColor) right bottom/8px 1px no-repeat,
-    linear-gradient(currentColor,currentColor) right bottom/1px 8px no-repeat;
+  content: ''; position: absolute; inset: -8px -12px; opacity: 0;
+  --frame-line: linear-gradient(currentColor, currentColor);
+  background: var(--frame-line) left top / 10px 1px no-repeat,
+    var(--frame-line) left top / 1px 10px no-repeat,
+    var(--frame-line) right top / 10px 1px no-repeat,
+    var(--frame-line) right top / 1px 10px no-repeat,
+    var(--frame-line) left bottom / 10px 1px no-repeat,
+    var(--frame-line) left bottom / 1px 10px no-repeat,
+    var(--frame-line) right bottom / 10px 1px no-repeat,
+    var(--frame-line) right bottom / 1px 10px no-repeat;
   transition: opacity 160ms ease; pointer-events: none;
 }
-body[data-world='photo'] .identity-photo::before,
 body[data-world='photo'] .identity-photo::after { opacity: 1; }
-.gallery-print { position: absolute; margin: 0; }
-.gallery-print::after {
-  content: ''; position: absolute; inset: -7px;
-  background: linear-gradient(var(--gallery-ink),var(--gallery-ink)) left top/12px 1px no-repeat,
-    linear-gradient(var(--gallery-ink),var(--gallery-ink)) left top/1px 12px no-repeat,
-    linear-gradient(var(--gallery-ink),var(--gallery-ink)) right bottom/12px 1px no-repeat,
-    linear-gradient(var(--gallery-ink),var(--gallery-ink)) right bottom/1px 12px no-repeat;
-}
-.gallery-print img { display: block; width: 100%; height: auto; visibility: hidden; }
-body[data-world='photo'] .gallery-print.is-ready img {
-  visibility: visible;
-  animation: develop-print 2600ms cubic-bezier(.22,.45,.32,1) backwards;
-  animation-delay: var(--develop-delay, 0ms);
-}
-.gallery-print:nth-child(2) { --develop-delay: 180ms; }
-.gallery-print:nth-child(3) { --develop-delay: 390ms; }
-.gallery-print:nth-child(4) { --develop-delay: 580ms; }
-/* Restore the original darkroom development, settling to the untouched photograph. */
-@keyframes develop-print {
-  0% { filter: contrast(0) brightness(2); }
-  14% { filter: contrast(.08) brightness(1.86); }
-  38% { filter: contrast(.35) brightness(1.48); }
-  68% { filter: contrast(.73) brightness(1.14); }
-  88% { filter: contrast(.96) brightness(1.02); }
-  100% { filter: none; }
-}
 .sentence-mat {
   position: fixed;
   left: 0;
@@ -196,7 +167,7 @@ body[data-world='cars'] { --game-underline: var(--motor-accent); }
 body[data-game-transition] { overflow: hidden; }
 body[data-game-transition] .game-destination { visibility: visible; }
 body[data-photo-transition] .business-card-dock { visibility: hidden; }
-body[data-photo-transition] .identity-photo::before, body[data-photo-transition] .identity-photo::after { visibility: hidden; }
+body[data-photo-transition] .identity-photo::after { visibility: hidden; }
 @media (max-width: 700px) and (pointer: coarse) {
   .homepage { padding: 190px 9vw; }
   .composition { width: 100%; }
@@ -210,7 +181,6 @@ body[data-photo-transition] .identity-photo::before, body[data-photo-transition]
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   body[data-world='cars'] .identity-cars > span { transform: none; }
-  body[data-world='photo'] .gallery-print.is-ready img { filter: none; }
 }
 @media (forced-colors: active) {
   :root { scrollbar-color: auto; }

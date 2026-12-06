@@ -27,8 +27,8 @@ export function paperPeelFrame(width, height, progress) {
   return { paper, angle, edge, depth, start: Math.min(a, b), end: Math.max(a, b) };
 }
 
-export function prepareCanvas(canvas, context, width, height) {
-  const ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(3_200_000 / (width * height)));
+export function prepareCanvas(canvas, context, width, height, maxPixels = 3_200_000) {
+  const ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(maxPixels / (width * height)));
   canvas.width = Math.round(width * ratio);
   canvas.height = Math.round(height * ratio);
   context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);

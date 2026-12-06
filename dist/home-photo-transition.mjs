@@ -1,5 +1,5 @@
 import { createGalleryArchitecture, drawGalleryArchitecture } from './home-gallery-architecture.mjs?rev=20261206-entrance-performance';
-import { prepareCanvas } from './home-paper.mjs';
+import { prepareCanvas } from './home-paper.mjs?rev=20261206-canvas-budget';
 import { projectsSkyUrl } from './projects-sky.mjs?rev=20261206-entrance-performance';
 // A viewfinder opens into an imagined art museum, then becomes the Gallery masthead.
 let architecture;
@@ -53,6 +53,7 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const forced = matchMedia('(forced-colors: active)');
   const destination = new URL(link.href, location.href);
+  const projectsSource = document.body.classList.contains('projects-directory');
   let preview = null, ready = false, mark = null, active = false, navigating = false;
   let frame = 0, timer = 0, layer = null, heading = null, sky;
   // Capture the host page before appending the preview so this controller can
@@ -74,6 +75,8 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
     preview = document.createElement('iframe');
     preview.className = 'photo-destination';
     preview.title = 'The Gallery page preview';
+    // A nested Gallery keeps its own scrollbar, just like the real destination.
+    preview.style.width = `${innerWidth}px`;
     preview.tabIndex = -1;
     preview.setAttribute('aria-hidden', 'true');
     preview.setAttribute('inert', '');
@@ -158,6 +161,7 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
       target = { left: rect.left, top: rect.top, width: rect.width, height: rect.height, fontSize: parseFloat(styles.fontSize) };
     } catch { return; }
     const origin = link.getBoundingClientRect();
+    const carriesViewfinder = document.body.dataset.world === 'photo';
     prepareSky();
     event.preventDefault();
     active = true;
@@ -190,7 +194,7 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
     layer.append(shade, canvas, brand);
     document.body.append(layer);
     const width = layer.clientWidth || innerWidth, height = layer.clientHeight || innerHeight;
-    prepareCanvas(canvas, context, width, height);
+    prepareCanvas(canvas, context, width, height, 2_250_000);
     const started = performance.now();
     let last, skyBitmap;
 
@@ -212,7 +216,7 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
     function paintRoom(state) {
       const r = state.rear, right = r.x + r.width, bottom = r.y + r.height;
       context.strokeStyle = '#111'; context.lineWidth = .8;
-      context.globalAlpha = state.roomOpacity;
+      context.globalAlpha = carriesViewfinder && state.time < 160 ? 1 : state.roomOpacity;
       // The first four corners inherit the clicked Gallery link's on-screen bounds.
       const corner = mix(10, Math.min(r.width, r.height) * .22, state.open);
       context.beginPath();
@@ -238,11 +242,13 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
     function draw(now) {
       const state = photoTransitionFrame(now - started, width, height, origin, target);
       if (state.time >= 1750 && document.body.dataset.photoTransition === 'opening') document.body.dataset.photoTransition = 'arrival';
-      if (last?.homeOpacity !== state.homeOpacity) document.body.style.setProperty('--photo-home-opacity', String(state.homeOpacity));
+      // On Projects the white layer can cover the directory without compositing its tall card grid on every frame.
+      const sourceOpacity = projectsSource ? Number(state.time < 680) : state.homeOpacity;
+      if (last?.sourceOpacity !== sourceOpacity) document.body.style.setProperty('--photo-home-opacity', String(sourceOpacity));
       if (last?.whiteOpacity !== state.whiteOpacity) shade.style.opacity = state.whiteOpacity;
       if (last?.reveal !== state.reveal) preview.style.opacity = state.reveal;
       if (state.roomOpacity || last?.roomOpacity) context.clearRect(0, 0, width, height);
-      if (state.roomOpacity) {
+      if (state.roomOpacity || (carriesViewfinder && state.time === 0)) {
         rasterizeSky();
         paintRoom(state);
       }
@@ -254,6 +260,7 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
       if (last?.titleSize !== state.titleSize) title.style.fontSize = `${state.titleSize}px`;
       if (last?.titleOpacity !== state.titleOpacity) title.style.opacity = state.titleOpacity;
       if (last?.trace !== state.trace) for (const path of paths) path.style.strokeDashoffset = String(1 - state.trace);
+      state.sourceOpacity = sourceOpacity;
       last = state;
       if (state.time >= PHOTO_TRANSITION_DURATION) navigate();
       else frame = requestAnimationFrame(draw);
@@ -264,7 +271,10 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
   link.addEventListener('pointerenter', prepare);
   link.addEventListener('focus', prepare);
   link.addEventListener('click', play);
-  window.addEventListener('resize', () => { if (active) navigate(); });
+  window.addEventListener('resize', () => {
+    if (active) navigate();
+    else if (preview) preview.style.width = `${innerWidth}px`;
+  });
   window.addEventListener('pagehide', () => {
     // Preserve the outgoing frame for the native cross-document snapshot.
     // A restored homepage is reset by pageshow before it becomes interactive.

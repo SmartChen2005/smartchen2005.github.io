@@ -105,6 +105,13 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-06 — Reverse the Projects return and align the Gallery handoff
+
+- The Projects VegShark.com link plays the shared Game Designer sky timeline in reverse. Filmmaker hover and keyboard focus show the clicked viewfinder's four corners. The archived hover photos remain available and the homepage no longer requests them.
+- Generate responsive WebP card covers with `python tools/prepare-project-covers.py`, then update the Projects markup with `node tools/render-projects.mjs`. The published originals and larger candidates remain available.
+- Size the Gallery preview to the top-level viewport so its own scrollbar and responsive breakpoints match the live page. From Projects, the incoming white layer covers the grid in a single fade. Bound the Gallery wireframe canvas to 2.25 million pixels.
+- Chrome verified matching masthead and feature geometry before handoff, after arrival and after reload at widths of 1440, 704 and 390 pixels. The six unique card images transfer 205,784 bytes at 1440 pixels and DPR 1, down from 450,392 bytes. At 390 pixels and DPR 2 they transfer 255,024 bytes, down from 420,414 bytes.
+
 ### 2026-12-06 — Reduce work during the Gallery and Projects entrances
 
 - Batch museum lines with matching strokes, compute the camera projection once per frame and cache the fixed Projects artwork in the animation canvas resolution. The moving oculus reveals the same screen-aligned image.

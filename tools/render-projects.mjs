@@ -13,6 +13,15 @@ const room = imageRendition('projects/polaroid-of-yesterday/assets/room.jpg');
 assert(room, 'Reuse the existing optimized Polaroid screenshot.');
 const vr = JSON.parse(fs.readFileSync(new URL('./vr-source/content.json', import.meta.url), 'utf8'));
 const { example: matchup } = JSON.parse(fs.readFileSync(new URL('./masb-source/experience.json', import.meta.url), 'utf8'));
+const cardSizes = '(max-width: 400px) calc(100vw - 32px), (max-width: 600px) 92vw, (max-width: 1232px) calc(46vw - 10px), 550px';
+const atlasSizes = '(max-width: 635px) 568px, (max-width: 1232px) 92vw, 1120px';
+
+function coverSources(source, originalWidth, widths, sizes) {
+  const filename = source.split('/').at(-1).replace(/\.webp$/, '');
+  const files = widths.map(width => [`assets/project-covers/${filename}-${width}.webp`, width]);
+  for (const [file] of files) assert(fs.existsSync(new URL(file, output)), `Generate the Projects cover ${file}`);
+  return `srcset="${[...files, [source, originalWidth]].map(([file, width]) => `${file} ${width}w`).join(', ')}" sizes="${sizes}"`;
+}
 const aiGameDesign = {
   href: 'ai-game-design/',
   title: 'Beyond Vibe Coding: Experiments in Human–AI Game Design',
@@ -33,19 +42,23 @@ const projects = [
   {href:'multiverse-all-star-battlefront/',title:'Multiverse All-Star Battlefront',tone:'light',layout:'battlefront'}
 ];
 function preview(project) {
-  const image = project.image || `<img src="${project.previewImage}" width="${project.previewWidth||960}" height="${project.previewHeight||540}" alt="" loading="lazy" decoding="async" draggable="false">`;
+  const image = project.image || `<img src="${project.previewImage}" ${coverSources(project.previewImage, project.previewWidth, [480, 768], cardSizes)} width="${project.previewWidth}" height="${project.previewHeight}" alt="" loading="lazy" decoding="async" draggable="false">`;
   if (!project.effect) return `<div class="project-card-preview" aria-hidden="true">${image}</div>`;
   return `<div class="project-preview project-preview--polaroid" data-project-effect="polaroid" aria-hidden="true"><div class="photo-print"><div class="photo-image">${image}<span class="photo-emulsion"></span></div><span class="photo-sheen"></span></div></div>`;
 }
 function granTurismoCard(project) {
   assert(fs.existsSync(new URL(project.previewImage, output)), 'The Gran Turismo atlas cover must ship with Projects.');
-  return `<li class="project-feature project-feature--gran-turismo"><a class="directory-link" href="${project.href}" target="_blank" rel="noopener noreferrer" aria-labelledby="gran-turismo-title" aria-describedby="gran-turismo-kind gran-turismo-new-tab" draggable="false"><img class="gran-turismo-cover" src="${project.previewImage}" width="1680" height="900" alt="" loading="lazy" decoding="async" draggable="false"><div class="gran-turismo-caption"><h2 id="gran-turismo-title">${project.title}</h2><p id="gran-turismo-kind">${project.kind}</p><span id="gran-turismo-new-tab" hidden>Opens in a new tab</span></div></a></li>`;
+  const sources = coverSources(project.previewImage.split('?')[0], 1680, [640, 960, 1200], atlasSizes);
+  return `<li class="project-feature project-feature--gran-turismo"><a class="directory-link" href="${project.href}" target="_blank" rel="noopener noreferrer" aria-labelledby="gran-turismo-title" aria-describedby="gran-turismo-kind gran-turismo-new-tab" draggable="false"><img class="gran-turismo-cover" src="${project.previewImage}" ${sources} width="1680" height="900" alt="" loading="lazy" decoding="async" draggable="false"><div class="gran-turismo-caption"><h2 id="gran-turismo-title">${project.title}</h2><p id="gran-turismo-kind">${project.kind}</p><span id="gran-turismo-new-tab" hidden>Opens in a new tab</span></div></a></li>`;
 }
 function vrCard(project) {
+  const compact = coverSources('assets/vr-shelf-screenshot-compact.webp', 1000, [420, 720], cardSizes);
+  const wide = coverSources('assets/vr-shelf-screenshot-wide.webp', 1440, [560, 960], cardSizes);
+  const standard = coverSources('assets/vr-shelf-screenshot.webp', 1440, [560, 960], cardSizes);
   return `<li class="project-card project-tone--dark project-card--vr"><a class="directory-link" href="${project.href}" aria-labelledby="vr-card-title" draggable="false"><div class="vr-card-stage"><picture>
-    <source media="(max-width: 420px), (600px &lt; width &lt;= 1024px)" srcset="assets/vr-shelf-screenshot-compact.webp?v=photography-camera-scale" width="1000" height="900">
-    <source media="(510px &lt;= width &lt;= 600px)" srcset="assets/vr-shelf-screenshot-wide.webp?v=photography-camera-scale" width="1440" height="660">
-    <img src="assets/vr-shelf-screenshot.webp?v=photography-camera-scale" width="1440" height="850" alt="" loading="lazy" decoding="async">
+    <source media="(max-width: 420px), (600px &lt; width &lt;= 1024px)" ${compact} width="1000" height="900">
+    <source media="(510px &lt;= width &lt;= 600px)" ${wide} width="1440" height="660">
+    <img src="assets/vr-shelf-screenshot.webp?v=photography-camera-scale" ${standard} width="1440" height="850" alt="" loading="lazy" decoding="async">
   </picture></div><h2 id="vr-card-title">${project.title}</h2></a></li>`;
 }
 function battlefrontCard(project) {
@@ -56,8 +69,8 @@ function musicCard(project) {
   const photo = `${project.href}assets/prototype-in-hand`;
   const video = 'assets/music-station-bounce.mp4';
   assert(fs.existsSync(new URL(video, output)), 'The Music Station hover clip must ship with Projects.');
-  const sizes = '(max-width: 400px) calc(100vw - 32px), (max-width: 600px) 92vw, (max-width: 1232px) calc(46vw - 10px), 550px';
-  const photoLayer = className => `<img class="${className}" src="${photo}-900.webp" srcset="${photo}-900.webp 900w, ${photo}-1800.webp 1800w" sizes="${sizes}" width="900" height="1200" alt="" loading="lazy" decoding="async" draggable="false">`;
+  const sources = coverSources(`${photo}-1800.webp`, 1800, [420, 640, 1120], cardSizes);
+  const photoLayer = className => `<img class="${className}" src="${photo}-900.webp" ${sources} width="900" height="1200" alt="" loading="lazy" decoding="async" draggable="false">`;
   const title = project.title.replace(' Music', '<br>Music');
   return `<li class="project-card project-card--music"><a class="directory-link" href="${project.href}" aria-labelledby="music-card-title" draggable="false"><div class="music-card-art">${photoLayer('music-card-photo')}<video class="music-card-video" data-src="${video}" width="720" height="960" preload="none" muted loop playsinline aria-hidden="true"></video><h2 id="music-card-title">${title}</h2>${photoLayer('music-card-photo music-card-foreground')}</div></a></li>`;
 }
@@ -97,11 +110,11 @@ fs.writeFileSync(output, `<!doctype html>
 <meta name="theme-color" content="#061b62"><meta name="description" content="Games, tools, and experiments in interaction by Smart Chen.">
 <title>Projects — Smart Chen</title>${siteFavicon('../')}
 <link rel="preload" href="../assets/fonts/gotham/gotham-book.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../assets/fonts/gotham/gotham.css"><link rel="stylesheet" href="projects.css?rev=music-station-bounce">
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../assets/fonts/gotham/gotham.css"><link rel="stylesheet" href="projects.css?rev=20261206-reverse-sky">
 ${projectHeaderAssets('../')}
 <link rel="stylesheet" href="polaroid-entry.css?rev=20261125-return">
 <script type="module" blocking="render" src="polaroid-entry.mjs?rev=20261125-return"></script>
-<script type="module" src="home-return.mjs"></script>
+<script type="module" src="home-return.mjs?rev=20261206-reverse-sky"></script>
 <script type="module" src="projects.mjs?rev=music-station-hover"></script></head>
 <body class="projects-directory" id="top"><a class="projects-skip" href="#main">Skip to projects</a>
 ${header}

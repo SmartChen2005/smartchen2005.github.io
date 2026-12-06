@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
-import { gameSkyDotReveal, gameSkyFrame } from '../dist/home-game-entrance.mjs';
-import { paperPeelFrame } from '../dist/home-paper.mjs';
+import { gameSkyDotReveal, gameSkyDuration, gameSkyFrame, gameSkyReturnFrame } from '../dist/home-game-sky.mjs';
 
 for (const from of [0, .15, .67]) {
   const first = gameSkyFrame(0, from);
@@ -33,33 +32,10 @@ for (const y of [.05, .5, .95]) {
   assert.equal(gameSkyDotReveal(1, y, 1), 1);
 }
 
-// Projects still uses the paper geometry when its homepage link is activated.
-function area(polygon) {
-  return Math.abs(polygon.reduce((sum, [x, y], i) => {
-    const [nextX, nextY] = polygon[(i + 1) % polygon.length];
-    return sum + x * nextY - y * nextX;
-  }, 0) / 2);
+const duration = gameSkyDuration(0);
+for (let time = 0; time <= duration; time += 5) {
+  assert.deepEqual(gameSkyReturnFrame(time), gameSkyFrame(duration - time, 0));
 }
+assert.deepEqual(gameSkyReturnFrame(duration + 100), gameSkyFrame(0, 0));
 
-for (const [width, height] of [[1440, 900], [390, 844], [844, 390], [3840, 2160]]) {
-  const { paper: start } = paperPeelFrame(width, height, .08);
-  assert(start.some(([x, y]) => y === 0 && x > 0 && x < width));
-  assert(start.some(([x, y]) => x === width && y > 0 && y < height));
-  assert(!start.some(([x, y]) => x === width && y === 0));
-  assert(start.some(([x, y]) => x === width && y === height));
-  assert.equal(paperPeelFrame(width, height, 0).depth, 0);
-  const diagonal = paperPeelFrame(width, height, .5);
-  assert(diagonal.depth > 20 && diagonal.end - diagonal.start > Math.min(width, height));
-  const { paper: end } = paperPeelFrame(width, height, .92);
-  assert(end.some(([x, y]) => x === 0 && y === height));
-  assert(end.every(([x, y]) => x < width / 2 && y > height / 2));
-  let previousArea = width * height;
-  for (let frame = 1; frame <= 90; frame++) {
-    const next = area(paperPeelFrame(width, height, frame / 90).paper);
-    assert(next < previousArea);
-    previousArea = next;
-  }
-  assert.equal(previousArea, 0);
-}
-
-console.log('Passed: center-out dot timing and symmetry; click continuity and blue-to-Projects arrival; paper geometry for the existing homepage return.');
+console.log('Passed: center-out dot timing, click continuity and reverse playback from Projects to the homepage.');

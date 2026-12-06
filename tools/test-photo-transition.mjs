@@ -41,8 +41,11 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   assert.notDeepEqual(...draws, 'The oculus silhouette must still follow the camera');
 }
 const css = fs.readFileSync(new URL('../dist/home.css', import.meta.url), 'utf8');
-assert(css.includes('animation: develop-print 2600ms'), 'Hover must restore the original photographic development');
-assert(/100%\s*\{\s*filter:\s*none;/.test(css), 'Developed hover photographs must settle to their original tones');
+const viewfinder = css.match(/\.identity-photo::after\s*\{([^}]+)\}/)?.[1] ?? '';
+assert(viewfinder.includes('inset: -8px -12px'), 'Hover and click use the same viewfinder bounds');
+for (const corner of ['left top', 'right top', 'left bottom', 'right bottom']) {
+  assert(viewfinder.includes(`${corner} / 10px 1px`) && viewfinder.includes(`${corner} / 1px 10px`));
+}
 
 for (const [width, height] of [[1440, 900], [1920, 1080], [535, 673], [390, 844], [320, 568], [844, 390]]) {
   for (const time of [350, 900, 1400, 2000, 2400]) for (const path of museum) for (const point of path.points) {
@@ -190,6 +193,7 @@ async function harness(options = {}) {
 
 let app = await harness();
 assert.equal(app.preview.attributes['aria-hidden'], 'true'); assert(Object.hasOwn(app.preview.attributes, 'inert'));
+assert.equal(app.preview.style.width, '1440px', 'The Gallery iframe uses the top-level width before its own scrollbar');
 for (const options of [{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }, { button: 2 }, { defaultPrevented: true }]) {
   assert(!((await app.click(options)).prevented), 'Modified and already-handled clicks must retain native navigation');
 }

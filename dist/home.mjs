@@ -1,7 +1,6 @@
 import { createMotorsport } from './home-motorsport.mjs?rev=20261027-restored';
-import { createExhibition } from './home-exhibition.mjs';
-import { installGameEntrance } from './home-game-entrance.mjs?rev=20261206-entrance-performance';
-import { installPhotoTransition } from './home-photo-transition.mjs?rev=20261206-entrance-performance';
+import { installGameEntrance } from './home-game-entrance.mjs?rev=20261206-reverse-sky';
+import { installPhotoTransition } from './home-photo-transition.mjs?rev=20261206-gallery-alignment';
 import { createBusinessCard } from './home-business-card.mjs';
 
 const composition = document.querySelector('.composition');
@@ -51,7 +50,6 @@ const returnPreview = window.frameElement?.classList.contains('projects-home-pre
 const motor = returnPreview ? { resize() {}, setActive() {}, point() {}, play() {}, stop() {} } : createMotorsport(document.querySelector('.motor-scene'), {
   foreground: document.querySelector('.motor-foreground'), onPlayback: motorPlayback,
 });
-const gallery = createExhibition(document.querySelector('.photo-scene'));
 let pinned = 'name', hovered = null, focused = null;
 let nameCardOpen = true, cardKeyboard = false;
 const nameTrigger = document.querySelector('.identity-name');
@@ -161,7 +159,6 @@ function measure() {
   document.documentElement.style.setProperty('--sentence-top', `${band.top}px`);
   document.documentElement.style.setProperty('--sentence-height', `${band.bottom - band.top}px`);
   motor.resize(innerWidth, innerHeight, band);
-  gallery.resize(innerWidth, innerHeight, band);
   businessCard.place();
 }
 new ResizeObserver(measure).observe(composition);

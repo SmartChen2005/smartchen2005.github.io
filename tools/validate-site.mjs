@@ -27,29 +27,22 @@ else {
 }
 const home = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8');
 const homeCss = fs.readFileSync(path.join(root, 'dist/home.css'), 'utf8');
-const settledCss = homeCss.replace(/@keyframes develop-print \{[\s\S]*?\n\}/, '');
-if (/mix-blend-mode\s*:/.test(homeCss) || [...settledCss.matchAll(/\bfilter\s*:\s*([^;}]+)/g)].some(match => match[1].trim() !== 'none')) {
-  failures.push('Only temporary exhibition development may alter tonal rendering; settled artwork and the portrait must remain unfiltered');
+if (/mix-blend-mode\s*:/.test(homeCss) || [...homeCss.matchAll(/\bfilter\s*:\s*([^;}]+)/g)].some(match => match[1].trim() !== 'none')) {
+  failures.push('The homepage portrait must remain unfiltered');
 }
-const exhibitionImages = [...home.matchAll(/src="photography-preview\/([^"]+)"/g)].map(match => match[1]);
-const suppliedImages = fs.readdirSync(path.join(root, 'dist/photography-preview')).filter(name => /\.jpe?g$/i.test(name));
+if (/photo-scene|gallery-print|photography-preview\//.test(home)) failures.push('Filmmaker hover must use the viewfinder without loading photos');
 const homeAssets = JSON.parse(fs.readFileSync(path.join(root, 'tools/home-assets.json'), 'utf8'));
-const previewOriginals = exhibitionImages.map(name => name.replace(/-960\.webp$/, '.jpg'));
-if (exhibitionImages.length !== 4 || JSON.stringify(previewOriginals.sort()) !== JSON.stringify(suppliedImages.sort())) {
-  failures.push('The exhibition must use each of the four supplied photographs exactly once');
-}
 for (const image of homeAssets.images) {
   const source = path.join(root, 'dist', image.source);
   if (createHash('sha256').update(fs.readFileSync(source)).digest('hex') !== image.sha256) {
-    failures.push(`Homepage original changed: ${image.source}`);
+    failures.push(`Archived Filmmaker original changed: ${image.source}`);
   }
   for (const variant of image.variants) {
     const file = path.join(root, 'dist', variant.path);
     if (!fs.existsSync(file) || fs.statSync(file).size !== variant.bytes ||
         createHash('sha256').update(fs.readFileSync(file)).digest('hex') !== variant.sha256) {
-      failures.push(`Homepage preview missing or changed: ${variant.path}`);
+      failures.push(`Archived Filmmaker preview missing or changed: ${variant.path}`);
     }
-    if (!home.includes(`${variant.path} ${variant.width}w`)) failures.push(`Missing responsive homepage preview: ${variant.path}`);
   }
 }
 const lightPortrait = homeAssets.portrait;
