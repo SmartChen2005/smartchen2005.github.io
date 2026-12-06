@@ -1,7 +1,7 @@
 import { createMotorsport } from './home-motorsport.mjs?rev=20261027-restored';
 import { createExhibition } from './home-exhibition.mjs';
 import { installGameEntrance } from './home-game-entrance.mjs?rev=20261206-blue-sky';
-import { installPhotoTransition } from './home-photo-transition.mjs?rev=20261206-blue-sky';
+import { installPhotoTransition } from './home-photo-transition.mjs?rev=20261206-fixed-sky';
 import { createBusinessCard } from './home-business-card.mjs';
 
 const composition = document.querySelector('.composition');

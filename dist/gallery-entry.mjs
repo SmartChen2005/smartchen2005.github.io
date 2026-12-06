@@ -1,4 +1,4 @@
-import { installPhotoTransition } from './home-photo-transition.mjs?rev=20261206-blue-sky';
+import { installPhotoTransition } from './home-photo-transition.mjs?rev=20261206-fixed-sky';
 
 // Gallery's own article/category navigation stays within the exhibition.
 const galleryPath = new URL('./gallery/', import.meta.url).pathname;

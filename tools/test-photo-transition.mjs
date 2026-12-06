@@ -20,6 +20,25 @@ const early = projectGalleryPoint(motionPoint, galleryCamera(400), 1440, 900);
 const late = projectGalleryPoint(motionPoint, galleryCamera(1800), 1440, 900);
 assert(Math.hypot(early.x - late.x, early.y - late.y) > 100, 'Camera travel must produce visible spatial movement');
 assert(galleryCamera(1200).roll !== galleryCamera(300).roll, 'The camera must gently bank while advancing');
+const fixedSky = {};
+for (const [width, height] of [[1440, 900], [390, 844]]) {
+  const draws = [850, 1140].map(time => {
+    let path, clip, image;
+    const context = {
+      save() {}, restore() {}, stroke() {}, closePath() {},
+      beginPath() { path = []; },
+      moveTo(x, y) { path.push([x, y]); },
+      lineTo(x, y) { path.push([x, y]); },
+      clip() { clip = path; },
+      drawImage(...args) { image = args; },
+    };
+    drawGalleryArchitecture(context, museum, time, width, height, 1, fixedSky);
+    assert.deepEqual(image, [fixedSky, 0, 0, width, height], 'The Projects sky must keep its full-viewport position and size');
+    assert.equal(clip.length, museum[0].points.length);
+    return clip;
+  });
+  assert.notDeepEqual(...draws, 'The oculus silhouette must still follow the camera');
+}
 const css = fs.readFileSync(new URL('../dist/home.css', import.meta.url), 'utf8');
 assert(css.includes('animation: develop-print 2600ms'), 'Hover must restore the original photographic development');
 assert(/100%\s*\{\s*filter:\s*none;/.test(css), 'Developed hover photographs must settle to their original tones');
@@ -119,7 +138,7 @@ async function harness(options = {}) {
     return selector === '.gallery-brand' ? heading : selector === '.feature img' ? { decode: () => Promise.resolve() } : null;
   } };
   const body = node('body');
-  const document = eventTarget({ body, hidden: false,
+  const document = eventTarget({ body, hidden: false, documentElement: { clientWidth: options.classicScrollbar ? 1425 : 1440 },
     querySelectorAll: () => sources,
     importNode: svg => svg.cloneNode(true),
     createElement(tag) {
@@ -138,7 +157,8 @@ async function harness(options = {}) {
     getBoundingClientRect: () => ({ left: 650, top: 425, width: 118, height: 42 }) });
   if (options.download) link.setAttribute('download', '');
   const sandbox = { document, window, URL, createGalleryArchitecture, drawGalleryArchitecture,
-    loadProjectsSky: () => Promise.resolve(),
+    projectsSkyUrl: () => 'https://example.test/projects/assets/blue-concave-sky.svg',
+    Image: class { complete = false; },
     location: { href: 'https://example.test/', origin: 'https://example.test', assign: href => navigations.push(href) },
     matchMedia: query => query.includes('forced-colors') ? forced : reduce,
     fetch: async () => { if (options.fetchFailure) throw new Error('Unavailable'); return { ok: options.responseOK !== false, text: async () => '<svg></svg>' }; },
@@ -231,14 +251,16 @@ for (const exit of ['hidden', 'Escape', 'reduced', 'forced', 'watchdog']) {
   assert(!app.home.inert && !app.scenery.inert); assert(!app.controller.active);
 }
 // A Projects host has no homepage/scenery nodes and needs no homepage callback.
-app = await harness({ projectPage: true });
+app = await harness({ projectPage: true, classicScrollbar: true });
 assert((await app.click({ detail: 0 })).prevented);
+assert.equal(app.document.body.dataset.photoGutter, '', 'The transition preserves an existing scrollbar gutter');
 assert(app.sources.every(source => source.inert && source.hasAttribute('data-photo-source')));
 app.step(PHOTO_TRANSITION_DURATION); app.step(PHOTO_TRANSITION_DURATION + 16);
 assert.equal(app.navigations.length, 1);
 await app.window.emit('pagehide');
 await app.window.emit('pageshow', { persisted: true });
 assert(!app.controller.active);
+assert.equal(app.document.body.dataset.photoGutter, undefined, 'Back restores the native scrollbar layout');
 assert(!app.sources[0].inert && !app.sources[1].inert);
 assert(app.sources[2].inert, 'Back must preserve a host element that was already inert');
 assert(app.sources.every(source => !source.hasAttribute('data-photo-source')));

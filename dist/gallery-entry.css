@@ -9,6 +9,7 @@
 .photo-entry-mark { position: absolute; top: -8px; left: 0; width: 100%; height: calc(100% + 16px); }
 .photo-entry-brand > span { position: relative; font: 400 28px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -.04em; text-transform: uppercase; white-space: nowrap; -webkit-font-smoothing: antialiased; }
 body[data-photo-transition] { overflow: hidden; }
+html:has(body[data-photo-gutter]) { scrollbar-gutter: stable; }
 body[data-photo-transition] > [data-photo-source] { opacity: var(--photo-home-opacity, 1); pointer-events: none; }
 
 /* Hold the developed frame through native navigation, then reveal the real

@@ -105,6 +105,10 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-06 — Hold the Projects lights still in the Gallery entrance
+
+- Paint the existing responsive Projects background at the same viewport coordinates during the museum animation. Only the oculus clip follows the camera. Preserve the Projects scrollbar gutter during the transition to keep the background aligned.
+
 ### 2026-12-06 — Carry the Projects sky through both homepage entrances
 
 - `archive/game-designer-paper-2026-12-06` preserves the homepage's drifting objects and paper curl at `fb7551c`.

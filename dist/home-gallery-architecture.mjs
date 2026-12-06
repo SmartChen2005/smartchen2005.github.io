@@ -1,5 +1,3 @@
-import { drawSkyDot, projectsSkyGradient } from './projects-sky.mjs';
-
 // An imagined museum interior: a Roman rotunda, theatre galleries and a glazed entrance.
 const TAU = Math.PI * 2;
 const clamp = value => Math.max(0, Math.min(1, value));
@@ -133,8 +131,6 @@ function drawOculusSky(context, rim, sky, camera, width, height, opacity) {
   const project = point => projectGalleryPoint(point, camera, width, height);
   const edge = rim.map(project);
   if (!opacity || edge.some(point => !point)) return;
-  const left = Math.min(...edge.map(point => point.x)), right = Math.max(...edge.map(point => point.x));
-  const top = Math.min(...edge.map(point => point.y)), bottom = Math.max(...edge.map(point => point.y));
   context.save();
   context.beginPath();
   context.moveTo(edge[0].x, edge[0].y);
@@ -142,26 +138,9 @@ function drawOculusSky(context, rim, sky, camera, width, height, opacity) {
   context.closePath();
   context.clip();
   context.globalAlpha = opacity;
-  context.fillStyle = projectsSkyGradient(context, sky.stops, left, right);
-  context.fillRect(left, top, right - left, bottom - top);
-  // The lights sit on a surface beyond the lip. Project both local axes so
-  // the whole pattern banks and foreshortens with the same camera as the rim.
-  const surfaceHeight = rim[0][1] + 1.05;
-  const portrait = sky.width < sky.height;
-  const surfaceWidth = portrait ? 8 : 10.8;
-  for (const dot of sky.dots) {
-    const x = surfaceWidth * (dot.x - .5), z = 3.6 - 10 * dot.y;
-    const center = project([x, surfaceHeight, z]);
-    if (!center || center.x < left - 12 || center.x > right + 12 || center.y < top - 12 || center.y > bottom + 12) continue;
-    const radius = dot.halo * (portrait ? .038 : .032);
-    const across = project([x + radius, surfaceHeight, z]);
-    const along = project([x, surfaceHeight, z + radius]);
-    if (!across || !along) continue;
-    context.save();
-    context.transform(across.x - center.x, across.y - center.y, along.x - center.x, along.y - center.y, center.x, center.y);
-    drawSkyDot(context, sky.white, dot, 0, 0, 1, 1, opacity, '#fff');
-    context.restore();
-  }
+  // Only the aperture follows the camera. The full-frame SVG sits at the
+  // same screen coordinates as the fixed artwork on Projects.
+  context.drawImage(sky, 0, 0, width, height);
   context.restore();
 }
 

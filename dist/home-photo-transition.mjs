@@ -1,5 +1,5 @@
-import { createGalleryArchitecture, drawGalleryArchitecture } from './home-gallery-architecture.mjs?rev=20261206-blue-sky';
-import { loadProjectsSky } from './projects-sky.mjs';
+import { createGalleryArchitecture, drawGalleryArchitecture } from './home-gallery-architecture.mjs?rev=20261206-fixed-sky';
+import { projectsSkyUrl } from './projects-sky.mjs?rev=20261206-fixed-sky';
 // A viewfinder opens into an imagined art museum, then becomes the Gallery masthead.
 const architecture = createGalleryArchitecture();
 export const PHOTO_TRANSITION_DURATION = 3000;
@@ -53,15 +53,22 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
   const forced = matchMedia('(forced-colors: active)');
   const destination = new URL(link.href, location.href);
   let preview = null, ready = false, mark = null, active = false, navigating = false;
-  let frame = 0, timer = 0, layer = null, heading = null;
+  let frame = 0, timer = 0, layer = null, heading = null, sky;
   // Capture the host page before appending the preview so this controller can
   // also leave Projects and other pages without depending on homepage markup.
   const sources = [...document.querySelectorAll('body > :not(script):not(style):not(link)')];
   const previousInert = new Map();
 
+  function prepareSky() {
+    const src = projectsSkyUrl();
+    if (sky?.src === src) return;
+    sky = new Image();
+    sky.src = src;
+  }
+
   function prepare() {
     if (preview || reduce.matches || forced.matches || destination.origin !== location.origin) return;
-    loadProjectsSky().catch(() => {});
+    prepareSky();
     preview = document.createElement('iframe');
     preview.className = 'photo-destination';
     preview.title = 'The Gallery page preview';
@@ -123,6 +130,7 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
     preview?.classList.remove('is-revealed');
     if (preview) preview.style.opacity = '';
     delete document.body.dataset.photoTransition;
+    delete document.body.dataset.photoGutter;
     document.body.style.removeProperty('--photo-home-opacity');
     for (const [source, inert] of previousInert) {
       source.inert = inert;
@@ -147,9 +155,8 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
       const styles = preview.contentWindow.getComputedStyle(heading);
       target = { left: rect.left, top: rect.top, width: rect.width, height: rect.height, fontSize: parseFloat(styles.fontSize) };
     } catch { return; }
-    const width = innerWidth, height = innerHeight, origin = link.getBoundingClientRect();
-    let sky;
-    loadProjectsSky().then(art => { sky = art; }, () => {});
+    const origin = link.getBoundingClientRect();
+    prepareSky();
     event.preventDefault();
     active = true;
     heading.style.visibility = 'hidden';
@@ -158,6 +165,8 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
       source.inert = true;
       source.setAttribute('data-photo-source', '');
     }
+    // Keep the original background width when a classic scrollbar is hidden.
+    if (document.documentElement?.clientWidth < innerWidth) document.body.dataset.photoGutter = '';
     document.body.dataset.photoTransition = 'opening';
     preview.classList.add('is-revealed');
     layer = document.createElement('div');
@@ -166,9 +175,6 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
     layer.setAttribute('inert', '');
     const shade = document.createElement('div'); shade.className = 'photo-entry-white';
     canvas.className = 'photo-entry-lines';
-    const ratio = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
     const brand = document.createElement('div'); brand.className = 'photo-entry-brand';
     const svg = mark.cloneNode(true); svg.classList.add('photo-entry-mark');
     svg.setAttribute('aria-hidden', 'true');
@@ -178,6 +184,10 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
     brand.append(svg, title);
     layer.append(shade, canvas, brand);
     document.body.append(layer);
+    const width = layer.clientWidth || innerWidth, height = layer.clientHeight || innerHeight;
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+    context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
     const started = performance.now();
 
     function line(x1, y1, x2, y2) {
@@ -202,7 +212,8 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
       context.stroke();
       context.save();
       context.beginPath(); context.rect(r.x, r.y, r.width, r.height); context.clip();
-      drawGalleryArchitecture(context, architecture, state.time, width, height, state.roomOpacity * state.open, sky);
+      drawGalleryArchitecture(context, architecture, state.time, width, height, state.roomOpacity * state.open,
+        sky.complete && sky.naturalWidth ? sky : null);
       context.restore();
       const b = state.brand;
       // Keep the traced wordmark readable within the increasingly detailed interior.

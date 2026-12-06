@@ -13,11 +13,16 @@ function makeLight(glow, ink) {
   return stamp;
 }
 
-export function loadProjectsSky() {
+export function projectsSkyUrl() {
   const mobile = matchMedia('(max-width: 600px) and (orientation: portrait)').matches;
   const file = mobile ? 'blue-concave-sky-mobile.svg' : 'blue-concave-sky.svg';
-  if (!artwork.has(file)) {
-    const pending = fetch(new URL(`projects/assets/${file}`, import.meta.url)).then(async response => {
+  return new URL(`projects/assets/${file}`, import.meta.url).href;
+}
+
+export function loadProjectsSky() {
+  const url = projectsSkyUrl();
+  if (!artwork.has(url)) {
+    const pending = fetch(url).then(async response => {
       if (!response.ok) throw new Error('Projects sky is unavailable');
       const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
       const [, , width, height] = svg.getAttribute('viewBox').split(/\s+/).map(Number);
@@ -35,10 +40,10 @@ export function loadProjectsSky() {
       });
       if (!width || !height || !dots.length || !stops.length || !glow.length) throw new Error('Invalid Projects sky');
       return { width, height, stops, dots, white: makeLight(glow, '255, 255, 255'), blue: makeLight(glow, '6, 27, 98') };
-    }).catch(error => { artwork.delete(file); throw error; });
-    artwork.set(file, pending);
+    }).catch(error => { artwork.delete(url); throw error; });
+    artwork.set(url, pending);
   }
-  return artwork.get(file);
+  return artwork.get(url);
 }
 
 export function projectsSkyGradient(context, stops, left, right) {
