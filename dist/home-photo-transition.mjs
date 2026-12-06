@@ -1,7 +1,8 @@
-import { createGalleryArchitecture, drawGalleryArchitecture } from './home-gallery-architecture.mjs?rev=20261206-fixed-sky';
-import { projectsSkyUrl } from './projects-sky.mjs?rev=20261206-fixed-sky';
+import { createGalleryArchitecture, drawGalleryArchitecture } from './home-gallery-architecture.mjs?rev=20261206-entrance-performance';
+import { prepareCanvas } from './home-paper.mjs';
+import { projectsSkyUrl } from './projects-sky.mjs?rev=20261206-entrance-performance';
 // A viewfinder opens into an imagined art museum, then becomes the Gallery masthead.
-const architecture = createGalleryArchitecture();
+let architecture;
 export const PHOTO_TRANSITION_DURATION = 3000;
 const clamp = value => Math.max(0, Math.min(1, value));
 const ease = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
@@ -68,6 +69,7 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
 
   function prepare() {
     if (preview || reduce.matches || forced.matches || destination.origin !== location.origin) return;
+    architecture ??= createGalleryArchitecture();
     prepareSky();
     preview = document.createElement('iframe');
     preview.className = 'photo-destination';
@@ -179,28 +181,36 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
     const svg = mark.cloneNode(true); svg.classList.add('photo-entry-mark');
     svg.setAttribute('aria-hidden', 'true');
     const paths = [...svg.querySelectorAll('path')];
-    for (const path of paths) path.setAttribute('pathLength', '1');
+    for (const path of paths) {
+      path.setAttribute('pathLength', '1');
+      path.style.strokeDasharray = '1';
+    }
     const title = document.createElement('span'); title.textContent = 'The Gallery';
     brand.append(svg, title);
     layer.append(shade, canvas, brand);
     document.body.append(layer);
     const width = layer.clientWidth || innerWidth, height = layer.clientHeight || innerHeight;
-    const ratio = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
-    context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+    prepareCanvas(canvas, context, width, height);
     const started = performance.now();
+    let last, skyBitmap;
+
+    function rasterizeSky() {
+      if (skyBitmap || !sky.complete || !sky.naturalWidth) return;
+      const bitmap = document.createElement('canvas');
+      bitmap.width = canvas.width;
+      bitmap.height = canvas.height;
+      const texture = bitmap.getContext('2d');
+      if (!texture) { skyBitmap = sky; return; }
+      // The image stays fixed. Cache it at the drawing's resolution once.
+      texture.drawImage(sky, 0, 0, bitmap.width, bitmap.height);
+      skyBitmap = bitmap;
+    }
 
     function line(x1, y1, x2, y2) {
       context.moveTo(x1, y1); context.lineTo(x2, y2);
     }
-    function draw(now) {
-      const state = photoTransitionFrame(now - started, width, height, origin, target);
+    function paintRoom(state) {
       const r = state.rear, right = r.x + r.width, bottom = r.y + r.height;
-      document.body.dataset.photoTransition = state.time < 1750 ? 'opening' : 'arrival';
-      document.body.style.setProperty('--photo-home-opacity', String(state.homeOpacity));
-      shade.style.opacity = state.whiteOpacity;
-      preview.style.opacity = state.reveal;
-      context.clearRect(0, 0, width, height);
       context.strokeStyle = '#111'; context.lineWidth = .8;
       context.globalAlpha = state.roomOpacity;
       // The first four corners inherit the clicked Gallery link's on-screen bounds.
@@ -212,23 +222,39 @@ export function installPhotoTransition(link, resetHome = () => {}, otherTransiti
       context.stroke();
       context.save();
       context.beginPath(); context.rect(r.x, r.y, r.width, r.height); context.clip();
-      drawGalleryArchitecture(context, architecture, state.time, width, height, state.roomOpacity * state.open,
-        sky.complete && sky.naturalWidth ? sky : null);
+      drawGalleryArchitecture(context, architecture, state.time, width, height, state.roomOpacity * state.open, skyBitmap);
       context.restore();
-      const b = state.brand;
       // Keep the traced wordmark readable within the increasingly detailed interior.
-      context.save();
-      context.globalCompositeOperation = 'destination-out';
-      context.globalAlpha = state.titleOpacity;
-      context.beginPath(); context.ellipse(b.x + b.width / 2, b.y + b.height / 2, b.width * .37, b.height * .49, 0, 0, Math.PI * 2); context.fill();
-      context.restore();
-      Object.assign(brand.style, { left: `${b.x}px`, top: `${b.y}px`, width: `${b.width}px`, height: `${b.height}px`, opacity: String(state.brandOpacity) });
-      title.style.fontSize = `${state.titleSize}px`;
-      title.style.opacity = state.titleOpacity;
-      for (const path of paths) {
-        path.style.strokeDasharray = '1';
-        path.style.strokeDashoffset = String(1 - state.trace);
+      if (state.titleOpacity) {
+        const b = state.brand;
+        context.save();
+        context.globalCompositeOperation = 'destination-out';
+        context.globalAlpha = state.titleOpacity;
+        context.beginPath(); context.ellipse(b.x + b.width / 2, b.y + b.height / 2, b.width * .37, b.height * .49, 0, 0, Math.PI * 2); context.fill();
+        context.restore();
       }
+    }
+
+    function draw(now) {
+      const state = photoTransitionFrame(now - started, width, height, origin, target);
+      if (state.time >= 1750 && document.body.dataset.photoTransition === 'opening') document.body.dataset.photoTransition = 'arrival';
+      if (last?.homeOpacity !== state.homeOpacity) document.body.style.setProperty('--photo-home-opacity', String(state.homeOpacity));
+      if (last?.whiteOpacity !== state.whiteOpacity) shade.style.opacity = state.whiteOpacity;
+      if (last?.reveal !== state.reveal) preview.style.opacity = state.reveal;
+      if (state.roomOpacity || last?.roomOpacity) context.clearRect(0, 0, width, height);
+      if (state.roomOpacity) {
+        rasterizeSky();
+        paintRoom(state);
+      }
+      const b = state.brand, previous = last?.brand;
+      if (!previous || previous.x !== b.x || previous.y !== b.y || previous.width !== b.width || previous.height !== b.height) {
+        Object.assign(brand.style, { left: `${b.x}px`, top: `${b.y}px`, width: `${b.width}px`, height: `${b.height}px` });
+      }
+      if (last?.brandOpacity !== state.brandOpacity) brand.style.opacity = state.brandOpacity;
+      if (last?.titleSize !== state.titleSize) title.style.fontSize = `${state.titleSize}px`;
+      if (last?.titleOpacity !== state.titleOpacity) title.style.opacity = state.titleOpacity;
+      if (last?.trace !== state.trace) for (const path of paths) path.style.strokeDashoffset = String(1 - state.trace);
+      last = state;
       if (state.time >= PHOTO_TRANSITION_DURATION) navigate();
       else frame = requestAnimationFrame(draw);
     }

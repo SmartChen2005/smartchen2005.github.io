@@ -109,28 +109,34 @@ export function galleryCamera(time) {
   };
 }
 
-export function projectGalleryPoint(point, camera, width, height) {
-  const x = point[0] - camera.x, y = point[1] - camera.y, depth = camera.z - point[2];
-  const horizontal = x * Math.cos(camera.yaw) - depth * Math.sin(camera.yaw);
-  const ahead = x * Math.sin(camera.yaw) + depth * Math.cos(camera.yaw);
-  const vertical = y * Math.cos(camera.pitch) - ahead * Math.sin(camera.pitch);
-  const distance = y * Math.sin(camera.pitch) + ahead * Math.cos(camera.pitch);
-  if (distance < .65) return null;
+function galleryProjector(camera, width, height) {
+  const cy = Math.cos(camera.yaw), sy = Math.sin(camera.yaw);
+  const cp = Math.cos(camera.pitch), sp = Math.sin(camera.pitch);
+  const cr = Math.cos(camera.roll), sr = Math.sin(camera.roll);
   const portrait = width < 700 && width < height;
   const focal = Math.min(width * (portrait ? .88 : .72), height * .95);
-  const px = horizontal * focal / distance, py = -vertical * focal / distance;
-  return {
-    x: width / 2 + px * Math.cos(camera.roll) - py * Math.sin(camera.roll),
-    // On phones keep the opening in view above the centered Gallery title.
-    y: height * (portrait ? .49 : .56) + px * Math.sin(camera.roll) + py * Math.cos(camera.roll),
-    depth: distance,
+  const centerX = width / 2, centerY = height * (portrait ? .49 : .56);
+  return point => {
+    const x = point[0] - camera.x, y = point[1] - camera.y, depth = camera.z - point[2];
+    const horizontal = x * cy - depth * sy;
+    const ahead = x * sy + depth * cy;
+    const vertical = y * cp - ahead * sp;
+    const distance = y * sp + ahead * cp;
+    if (distance < .65) return null;
+    const scale = focal / distance;
+    return { x: centerX + (horizontal * cr + vertical * sr) * scale,
+      y: centerY + (horizontal * sr - vertical * cr) * scale, depth: distance };
   };
 }
 
-function drawOculusSky(context, rim, sky, camera, width, height, opacity) {
-  const project = point => projectGalleryPoint(point, camera, width, height);
+export function projectGalleryPoint(point, camera, width, height) {
+  return galleryProjector(camera, width, height)(point);
+}
+
+function drawOculusSky(context, rim, sky, project, width, height, opacity) {
+  if (!opacity) return;
   const edge = rim.map(project);
-  if (!opacity || edge.some(point => !point)) return;
+  if (edge.some(point => !point)) return;
   context.save();
   context.beginPath();
   context.moveTo(edge[0].x, edge[0].y);
@@ -144,34 +150,59 @@ function drawOculusSky(context, rim, sky, camera, width, height, opacity) {
   context.restore();
 }
 
+const strokeBatches = new WeakMap();
+
+function galleryStrokes(paths) {
+  if (!strokeBatches.has(paths)) {
+    const batches = new Map();
+    for (const path of paths) {
+      const glass = path.group === 'glass';
+      const alpha = path.group === 'coffer' || path.group === 'floor' ? .62 : .9;
+      const key = `${path.weight}:${alpha}:${glass}`;
+      if (!batches.has(key)) batches.set(key, { weight: path.weight, alpha, glass, paths: [] });
+      batches.get(key).paths.push(path);
+    }
+    strokeBatches.set(paths, [...batches.values()]);
+  }
+  return strokeBatches.get(paths);
+}
+
+function traceGalleryPath(context, path, project, progress) {
+  const edgeBudget = (path.points.length - 1) * progress;
+  const completeEdges = Math.floor(edgeBudget);
+  let previous = null;
+  for (let i = 0; i <= completeEdges; i++) {
+    const point = project(path.points[i]);
+    if (point) {
+      if (previous) context.lineTo(point.x, point.y);
+      else context.moveTo(point.x, point.y);
+    }
+    previous = point;
+  }
+  // The leading segment continues growing between sampled vertices.
+  if (previous && completeEdges + 1 < path.points.length) {
+    const next = project(path.points[completeEdges + 1]);
+    if (next) {
+      const fraction = edgeBudget - completeEdges;
+      context.lineTo(previous.x + (next.x - previous.x) * fraction, previous.y + (next.y - previous.y) * fraction);
+    }
+  }
+}
+
 export function drawGalleryArchitecture(context, paths, time, width, height, opacity, sky) {
+  if (opacity <= 0) return;
   const camera = galleryCamera(time);
-  if (sky) drawOculusSky(context, paths[0].points, sky, camera, width, height, opacity * smooth((time - 540) / 360));
-  for (const path of paths) {
-    const progress = smooth((camera.trace - path.reveal) / .48);
-    if (!progress) continue;
-    const edgeBudget = (path.points.length - 1) * progress;
-    const completeEdges = Math.floor(edgeBudget);
-    const glassFade = path.group === 'glass' ? 1 - smooth((time - 780) / 650) : 1;
-    context.globalAlpha = opacity * glassFade * (path.group === 'coffer' || path.group === 'floor' ? .62 : .9);
-    context.lineWidth = path.weight;
+  const project = galleryProjector(camera, width, height);
+  if (sky) drawOculusSky(context, paths[0].points, sky, project, width, height, opacity * smooth((time - 540) / 360));
+  const glassFade = 1 - smooth((time - 780) / 650);
+  for (const batch of galleryStrokes(paths)) {
+    if (batch.glass && !glassFade) continue;
+    context.globalAlpha = opacity * batch.alpha * (batch.glass ? glassFade : 1);
+    context.lineWidth = batch.weight;
     context.beginPath();
-    let previous = null;
-    for (let i = 0; i <= completeEdges; i++) {
-      const current = projectGalleryPoint(path.points[i], camera, width, height);
-      if (current) {
-        if (previous) context.lineTo(current.x, current.y);
-        else context.moveTo(current.x, current.y);
-      }
-      previous = current;
-      // The leading segment grows continuously instead of appearing one whole edge at a time.
-      if (i === completeEdges && i + 1 < path.points.length && current) {
-        const next = projectGalleryPoint(path.points[i + 1], camera, width, height);
-        if (next) {
-          const fraction = edgeBudget - completeEdges;
-          context.lineTo(current.x + (next.x - current.x) * fraction, current.y + (next.y - current.y) * fraction);
-        }
-      }
+    for (const path of batch.paths) {
+      const progress = smooth((camera.trace - path.reveal) / .48);
+      if (progress) traceGalleryPath(context, path, project, progress);
     }
     context.stroke();
   }

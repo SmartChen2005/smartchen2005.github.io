@@ -1,5 +1,5 @@
 import { prepareCanvas } from './home-paper.mjs';
-import { drawSkyDot, loadProjectsSky, projectsSkyGradient } from './projects-sky.mjs';
+import { drawSkyDot, loadProjectsSky, projectsSkyGradient } from './projects-sky.mjs?rev=20261206-entrance-performance';
 
 const HOVER_SPREAD = .67;
 const clamp = value => Math.max(0, Math.min(1, value));
@@ -31,9 +31,10 @@ export function installGameEntrance(link, canvas, { begin, reset, blocked }) {
   const home = document.querySelector('.homepage');
   let width = 0, height = 0, sky, requestedSky, gradient, preview, ready = false;
   let frame = 0, timer = 0, spread = 0, previewing = false;
+  let paintedSpread, paintedBlue;
   let active = false, navigating = false, previousInert = false, restoreFocus = false;
 
-  function prepare() {
+  function prepare(openPreview = false) {
     if (!context || !effectsEnabled() || destination.origin !== location.origin) return;
     const pending = loadProjectsSky();
     if (pending !== requestedSky) {
@@ -45,7 +46,7 @@ export function installGameEntrance(link, canvas, { begin, reset, blocked }) {
         syncPreview();
       }, () => { if (pending === requestedSky) requestedSky = null; });
     }
-    if (preview) return;
+    if (!openPreview || preview) return;
     preview = document.createElement('iframe');
     preview.className = 'game-destination';
     preview.title = 'Projects page preview';
@@ -67,7 +68,9 @@ export function installGameEntrance(link, canvas, { begin, reset, blocked }) {
       height = canvas.clientHeight || innerHeight;
       prepareCanvas(canvas, context, width, height);
       gradient = projectsSkyGradient(context, sky.stops, 0, width);
-    }
+    } else if (spread === paintedSpread && blue === paintedBlue) return;
+    paintedSpread = spread;
+    paintedBlue = blue;
     context.clearRect(0, 0, width, height);
     if (blue) {
       context.globalAlpha = blue;
@@ -78,11 +81,11 @@ export function installGameEntrance(link, canvas, { begin, reset, blocked }) {
     for (const dot of sky.dots) {
       const visible = gameSkyDotReveal(dot.x, dot.y, spread);
       if (!visible) continue;
-      const radius = dot.halo * (.76 + .24 * visible);
+      const radius = dot.radius * (.76 + .24 * visible);
       const x = dot.x * width, y = dot.y * height;
       const rx = radius * width / sky.width, ry = radius * height / sky.height;
-      if (light < 1) drawSkyDot(context, sky.blue, dot, x, y, rx, ry, visible * (1 - light) * .59, '#061b62');
-      if (light > 0) drawSkyDot(context, sky.white, dot, x, y, rx, ry, visible * light, '#fff');
+      if (light < 1) drawSkyDot(context, dot.blue, x, y, rx, ry, visible * (1 - light) * .59);
+      if (light > 0) drawSkyDot(context, dot.white, x, y, rx, ry, visible * light);
     }
   }
 
@@ -94,6 +97,7 @@ export function installGameEntrance(link, canvas, { begin, reset, blocked }) {
     if (!sky || document.hidden || !effectsEnabled()) {
       spread = 0;
       if (width) context.clearRect(0, 0, width, height);
+      paintedSpread = undefined;
       return;
     }
     const from = spread, started = performance.now();
@@ -156,6 +160,7 @@ export function installGameEntrance(link, canvas, { begin, reset, blocked }) {
     if (active || blocked()) { event.preventDefault(); return; }
     if (!sky || !effectsEnabled()) return;
     event.preventDefault();
+    prepare(true);
     begin();
     cancelAnimationFrame(frame);
     active = true;
@@ -210,7 +215,7 @@ export function installGameEntrance(link, canvas, { begin, reset, blocked }) {
     get active() { return active; },
     setPreview(value) {
       previewing = value;
-      if (value) prepare();
+      if (value) prepare(true);
       syncPreview();
     },
   };

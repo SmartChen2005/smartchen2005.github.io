@@ -1,7 +1,7 @@
 import { createMotorsport } from './home-motorsport.mjs?rev=20261027-restored';
 import { createExhibition } from './home-exhibition.mjs';
-import { installGameEntrance } from './home-game-entrance.mjs?rev=20261206-blue-sky';
-import { installPhotoTransition } from './home-photo-transition.mjs?rev=20261206-fixed-sky';
+import { installGameEntrance } from './home-game-entrance.mjs?rev=20261206-entrance-performance';
+import { installPhotoTransition } from './home-photo-transition.mjs?rev=20261206-entrance-performance';
 import { createBusinessCard } from './home-business-card.mjs';
 
 const composition = document.querySelector('.composition');
@@ -47,7 +47,8 @@ function motorPlayback(next,reason){
     if(motorKeyboard)carTrigger.focus({preventScroll:true});motorKeyboard=false;
   }
 }
-const motor = createMotorsport(document.querySelector('.motor-scene'), {
+const returnPreview = window.frameElement?.classList.contains('projects-home-preview');
+const motor = returnPreview ? { resize() {}, setActive() {}, point() {}, play() {}, stop() {} } : createMotorsport(document.querySelector('.motor-scene'), {
   foreground: document.querySelector('.motor-foreground'), onPlayback: motorPlayback,
 });
 const gallery = createExhibition(document.querySelector('.photo-scene'));

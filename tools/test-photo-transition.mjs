@@ -23,9 +23,9 @@ assert(galleryCamera(1200).roll !== galleryCamera(300).roll, 'The camera must ge
 const fixedSky = {};
 for (const [width, height] of [[1440, 900], [390, 844]]) {
   const draws = [850, 1140].map(time => {
-    let path, clip, image;
+    let path, clip, image, strokes = 0;
     const context = {
-      save() {}, restore() {}, stroke() {}, closePath() {},
+      save() {}, restore() {}, stroke() { strokes++; }, closePath() {},
       beginPath() { path = []; },
       moveTo(x, y) { path.push([x, y]); },
       lineTo(x, y) { path.push([x, y]); },
@@ -35,6 +35,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     drawGalleryArchitecture(context, museum, time, width, height, 1, fixedSky);
     assert.deepEqual(image, [fixedSky, 0, 0, width, height], 'The Projects sky must keep its full-viewport position and size');
     assert.equal(clip.length, museum[0].points.length);
+    assert(strokes > 0 && strokes < 30, 'The museum draws its existing linework in a bounded number of stroke batches');
     return clip;
   });
   assert.notDeepEqual(...draws, 'The oculus silhouette must still follow the camera');
@@ -157,6 +158,11 @@ async function harness(options = {}) {
     getBoundingClientRect: () => ({ left: 650, top: 425, width: 118, height: 42 }) });
   if (options.download) link.setAttribute('download', '');
   const sandbox = { document, window, URL, createGalleryArchitecture, drawGalleryArchitecture,
+    prepareCanvas: (canvas, context, width, height) => {
+      canvas.width = width;
+      canvas.height = height;
+      context.setTransform(1, 0, 0, 1, 0, 0);
+    },
     projectsSkyUrl: () => 'https://example.test/projects/assets/blue-concave-sky.svg',
     Image: class { complete = false; },
     location: { href: 'https://example.test/', origin: 'https://example.test', assign: href => navigations.push(href) },
@@ -277,9 +283,14 @@ const entrySource = fs.readFileSync(new URL('../dist/gallery-entry.mjs', import.
   .replace(/^import .*;\r?\n/gm, '')
   .replace('import.meta.url', JSON.stringify('https://example.test/gallery-entry.mjs'));
 for (const pathname of ['/projects/', '/projects/vr-for-skill-learning/', '/gallery/', '/gallery/cathedrals-of-light/']) {
-  let installs = 0;
-  vm.runInNewContext(entrySource, { URL, location: { pathname },
-    document: { querySelector: () => ({}) }, installPhotoTransition: () => installs++ });
-  assert.equal(installs, pathname.startsWith('/gallery/') ? 0 : 1, 'Only entrances from outside Gallery install the transition');
+  for (const embedded of [false, true]) {
+    let installs = 0;
+    const window = {};
+    window.top = embedded ? {} : window;
+    vm.runInNewContext(entrySource, { URL, window, location: { pathname },
+      document: { querySelector: () => ({}) }, installPhotoTransition: () => installs++ });
+    assert.equal(installs, embedded || pathname.startsWith('/gallery/') ? 0 : 1,
+      'Only top-level entrances outside Gallery prepare a destination');
+  }
 }
 console.log('Passed: museum geometry across six viewports; shared 3s Gallery entrance from homepage and five project headers; exact masthead docking; native/keyboard links; duplicate prevention; preference/load fallbacks; interrupted navigation; Back/re-entry and original inert-state restoration.');

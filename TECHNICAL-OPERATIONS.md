@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-06 — Reduce work during the Gallery and Projects entrances
+
+- Batch museum lines with matching strokes, compute the camera projection once per frame and cache the fixed Projects artwork in the animation canvas resolution. The moving oculus reveals the same screen-aligned image.
+- Reuse rendered light stamps for Game Designer and prepare the Projects iframe when that entrance is engaged. Keep nested previews from preparing Gallery again or initializing the homepage's car renderer just to preview the paper return.
+- In local Chrome at 4× CPU throttling, the Gallery animation callback's 95th-percentile cost decreased from 12.0 to 3.9 ms on desktop and from 10.2 to 3.3 ms in a phone viewport. Frame comparisons still find the Projects lights at the same viewport coordinates as the opening moves.
+
 ### 2026-12-06 — Hold the Projects lights still in the Gallery entrance
 
 - Paint the existing responsive Projects background at the same viewport coordinates during the museum animation. Only the oculus clip follows the camera. Preserve the Projects scrollbar gutter during the transition to keep the background aligned.
