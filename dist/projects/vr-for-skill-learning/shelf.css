@@ -14,9 +14,10 @@
   --room-focus: #244cc9;
   color-scheme: light;
   font: 16px/1.55 system-ui, sans-serif;
-  background:
+  --room-background:
     radial-gradient(circle, var(--room-dots) .85px, transparent 1.4px) 8px 8px / 29px 29px fixed,
     linear-gradient(112deg, var(--room-start), var(--room-end)) fixed;
+  background: var(--room-background);
   color: var(--ink);
 }
 :root[data-shelf-theme="dark"] {

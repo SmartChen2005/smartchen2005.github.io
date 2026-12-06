@@ -136,9 +136,23 @@ if (output) fs.mkdirSync(output, { recursive: true });
     await page.emulateMedia({ forcedColors: 'active' });
     assert.equal(await page.locator('[data-step-button="1"]').getAttribute('aria-pressed'), 'true');
     await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'no-preference' });
+    await page.addInitScript(() => {
+      if (!location.pathname.endsWith('/vr-for-skill-learning/')) return;
+      window.addEventListener('pagereveal', ({ viewTransition }) => {
+        viewTransition?.ready.then(() => {
+          window.shelfEntryAnimated = viewTransition.types.has('vr-shelf-entry') &&
+            document.getAnimations().some(animation =>
+              animation.effect.pseudoElement === '::view-transition-group(vr-shelf)');
+        }, () => { window.shelfEntryAnimated = false; });
+      });
+    });
     await page.goto(origin + '/projects/');
-    await page.getByRole('link').filter({ hasText: 'VR for Skill Learning' }).click();
+    const vrCard = page.getByRole('link', { name: 'VR for Skill Learning' });
+    await vrCard.scrollIntoViewIfNeeded();
+    await vrCard.locator('img').evaluate(image => image.decode());
+    await vrCard.click();
     assert.equal(new URL(page.url()).pathname, '/projects/vr-for-skill-learning/');
+    await page.waitForFunction(() => window.shelfEntryAnimated === true);
     await page.goto(origin + '/projects/multiverse-all-star-battlefront/');
     assert.equal(await page.locator('header a[href="../"]').count(), 1, 'Sibling uses the same Projects navigation');
     const nojs = await browser.newContext({ javaScriptEnabled: false });

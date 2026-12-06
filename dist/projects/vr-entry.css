@@ -1,0 +1,65 @@
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root:active-view-transition-type(vr-shelf-entry) {
+    --vr-entry-duration: 300ms;
+  }
+
+  :root:active-view-transition-type(vr-shelf-entry) :is(.vr-card-stage, #vr-shelf) {
+    view-transition-name: vr-shelf;
+  }
+
+  /* The room snapshot needs its own backdrop while it moves over Projects. */
+  :root:active-view-transition-type(vr-shelf-entry) #vr-shelf {
+    background: var(--room-background);
+  }
+
+  :root:active-view-transition-type(vr-shelf-entry)::view-transition-group(vr-shelf) {
+    z-index: 1;
+    animation-duration: var(--vr-entry-duration);
+    animation-timing-function: cubic-bezier(.22, .75, .27, 1);
+  }
+
+  :root:active-view-transition-type(vr-shelf-entry)::view-transition-image-pair(vr-shelf) {
+    overflow: clip;
+    animation: vr-entry-corners var(--vr-entry-duration) ease-out both;
+  }
+
+  :root:active-view-transition-type(vr-shelf-entry)::view-transition-old(vr-shelf),
+  :root:active-view-transition-type(vr-shelf-entry)::view-transition-new(vr-shelf) {
+    block-size: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+    mix-blend-mode: normal;
+    animation: none;
+  }
+
+  :root:active-view-transition-type(vr-shelf-entry)::view-transition-new(vr-shelf) {
+    animation: vr-entry-shelf var(--vr-entry-duration) linear both;
+  }
+
+  :root:active-view-transition-type(vr-shelf-entry)::view-transition-new(root) {
+    animation: vr-entry-page var(--vr-entry-duration) linear both;
+  }
+
+  @media (max-width: 700px) and (orientation: portrait) {
+    :root:active-view-transition-type(vr-shelf-entry)::view-transition-old(vr-shelf) {
+      background: #f0edef;
+      object-fit: contain;
+      object-position: 50% 88%;
+    }
+  }
+}
+
+@keyframes vr-entry-corners {
+  from { border-radius: 4px; }
+  to { border-radius: 0; }
+}
+
+@keyframes vr-entry-shelf {
+  0%, 20% { opacity: 0; }
+  66%, 100% { opacity: 1; }
+}
+
+@keyframes vr-entry-page {
+  0%, 35% { opacity: 0; }
+  92%, 100% { opacity: 1; }
+}

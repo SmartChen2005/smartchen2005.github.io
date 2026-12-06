@@ -7,12 +7,15 @@
   <link rel="canonical" href="https://www.vegshark.com/projects/vr-for-skill-learning/">
   <title>VR for Skill Learning | Smart Chen</title>
   <link rel="icon" href="../../favicon.ico">
-  <link rel="stylesheet" href="shelf.css?v=photography-camera-scale">
-  <script type="module" src="shelf.mjs?v=room-lighting"></script>
+  <link rel="stylesheet" href="shelf.css?v=card-expansion">
+  <script type="module" blocking="render" src="shelf.mjs?v=room-lighting"></script>
   <link rel="stylesheet" href="poster.css?v=shelf-poster">
   <link rel="stylesheet" href="details.css?v=photography-101">
   <link rel="stylesheet" href="../../project-header.css?v=20261027-aligned">
   <link rel="stylesheet" href="../../gallery-entry.css?rev=20261206-fixed-sky">
+  <link rel="stylesheet" href="../vr-entry.css">
+  <script type="module" blocking="render" src="../vr-entry.mjs"></script>
+  <link rel="expect" href="#vr-shelf" blocking="render">
   <script type="module" src="../../gallery-entry.mjs?rev=20261206-gallery-alignment"></script>
   <link rel="stylesheet" href="../../site-cursor.css?rev=20261028-drag-axis">
   <script type="module" src="../../site-cursor.mjs?rev=20261028-drag-axis"></script>
@@ -33,7 +36,7 @@
     </nav>
   </header>
   <main id="main" class="shelf-main">
-    <section class="room" aria-label="VR collection shelf">
+    <section class="room" id="vr-shelf" aria-label="VR collection shelf">
       <div class="poster-canvas">
         <div class="cloudscape" aria-hidden="true">
           <img class="cloud" src="cloud-solid.webp" alt="" draggable="false">
