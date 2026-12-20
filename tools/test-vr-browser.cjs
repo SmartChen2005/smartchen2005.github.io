@@ -176,6 +176,27 @@ if (output) fs.mkdirSync(output, { recursive: true });
     }
     await page.emulateMedia({ reducedMotion: 'reduce' });
     assert(await glows.evaluateAll(nodes => nodes.every(node => !node.getAnimations({ subtree: true }).length)));
+    // Exercise the deck's nested history without depending on third-party playback.
+    await page.route(content.tagFinal.presentation, route => route.fulfill({
+      contentType: 'text/html', body: `<button onclick="history.pushState(null, '', '#slide-2')">Next</button>`
+    }));
+    await page.route(`https://www.youtube-nocookie.com/embed/${content.tagFinal.video}`, route => route.fulfill({ body: '' }));
+    const deck = page.locator('#tag .project-deck');
+    const demo = page.locator('#tag .project-player iframe');
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      assert.equal(await page.locator('#tag iframe').count(), 0, 'Media stays unloaded on the shelf');
+      await page.locator('.paint').click();
+      assert.equal(await page.locator('#tag-name').textContent(), 'TAG! + Every Artwork Remembers');
+      const slides = await deck.boundingBox();
+      const video = await demo.boundingBox();
+      if (width > 700) assert(slides.width > video.width && slides.x + slides.width < video.x);
+      else assert(slides.y + slides.height < video.y);
+      await page.frameLocator('#tag .project-deck').getByText('Next').click();
+      await page.locator('.shelf-back').click();
+      await page.waitForFunction(() => !location.hash && !document.querySelector('.room').inert);
+      assert.equal(await page.locator('#tag iframe').count(), 0, 'Going back after a slide change removes both frames');
+    }
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(origin + '/projects/multiverse-all-star-battlefront/');
     assert.equal(await page.locator('header a[href="../"]').count(), 1, 'Sibling uses the same Projects navigation');

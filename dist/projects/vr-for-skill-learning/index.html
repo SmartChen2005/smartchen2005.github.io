@@ -8,9 +8,9 @@
   <title>VR for Skill Learning | Smart Chen</title>
   <link rel="icon" href="../../favicon.ico">
   <link rel="stylesheet" href="shelf.css?v=golden-shelf">
-  <script type="module" blocking="render" src="shelf.mjs?v=room-lighting"></script>
+  <script type="module" blocking="render" src="shelf.mjs?v=tag-final"></script>
   <link rel="stylesheet" href="poster.css?v=golden-shelf">
-  <link rel="stylesheet" href="details.css?v=photography-101">
+  <link rel="stylesheet" href="details.css?v=tag-final">
   <link rel="stylesheet" href="../../project-header.css?v=20261027-aligned">
   <link rel="stylesheet" href="../../gallery-entry.css?rev=20261206-fixed-sky">
   <link rel="stylesheet" href="../vr-entry.css">
@@ -321,34 +321,20 @@ LEARNING</p>
       </article>
       <article class="project-detail" id="tag" aria-labelledby="tag-name" hidden>
         <header class="project-heading">
-          <h2 class="project-title" id="tag-name" tabindex="-1">TAG!</h2>
-          <p class="project-summary" id="tag-summary">Explore graffiti lettering through recorded spray gestures in VR.</p>
+          <h2 class="project-title" id="tag-name" tabindex="-1">TAG! <span class="project-plus">+</span> <span class="project-subtitle">Every Artwork Remembers</span></h2>
+          <p class="project-summary" id="tag-summary">Paint in VR, then walk around a 3D recording of your strokes.</p>
         </header>
-        <div class="project-columns">
-          <aside class="project-resources" aria-label="Concept presentation">
-          <button class="study-play" type="button" data-study-play aria-controls="tag-study">Play stroke study</button>
-          <iframe class="project-study-embed" id="tag-study" title="Practicing Stroke Techniques" data-src="https://slides.vegshark.com/vr-graffiti/#slide-8" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
-          <a class="project-resource" href="https://slides.vegshark.com/vr-graffiti/">Open concept presentation</a></aside>
+        <div class="project-columns presentation-columns">
           <div class="project-story">
-            <div class="project-document-text">
-            <section class="document-section"><h3>Why teach graffiti in VR?</h3>
-              <p>TAG! proposes a virtual studio for beginners to practice the movement behind graffiti lettering. Access to suitable practice spaces, material costs, and safety can make repeated practice difficult. The studio gives learners a place to rehearse how distance, speed, and hand movement shape a mark.</p>
-            </section>
-            <section class="document-section"><h3>Learning sequence</h3>
-              <ol><li>Observe an expert’s recorded hand movement to see how a stroke is made.</li><li>Trace the stroke with visual guidance.</li><li>Reproduce it as the guides are gradually removed.</li><li>Remix the shapes and techniques into an original tag.</li></ol>
-              <p>Watching a demonstration supports observational learning. Gradually removing the guides scaffolds independent practice. Making a personal piece gives learners a way to put what they learned into use.</p>
-            </section>
-            <section class="document-section"><h3>Tools and stroke control</h3>
-              <p>The spray can is the first tool planned for the prototype. The marker and roller are possible extensions for precise outlines and broader fills. The stroke study compares a steady pass with changes in distance, speed, and angle. It illustrates how a close pass can drip, a distant pass can look faint, a slow pass can leave buildup, and a tilted can can distribute paint unevenly.</p>
-            </section>
-            <section class="document-section"><h3>Lettering and creative practice</h3>
-              <p>Learners can inspect individual letters in a reference alphabet for shape and proportion, then progress to words and tags. A free-practice space proposes concrete, brick, and shipping-container surfaces for experimenting with techniques and developing a personal style. A later concept explores turning the artist’s recorded gestures and pauses into a three-dimensional artwork.</p>
-            </section>
-            <section class="document-section"><h3>Proposed implementation</h3>
-              <p>The concept specifies Meta Quest 3S, Unity, C#, and XR Interaction Toolkit. The planned spray responds to tracked hand position, speed, angle, and distance from the wall. Recorded expert movements would drive replay and guided practice.</p>
-            </section>
-            </div>
+            <template><iframe class="project-deck" src="https://slides.vegshark.com/tag-final/" title="TAG! Full Project Presentation" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
+            <a class="project-resource" href="https://slides.vegshark.com/tag-final/" target="_blank" rel="noopener noreferrer">Open full presentation</a>
           </div>
+          <aside class="project-resources" aria-label="Demonstration">
+            <div class="project-player">
+              <template><iframe src="https://www.youtube-nocookie.com/embed/5jVf7gn8JEk" title="TAG! demo video" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></template>
+            </div>
+            <a class="project-resource" href="https://youtu.be/5jVf7gn8JEk" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+          </aside>
         </div>
       </article>
       <!-- project-details:end -->

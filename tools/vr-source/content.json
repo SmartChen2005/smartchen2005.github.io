@@ -131,11 +131,15 @@
     "topic": "Concept Presentation",
     "description": "Learn the art of graffiti in VR through recorded gestures.",
     "note": "The concept takes learners from observing an expert stroke to tracing and reproducing it on their own. The spray study compares how distance, hand speed, and angle affect the line.",
-    "study": {
-      "title": "Practicing Stroke Techniques",
-      "url": "https://slides.vegshark.com/vr-graffiti/#slide-8"
-    },
     "presentation": "https://slides.vegshark.com/vr-graffiti/"
+  },
+  "tagFinal": {
+    "id": "tag",
+    "title": "TAG!",
+    "subtitle": "Every Artwork Remembers",
+    "summary": "Paint in VR, then walk around a 3D recording of your strokes.",
+    "presentation": "https://slides.vegshark.com/tag-final/",
+    "video": "5jVf7gn8JEk"
   },
   "closing": "A sequence to follow. A space to remember. A task to share.",
   "reflection": "These projects explore procedural guidance, spatial familiarity, and coordination with a partner. The collection will grow as new assignments explore other skills and interaction systems. Learning benefits remain design goals."

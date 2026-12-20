@@ -64,11 +64,23 @@ for (const variant of ['', '-compact', '-wide']) {
 }
 assert(!liveHtml.includes('Original project archive'), 'The archive link stays out of the shelf poster');
 const shelfAssignments = [...source.assignments, ...source.shelfOnly];
-for (const record of [...shelfAssignments, source.concept]) {
+for (const record of [...shelfAssignments, source.tagFinal]) {
   assert(liveHtml.includes(`data-project="${record.id}" aria-controls="${record.id}"`));
   const detail = liveHtml.split(`class="project-detail" id="${record.id}"`)[1]?.split('</article>')[0] ?? '';
-  assert(detail.includes(`${record.title}</h2>`));
   assert(detail.includes(`id="${record.id}-summary">${record.summary}</p>`));
+  if (record === source.tagFinal) {
+    const title = detail.match(/<h2[^>]*>(.*?)<\/h2>/)?.[1].replace(/<[^>]+>/g, '');
+    assert.equal(title, `${record.title} + ${record.subtitle}`);
+    assert.equal(record.presentation, 'https://slides.vegshark.com/tag-final/');
+    assert.equal(record.video, '5jVf7gn8JEk', 'The demo comes from the final TAG! deck');
+    for (const url of [record.presentation, `https://www.youtube-nocookie.com/embed/${record.video}`]) {
+      assert(detail.includes(`src="${url}"`));
+    }
+    assert(detail.includes(`href="${record.presentation}"`) && detail.includes(`href="https://youtu.be/${record.video}"`));
+    assert(!detail.includes(source.concept.presentation), 'Keep the earlier deck in the archive only');
+    continue;
+  }
+  assert(detail.includes(`${record.title}</h2>`));
   const document = detail.match(/class="project-document-text">([\s\S]*?)\n {12}<\/div>/)?.[1] ?? '';
   assert(!document.includes('Demo Video:'), 'The demonstration link belongs in the media column');
   if (record.steps || record.journey) {
@@ -93,7 +105,6 @@ for (const record of shelfAssignments) {
   assert.equal(createHash('sha256').update(fs.readFileSync(path.join(live, 'files', record.pdf))).digest('hex'),
     [...assets.documents, ...assets.shelfDocuments].find(document => document.file === record.pdf).sha256);
 }
-assert(liveHtml.includes(source.concept.presentation));
 for (const assignment of source.assignments) {
   const studyItems = assignment.steps ?? assignment.journey ?? [];
   for (const item of studyItems) {

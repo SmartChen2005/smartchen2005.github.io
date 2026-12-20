@@ -129,9 +129,6 @@ fs.writeFileSync(path.join(root, 'dist/projects/vr-for-skill-learning-archive/in
 
 function shelfStudy(record) {
   const steps = record.steps ?? record.journey;
-  if (record.study) return `
-          <button class="study-play" type="button" data-study-play aria-controls="${record.id}-study">Play stroke study</button>
-          <iframe class="project-study-embed" id="${record.id}-study" title="${e(record.study.title)}" data-src="${e(record.study.url)}" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>`;
   if (!steps) return '';
   return `
           <section class="project-study" data-study="${record.steps ? 'wheel' : 'map'}" data-space="garage" aria-label="Interactive diagram">
@@ -142,8 +139,6 @@ function shelfStudy(record) {
 }
 
 function shelfResources(record) {
-  if (!record.video) return `${shelfStudy(record)}
-          <a class="project-resource" href="${e(record.presentation)}">Open concept presentation</a>`;
   const poster = record.poster ?? `https://i.ytimg.com/vi/${record.video}/hqdefault.jpg`;
   return `<div class="project-player">
             <button class="project-play" type="button" data-video="${record.video}" data-start="${record.start}">
@@ -173,21 +168,41 @@ function shelfDocument(record) {
   }).join('\n            ');
 }
 
-function shelfProject(record) {
-  return `      <article class="project-detail" id="${record.id}" aria-labelledby="${record.id}-name" hidden>
-        <header class="project-heading">
-          <h2 class="project-title" id="${record.id}-name" tabindex="-1">${e(record.title)}</h2>
-          <p class="project-summary" id="${record.id}-summary">${e(record.summary)}</p>
-        </header>
-        <div class="project-columns">
-          <aside class="project-resources" aria-label="${record.video ? 'Demonstration' : 'Concept presentation'}">${shelfResources(record)}</aside>
+function presentationColumns(record) {
+  return `<div class="project-columns presentation-columns">
+          <div class="project-story">
+            <template><iframe class="project-deck" src="${e(record.presentation)}" title="${e(record.title)} Full Project Presentation" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
+            <a class="project-resource" href="${e(record.presentation)}" target="_blank" rel="noopener noreferrer">Open full presentation</a>
+          </div>
+          <aside class="project-resources" aria-label="Demonstration">
+            <div class="project-player">
+              <template><iframe src="https://www.youtube-nocookie.com/embed/${e(record.video)}" title="${e(record.title)} demo video" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></template>
+            </div>
+            <a class="project-resource" href="https://youtu.be/${e(record.video)}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+          </aside>
+        </div>`;
+}
+
+function documentColumns(record) {
+  return `<div class="project-columns">
+          <aside class="project-resources" aria-label="Demonstration">${shelfResources(record)}</aside>
           <div class="project-story">
             <div class="project-document-text">
             ${shelfDocument(record)}
             </div>${record.pdf ? `
             <a class="project-resource project-document" href="files/${e(record.pdf)}" target="_blank" rel="noopener noreferrer"><span>Open original PDF</span><small>PDF · ${record.pages} ${record.pages === 1 ? 'page' : 'pages'}</small></a>` : ''}
           </div>
-        </div>
+        </div>`;
+}
+
+function shelfProject(record) {
+  const subtitle = record.subtitle ? ` <span class="project-plus">+</span> <span class="project-subtitle">${e(record.subtitle)}</span>` : '';
+  return `      <article class="project-detail" id="${record.id}" aria-labelledby="${record.id}-name" hidden>
+        <header class="project-heading">
+          <h2 class="project-title" id="${record.id}-name" tabindex="-1">${e(record.title)}${subtitle}</h2>
+          <p class="project-summary" id="${record.id}-summary">${e(record.summary)}</p>
+        </header>
+        ${record.presentation ? presentationColumns(record) : documentColumns(record)}
       </article>`;
 }
 
@@ -195,6 +210,6 @@ const shelfPath = path.join(root, 'dist/projects/vr-for-skill-learning/index.htm
 const shelf = fs.readFileSync(shelfPath, 'utf8').replaceAll('\r\n', '\n');
 const shelfDetails = /(?<=<!-- project-details:start -->\n)[\s\S]*?(?=      <!-- project-details:end -->)/;
 if (!shelfDetails.test(shelf)) throw new Error('Missing shelf project detail markers');
-const shelfProjects = [...content.assignments, ...content.shelfOnly, concept];
+const shelfProjects = [...content.assignments, ...content.shelfOnly, content.tagFinal];
 fs.writeFileSync(shelfPath, shelf.replace(shelfDetails, () => `${shelfProjects.map(shelfProject).join('\n')}\n`));
 console.log(`Rendered ${content.title}: ${shelfProjects.length} shelf projects and the original archive.`);

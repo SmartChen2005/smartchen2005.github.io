@@ -89,15 +89,9 @@ function showProject(entry) {
   if (previous) {
     previous.article.hidden = true;
     previous.button.setAttribute('aria-expanded', 'false');
-    previous.article.querySelector('.project-player iframe')?.remove();
+    previous.article.querySelectorAll('iframe').forEach(frame => frame.remove());
     const play = previous.article.querySelector('[data-video]');
     if (play) play.hidden = false;
-    const embeddedStudy = previous.article.querySelector('.project-study-embed');
-    if (embeddedStudy) {
-      embeddedStudy.removeAttribute('src');
-      embeddedStudy.hidden = true;
-      previous.article.querySelector('[data-study-play]').hidden = false;
-    }
   }
   currentProject = entry;
   dismissPreview();
@@ -114,6 +108,9 @@ function showProject(entry) {
   document.querySelector('dialog[open]')?.close();
   main.dataset.projectOpen = entry.article.id;
   entry.article.hidden = false;
+  entry.article.querySelectorAll('template').forEach(template => {
+    template.after(template.content.cloneNode(true));
+  });
   entry.button.setAttribute('aria-expanded', 'true');
   entry.heading.focus({ preventScroll: true });
   animateHeading(entry, from);
@@ -128,13 +125,22 @@ function openProject(entry) {
 
 function closeProject() {
   if (returningToShelf) return;
-  if (history.state?.shelfProject) {
+  const deck = currentProject.article.querySelector('.project-deck');
+  // The deck pushes its own slide history. Target the parent page's previous entry.
+  if (deck && history.state?.shelfProject && window.navigation?.canGoBack) {
+    returningToShelf = true;
+    window.navigation.back().finished.catch(returnToShelf);
+    return;
+  }
+  if (!deck && history.state?.shelfProject) {
     returningToShelf = true;
     history.back();
-  } else {
-    history.replaceState(history.state, '', location.pathname + location.search);
-    showProject(null);
-  }
+  } else returnToShelf();
+}
+
+function returnToShelf() {
+  history.replaceState(null, '', location.pathname + location.search);
+  showProject(null);
 }
 
 function connectPreview(target, entry) {
@@ -156,7 +162,7 @@ for (const button of room.querySelectorAll('[data-project]')) {
   const article = document.getElementById(button.dataset.project);
   const heading = article.querySelector('h2');
   const description = article.querySelector('.project-summary');
-  const entry = { button, article, heading, description, title: heading.textContent, summary: description.textContent };
+  const entry = { button, article, heading, description, title: button.getAttribute('aria-label'), summary: description.textContent };
   entries.set(article.id, entry);
   connectPreview(button, entry);
   button.addEventListener('click', () => openProject(entry));
@@ -198,16 +204,6 @@ document.querySelectorAll('[data-video]').forEach(button => {
     button.hidden = true;
     button.after(player);
     player.focus();
-  });
-});
-
-document.querySelectorAll('[data-study-play]').forEach(button => {
-  button.addEventListener('click', () => {
-    const frame = document.getElementById(button.getAttribute('aria-controls'));
-    frame.src = frame.dataset.src;
-    frame.hidden = false;
-    button.hidden = true;
-    frame.focus({ preventScroll: true });
   });
 });
 

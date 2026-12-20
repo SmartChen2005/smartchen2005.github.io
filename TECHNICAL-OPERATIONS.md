@@ -105,6 +105,11 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-20 — Present the full TAG! deck and demo on the VR shelf
+
+- The live spray cans open `#tag`. The `tagFinal` record in `tools/vr-source/content.json` pairs the [22-slide presentation](https://slides.vegshark.com/tag-final/) with [its YouTube demonstration](https://youtu.be/5jVf7gn8JEk). The concept deck remains in the archive.
+- Run `node tools/render-vr.mjs` after changing either source. The shelf mounts both frames on entry and removes them on exit. Check one-click return after advancing slides, since the deck maintains its own history.
+
 ### 2026-12-20 — Highlight three projects on the VR shelf
 
 - The TAG! cans sit next to the headset. Garage Ready and Photography 101 share the bottom board. Pitch Together, TAG! and Photography 101 emit staggered gold light while the shelf is visible. Reduced motion keeps the gold halo still.

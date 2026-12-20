@@ -147,23 +147,37 @@
   --suggested: #9cd5b7;
 }
 [data-shelf-theme="dark"] .project-study .wheel-diagram .tire { fill: #44434a; stroke: var(--muted) }
-.study-play {
-  min-height: 44px;
-  padding-inline: 14px;
-  border: 1px solid var(--room-rule);
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
+[data-project-open="tag"] .project-reading {
+  width: min(1360px, calc(100% - 2 * clamp(16px, 4vw, 56px)));
 }
-.study-play:hover { border-color: var(--ink) }
-.project-study-embed {
+/* Keep the header and return button in view on direct #tag visits. */
+#tag { scroll-margin-top: 160px }
+#tag .project-heading { margin-bottom: clamp(20px, 3svh, 32px) }
+#tag .project-summary { margin-top: .36em; font-size: clamp(20px, 2.1vw, 32px) }
+#tag .project-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .2em;
+}
+.project-plus { font-size: .63em; font-weight: 400; letter-spacing: normal }
+.project-subtitle { font-size: .62em; font-weight: 650; letter-spacing: -.04em; line-height: 1.05 }
+.presentation-columns {
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 44px);
+}
+.presentation-columns .project-story { container-type: inline-size }
+@media (width > 700px) {
+  .presentation-columns .project-resources { margin-top: 9px }
+}
+.project-deck {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  height: auto;
+  /* The slides site reserves 92px beneath its 16:9 stage for controls. */
+  height: calc(56.25cqw + 92px);
   border: 0;
+  background: #f5f5f7;
 }
-.project-study-embed[hidden] { display: none }
 .study-controls { display: flex; gap: 8px }
 .study-controls button {
   min-width: 44px;
@@ -183,6 +197,9 @@
   .project-heading { margin-top: 12px }
   .project-title { font-size: clamp(34px, 8.5vw, 55px) }
   .project-columns { grid-template-areas: "media" "document"; grid-template-columns: 1fr; gap: 32px }
+  #tag .project-title { font-size: 9vw }
+  .project-subtitle { font-size: .53em }
+  .presentation-columns { grid-template-areas: "document" "media"; gap: 24px }
 }
 @media (max-width: 700px), (max-height: 430px) {
   .project-resources { position: static }
