@@ -153,6 +153,30 @@ if (output) fs.mkdirSync(output, { recursive: true });
     await vrCard.click();
     assert.equal(new URL(page.url()).pathname, '/projects/vr-for-skill-learning/');
     await page.waitForFunction(() => window.shelfEntryAnimated === true);
+    await page.evaluate(() => document.activeViewTransition?.finished);
+    const glows = page.locator('.project-glow');
+    assert.deepEqual(await glows.evaluateAll(nodes => nodes.map(node => node.parentElement.dataset.project)),
+      ['pitch-together', 'tag', 'photography-101'], 'Only the three featured projects emit gold light');
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      const shelf = await page.locator('.scene').evaluate(scene => {
+        const box = name => scene.querySelector('.' + name).getBoundingClientRect();
+        const onBoard = (object, board) => Math.abs(box(object).bottom - box(board).top) < 1;
+        const cans = box('can-stack');
+        return {
+          aligned: onBoard('tent', 'green') && onBoard('paint', 'yellow') &&
+            onBoard('toolbox', 'red') && onBoard('camera', 'red'),
+          ordered: box('toolbox').right < box('camera').left && box('camera').left < box('paint').left,
+          leftCan: document.elementFromPoint(cans.left + cans.width * .3, cans.bottom - 3)?.closest('button')?.dataset.project
+        };
+      });
+      assert.deepEqual(shelf, { aligned: true, ordered: true, leftCan: 'tag' }, `Shelf layout and spray can hit target at ${width}px`);
+      assert(await glows.evaluateAll(nodes => nodes.every(node => node.getAnimations({ subtree: true })
+        .some(a => a.playState === 'running' && a.effect.getTiming().iterations === Infinity))), 'Light animates without hover');
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    assert(await glows.evaluateAll(nodes => nodes.every(node => !node.getAnimations({ subtree: true }).length)));
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(origin + '/projects/multiverse-all-star-battlefront/');
     assert.equal(await page.locator('header a[href="../"]').count(), 1, 'Sibling uses the same Projects navigation');
     const nojs = await browser.newContext({ javaScriptEnabled: false });

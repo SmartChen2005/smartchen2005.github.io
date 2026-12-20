@@ -16,11 +16,11 @@ const { example: matchup } = JSON.parse(fs.readFileSync(new URL('./masb-source/e
 const cardSizes = '(max-width: 400px) calc(100vw - 32px), (max-width: 600px) 92vw, (max-width: 1232px) calc(46vw - 10px), 550px';
 const atlasSizes = '(max-width: 635px) 568px, (max-width: 1232px) 92vw, 1120px';
 
-function coverSources(source, originalWidth, widths, sizes) {
+function coverSources(source, originalWidth, widths, sizes, version = '') {
   const filename = source.split('/').at(-1).replace(/\.webp$/, '');
   const files = widths.map(width => [`assets/project-covers/${filename}-${width}.webp`, width]);
   for (const [file] of files) assert(fs.existsSync(new URL(file, output)), `Generate the Projects cover ${file}`);
-  return `srcset="${[...files, [source, originalWidth]].map(([file, width]) => `${file} ${width}w`).join(', ')}" sizes="${sizes}"`;
+  return `srcset="${[...files, [source, originalWidth]].map(([file, width]) => `${file}${version} ${width}w`).join(', ')}" sizes="${sizes}"`;
 }
 const aiGameDesign = {
   href: 'ai-game-design/',
@@ -52,13 +52,14 @@ function granTurismoCard(project) {
   return `<li class="project-feature project-feature--gran-turismo"><a class="directory-link" href="${project.href}" target="_blank" rel="noopener noreferrer" aria-labelledby="gran-turismo-title" aria-describedby="gran-turismo-kind gran-turismo-new-tab" draggable="false"><img class="gran-turismo-cover" src="${project.previewImage}" ${sources} width="1680" height="900" alt="" loading="lazy" decoding="async" draggable="false"><div class="gran-turismo-caption"><h2 id="gran-turismo-title">${project.title}</h2><p id="gran-turismo-kind">${project.kind}</p><span id="gran-turismo-new-tab" hidden>Opens in a new tab</span></div></a></li>`;
 }
 function vrCard(project) {
-  const compact = coverSources('assets/vr-shelf-screenshot-compact.webp', 1000, [420, 720], cardSizes);
-  const wide = coverSources('assets/vr-shelf-screenshot-wide.webp', 1440, [560, 960], cardSizes);
-  const standard = coverSources('assets/vr-shelf-screenshot.webp', 1440, [560, 960], cardSizes);
+  const version = '?v=golden-shelf';
+  const compact = coverSources('assets/vr-shelf-screenshot-compact.webp', 1000, [420, 720], cardSizes, version);
+  const wide = coverSources('assets/vr-shelf-screenshot-wide.webp', 1440, [560, 960], cardSizes, version);
+  const standard = coverSources('assets/vr-shelf-screenshot.webp', 1440, [560, 960], cardSizes, version);
   return `<li class="project-card project-tone--dark project-card--vr"><a class="directory-link" href="${project.href}" aria-labelledby="vr-card-title" draggable="false"><div class="vr-card-stage"><picture>
     <source media="(max-width: 420px), (600px &lt; width &lt;= 1024px)" ${compact} width="1000" height="900">
     <source media="(510px &lt;= width &lt;= 600px)" ${wide} width="1440" height="660">
-    <img src="assets/vr-shelf-screenshot.webp?v=photography-camera-scale" ${standard} width="1440" height="850" alt="" loading="lazy" decoding="async">
+    <img src="assets/vr-shelf-screenshot.webp${version}" ${standard} width="1440" height="850" alt="" loading="lazy" decoding="async">
   </picture></div><h2 id="vr-card-title">${project.title}</h2></a></li>`;
 }
 function battlefrontCard(project) {

@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-20 — Highlight three projects on the VR shelf
+
+- The TAG! cans sit next to the headset. Garage Ready and Photography 101 share the bottom board. Pitch Together, TAG! and Photography 101 emit staggered gold light while the shelf is visible. Reduced motion keeps the gold halo still.
+- Refresh the three light-theme Projects captures at the dimensions listed on 2026-12-02. Hide the header, let the room fill the viewport and pause the gold animations at 940 ms. Encode the WebP originals at quality 92, then run `python tools/prepare-project-covers.py` and `node tools/render-projects.mjs`.
+- The shelf markup lives above the generated details in `dist/projects/vr-for-skill-learning/index.html`. Run `node tools/test-vr.mjs` and `node tools/test-vr-browser.cjs` against the local preview to check shelf alignment, the spray cans' touch target, animation and reduced motion.
+
 ### 2026-12-06 — Show the Artificial Dome dots on hover
 
 - FIG. 008 opens in the `2026-12-06-artificial-dome-hover` edition. Hover or keyboard focus reveals the dots on paper. Moving away fades the original blue image back in. The catalogue instruction and Recorded Development describe the new interaction.
