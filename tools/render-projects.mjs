@@ -52,7 +52,7 @@ function granTurismoCard(project) {
   return `<li class="project-feature project-feature--gran-turismo"><a class="directory-link" href="${project.href}" target="_blank" rel="noopener noreferrer" aria-labelledby="gran-turismo-title" aria-describedby="gran-turismo-kind gran-turismo-new-tab" draggable="false"><img class="gran-turismo-cover" src="${project.previewImage}" ${sources} width="1680" height="900" alt="" loading="lazy" decoding="async" draggable="false"><div class="gran-turismo-caption"><h2 id="gran-turismo-title">${project.title}</h2><p id="gran-turismo-kind">${project.kind}</p><span id="gran-turismo-new-tab" hidden>Opens in a new tab</span></div></a></li>`;
 }
 function vrCard(project) {
-  const version = '?v=soft-gold';
+  const version = '?v=title-loops';
   const compact = coverSources('assets/vr-shelf-screenshot-compact.webp', 1000, [420, 720], cardSizes, version);
   const wide = coverSources('assets/vr-shelf-screenshot-wide.webp', 1440, [560, 960], cardSizes, version);
   const standard = coverSources('assets/vr-shelf-screenshot.webp', 1440, [560, 960], cardSizes, version);

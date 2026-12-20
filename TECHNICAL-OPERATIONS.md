@@ -105,6 +105,11 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-20 — Follow the three featured VR objects with their titles
+
+- Replace the gold light with SVG text paths fitted to the tent, spray cans and camera. `shelf.mjs` fills each path from its project title and uses the short shelf name when the subtitle cannot fit. Hover and keyboard preview pause that title. Opening details or enabling reduced motion pauses all three.
+- For the Projects previews use the light theme, hide the header and fill the viewport with the room. Pause each `.title-loop` SVG at time zero after sizing the viewport. Keep the three capture sizes listed on 2026-12-02, then regenerate the responsive covers and Projects markup.
+
 ### 2026-12-20 — Present the full TAG! deck and demo on the VR shelf
 
 - The live spray cans open `#tag`. The `tagFinal` record in `tools/vr-source/content.json` pairs the [22-slide presentation](https://slides.vegshark.com/tag-final/) with [its YouTube demonstration](https://youtu.be/5jVf7gn8JEk). The concept deck remains in the archive.

@@ -42,6 +42,47 @@ const entries = new Map();
 let previewEntry, currentProject, previewTimeout;
 let returningToShelf = false;
 
+const titleLoops = room.querySelectorAll('.title-loop');
+function syncTitleMotion() {
+  for (const loop of titleLoops) {
+    if (currentProject || reducedMotion.matches || previewEntry?.button === loop.parentElement) loop.pauseAnimations();
+    else loop.unpauseAnimations();
+  }
+}
+reducedMotion.addEventListener('change', syncTitleMotion);
+
+// Fit two identical laps so the next title enters as the previous one leaves.
+const fitTitles = new ResizeObserver(changes => {
+  for (const { target: loop } of changes) {
+    const button = loop.parentElement;
+    const text = loop.querySelector('text');
+    const path = loop.querySelector('textPath');
+    const length = loop.querySelector('path').getTotalLength();
+    const scale = loop.getBoundingClientRect().width / loop.viewBox.baseVal.width;
+    if (!scale) continue;
+    // Keep the lettering near 7.5 CSS pixels on phones, within the shelf gap.
+    const size = Math.min(20, Math.max(9.6, 7.5 / scale));
+    text.style.fontSize = size + 'px';
+    const entry = entries.get(button.dataset.project);
+    const separator = '\u2009 • \u2009';
+    const label = entry.title.toUpperCase() + separator;
+    const fullTitle = entry.heading.textContent.toUpperCase() + separator;
+    path.removeAttribute('textLength');
+    const run = path.firstChild;
+    run.data = label;
+    const labelWidth = text.getComputedTextLength();
+    if (!labelWidth) continue;
+    let lap = label.repeat(Math.max(1, Math.round(length / labelWidth)));
+    if (fullTitle !== label) {
+      run.data = fullTitle;
+      const remaining = length - text.getComputedTextLength();
+      if (remaining >= 0) lap = fullTitle + label.repeat(Math.round(remaining / labelWidth));
+    }
+    run.data = lap + lap;
+    path.setAttribute('textLength', length * 2);
+  }
+});
+
 function queuePreviewDismissal() {
   clearTimeout(previewTimeout);
   previewTimeout = setTimeout(dismissPreview, 140);
@@ -51,6 +92,7 @@ function showPreview(entry, input) {
   if (currentProject) return;
   clearTimeout(previewTimeout);
   previewEntry = entry;
+  syncTitleMotion();
   preview.children[0].textContent = entry.title;
   preview.children[1].textContent = entry.summary;
   preview.classList.toggle('project-preview--platform', Boolean(entry.platform));
@@ -60,6 +102,7 @@ function showPreview(entry, input) {
 function dismissPreview() {
   clearTimeout(previewTimeout);
   previewEntry = null;
+  syncTitleMotion();
   delete main.dataset.projectPreview;
 }
 
@@ -167,6 +210,12 @@ for (const button of room.querySelectorAll('[data-project]')) {
   connectPreview(button, entry);
   button.addEventListener('click', () => openProject(entry));
 }
+
+for (const loop of titleLoops) {
+  loop.querySelector('textPath').prepend(document.createTextNode(''));
+  fitTitles.observe(loop);
+}
+syncTitleMotion();
 
 const headset = room.querySelector('.quest');
 connectPreview(headset, { title: headset.dataset.previewTitle, summary: headset.dataset.previewSummary, platform: true });

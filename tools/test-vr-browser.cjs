@@ -154,9 +154,11 @@ if (output) fs.mkdirSync(output, { recursive: true });
     assert.equal(new URL(page.url()).pathname, '/projects/vr-for-skill-learning/');
     await page.waitForFunction(() => window.shelfEntryAnimated === true);
     await page.evaluate(() => document.activeViewTransition?.finished);
-    const glows = page.locator('.project-glow');
-    assert.deepEqual(await glows.evaluateAll(nodes => nodes.map(node => node.parentElement.dataset.project)),
-      ['pitch-together', 'tag', 'photography-101'], 'Only the three featured projects emit gold light');
+    const loops = page.locator('.title-loop');
+    assert.deepEqual(await loops.evaluateAll(nodes => nodes.map(node => node.parentElement.dataset.project)),
+      ['pitch-together', 'tag', 'photography-101'], 'Only the three featured projects have title loops');
+    const offsets = () => loops.evaluateAll(nodes => nodes.map(node => node.querySelector('textPath').startOffset.animVal.value));
+    await page.mouse.move(0, 0);
     for (const width of [1440, 390, 320]) {
       await page.setViewportSize({ width, height: 844 });
       const shelf = await page.locator('.scene').evaluate(scene => {
@@ -171,11 +173,22 @@ if (output) fs.mkdirSync(output, { recursive: true });
         };
       });
       assert.deepEqual(shelf, { aligned: true, ordered: true, leftCan: 'tag' }, `Shelf layout and spray can hit target at ${width}px`);
-      assert(await glows.evaluateAll(nodes => nodes.every(node => node.getAnimations({ subtree: true })
-        .some(a => a.playState === 'running' && a.effect.getTiming().iterations === Infinity))), 'Light animates without hover');
+      const before = await offsets();
+      await page.waitForTimeout(180);
+      const after = await offsets();
+      assert(after.every((value, i) => value !== before[i]), 'Each title moves along its outline');
+      assert(await loops.evaluateAll(nodes => nodes.every(node => {
+        const label = node.parentElement.getAttribute('aria-label').toUpperCase();
+        const text = node.querySelector('text');
+        return text.textContent.includes(label) && node.getAttribute('aria-hidden') === 'true' &&
+          Math.abs(text.getComputedTextLength() - 2 * node.querySelector('path').getTotalLength()) < 1;
+      })), 'Each loop contains two laps of the matching title');
     }
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    assert(await glows.evaluateAll(nodes => nodes.every(node => !node.getAnimations({ subtree: true }).length)));
+    await page.waitForFunction(() => [...document.querySelectorAll('.title-loop')].every(svg => svg.animationsPaused()));
+    const still = await offsets();
+    await page.waitForTimeout(180);
+    assert.deepEqual(await offsets(), still, 'Reduced motion keeps the titles still');
     // Exercise the deck's nested history without depending on third-party playback.
     await page.route(content.tagFinal.presentation, route => route.fulfill({
       contentType: 'text/html', body: `<button onclick="history.pushState(null, '', '#slide-2')">Next</button>`
