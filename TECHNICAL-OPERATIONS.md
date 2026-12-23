@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-23 — Arrange The Box and select the opening sequence
+
+- Use `/gallery/the-box-project/edit/` to reorder the complete index and select works for the opening. The editor saves drafts in the current browser. The preview URL contains the entire arrangement, so another browser can open it without access to that draft.
+- To publish an approved preview, copy its `layout` query value into `tools/box-order.txt` as one line. Periods separate stable work IDs. A leading minus keeps the work in the index only. The renderer checks that every ID occurs exactly once. The first selected work supplies the Gallery cover, falling back to the first index entry when none are selected.
+- Run `node tools/render-gallery.mjs`, `node tools/test-gallery.mjs` and `node tools/validate-site.mjs`. Check the preview against the rendered page, including the selected count, index order and muted video loop. Commit the source order and changed Gallery output together.
+
 ### 2026-12-20 — Follow the three featured VR objects with their titles
 
 - Replace the gold light with SVG text paths fitted to the tent, spray cans and camera. `shelf.mjs` fills each path from its project title and uses the short shelf name when the subtitle cannot fit. Hover and keyboard preview pause that title. Opening details or enabling reduced motion pauses all three.

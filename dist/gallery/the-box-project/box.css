@@ -51,7 +51,7 @@
   justify-content: flex-end;
 }
 .box-scene, .box-opening { position: absolute; inset: 0; overflow: hidden; background: var(--photo-canvas); }
-.box-scene img {
+.box-scene :is(img,video) {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -60,10 +60,8 @@
   pointer-events: none;
 }
 .box-opening { background: transparent; }
-.box-film { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); }
-.box-film video, .box-play { display: block; width: 100%; height: 100%; }
-.box-play { color: white; display: grid; place-items: center; }
-.box-play svg { padding: 13px 12px 13px 15px; width: 46px; height: 46px; background: rgb(0 0 0 / .45); border-radius: 50%; }
+.box-project .media video { width: 100%; height: 100%; object-fit: contain; }
+.box-project .viewer-work video { max-width: 100%; max-height: calc(100% - 64px); object-fit: contain; }
 @media (hover:hover) and (pointer:fine) {
   .box-scroll:hover svg { transform: translateY(3px); }
   .box-project :is(a,button):hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -87,5 +85,5 @@
 }
 @media print {
   .box-ready .box-track, .box-ready .box-stage { height: auto; position: static; }
-  .box-tools, .box-scroll, .box-scene, .box-return, .box-film { display: none; }
+  .box-tools, .box-scroll, .box-scene, .box-return { display: none; }
 }

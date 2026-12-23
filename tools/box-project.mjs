@@ -1,5 +1,8 @@
+import fs from 'node:fs';
+import { decodeLayout } from '../dist/gallery/the-box-project/layout.mjs';
 import { escapeHtml } from './gallery-document.mjs';
 import { imageRendition, renditionAttributes } from './gallery-media.mjs';
+import { siteFavicon } from './site-favicon.mjs';
 
 // Keep the camera roll numbers as source identifiers, independent of the
 // catalogue order. Two prints already have byte-identical originals on site.
@@ -9,7 +12,7 @@ const shared = {
 };
 const film = 'assets/the-box/door.mp4';
 // Each opening is [left, top, width, height] in percent of the full print.
-const works = [
+const catalogue = [
   [298, [19, 4, 63, 70], 'A silver convertible and its driver framed by a concrete opening.'],
   [319, [36.6, 22.6, 25.8, 34.8], 'A turquoise door beyond a series of graffiti-covered doorways.'],
   [313, [25, 27, 33, 41], 'Mountains at dusk between a covered walkway and its glass wall.'],
@@ -49,10 +52,15 @@ const works = [
   const cover = 'assets/' + (shared[id] || `the-box/${id}.${video ? 'png' : 'jpg'}`);
   const image = imageRendition('gallery/' + cover);
   if (!image) throw new Error('Missing Box photograph: ' + cover);
-  return { cover, image, frame, alt, video };
+  return { id: String(id), cover, image, frame, alt, video };
 });
 
-const first = works[0];
+export const boxIds = catalogue.map(work => work.id);
+const layout = decodeLayout(fs.readFileSync(new URL('./box-order.txt', import.meta.url), 'utf8').trim(), boxIds);
+if (!layout) throw new Error('The Box order must contain every catalogue ID exactly once.');
+const works = layout.map(item => ({ ...catalogue.find(work => work.id === item.id), ...item }));
+const sequence = works.filter(work => work.selected);
+const first = sequence[0] || works[0];
 export const boxProject = {
   id: 'the-box-project', title: 'The Box', category: 'Photography',
   summary: 'the box, sometimes more subtle',
@@ -60,30 +68,29 @@ export const boxProject = {
 };
 
 export function renderBoxProject() {
-  const prints = works.map(({cover, image, frame, alt, video}, i) => {
+  const prints = works.map(({id, selected, cover, image, frame, alt, video}, i) => {
     const attributes = renditionAttributes(image, '../../', { sizes: 'auto, (max-width: 700px) 46vw, 24vw' });
-    return `<figure class="index-print">
-      <a href="../${video ? film : cover}" data-frame="${frame.join(' ')}" aria-label="${video ? 'Play video' : 'View photograph'} ${i+1} — ${escapeHtml(alt)}">
-        <span class="media"><img ${attributes} alt="${escapeHtml(alt)}" loading="lazy" decoding="async"></span>
+    const media = video
+      ? `<video src="../${film}" poster="../../${image.variants.at(-1).path}" width="${image.width}" height="${image.height}" autoplay loop muted playsinline preload="none" aria-label="${escapeHtml(alt)}"></video>`
+      : `<img ${attributes} alt="${escapeHtml(alt)}" loading="lazy" decoding="async">`;
+    return `<figure class="index-print" data-id="${id}"${selected ? ' data-selected' : ''}>
+      <a href="../${video ? film : cover}" data-frame="${frame.join(' ')}" aria-label="View ${video ? 'video' : 'photograph'} ${i+1} — ${escapeHtml(alt)}">
+        <span class="media">${media}</span>
       </a>
       <figcaption>${i+1}${video ? ' <span>Video · 0:19</span>' : ''}</figcaption>
     </figure>`;
   });
   return `<main id="main" class="project-main box-project">
-  <section class="box-track" id="sequence" aria-labelledby="box-title" style="--steps:${prints.length - 1}">
+  <section class="box-track" id="sequence" aria-labelledby="box-title" style="--steps:${Math.max(0,sequence.length - 1)}">
     <div class="box-stage">
       <div class="box-scene" aria-hidden="true" hidden>
         <div class="box-opening"></div>
-      </div>
-      <div class="box-film" hidden>
-        <video src="../${film}" muted playsinline preload="none" aria-label="${escapeHtml(works.at(-1).alt)}" hidden></video>
-        <button class="box-play" type="button" aria-label="Play video" hidden><svg aria-hidden="true" width="20" height="24" viewBox="0 0 20 24"><path d="M2 2 18 12 2 22Z" fill="currentColor"/></svg></button>
       </div>
       <div class="box-bar">
         <div class="box-title"><h1 id="box-title">${boxProject.title}</h1><p>${boxProject.summary}</p></div>
         <button class="box-scroll" type="button" aria-label="Scroll to next work" hidden><svg aria-hidden="true" width="12" height="18" viewBox="0 0 12 18"><path d="M6 1v15m-5-5 5 5 5-5" stroke="currentColor" fill="none"/></svg></button>
         <div class="box-tools" hidden>
-          <span aria-live="polite"><span class="box-current">1</span> / ${prints.length}</span>
+          <span aria-live="polite"><span class="box-current">1</span> / <span class="box-count">${sequence.length}</span></span>
           <a href="#index">Index</a>
         </div>
       </div>
@@ -93,5 +100,71 @@ export function renderBoxProject() {
     <div class="section-heading"><h2 id="index-title">Index</h2><a class="box-return" href="#sequence" hidden>Back to sequence</a></div>
     <div class="image-index">${prints.join('\n')}</div>
   </section>
+  <dialog class="gallery-viewer" aria-label="The Box">
+    <div class="viewer-toolbar"><button type="button" data-close>Close</button><nav aria-label="Index"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><a data-original>Original</a></nav></div>
+    <figure class="viewer-work"><figcaption aria-live="polite"></figcaption></figure>
+  </dialog>
 </main>`;
+}
+
+export function renderBoxEditor() {
+  const cards = works.map(({id, image, alt, video, selected}, i) => {
+    const media = video
+      ? `<video src="../../${film}" autoplay muted loop playsinline poster="../../../${image.variants[0].path}" aria-label="走廊视频"></video>`
+      : `<img ${renditionAttributes(image, '../../../', {sizes:'auto, (max-width: 700px) 45vw, 23vw'})} loading="lazy" alt="${escapeHtml(alt)}" draggable="false">`;
+    return `<li data-id="${id}">
+      <div class="print">${media}</div>
+      <div class="controls">
+        <span class="grip" title="拖动排序"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2h.1M8 2h.1M2 8h.1M8 8h.1M2 14h.1M8 14h.1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><b>${i+1}</b></span>
+        <button data-move="-1" aria-label="前移" title="前移"><svg width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button data-move="1" aria-label="后移" title="后移"><svg width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        <label><input type="checkbox"${selected?' checked':''}>开场</label>
+      </div>
+    </li>`;
+  });
+  return `<!doctype html>
+<html lang="zh-Hans" data-page-cursor="native">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>The Box · 作品编排</title>${siteFavicon('../../../')}
+  <link rel="stylesheet" href="../../gallery-base.css">
+  <link rel="stylesheet" href="editor.css">
+  <script type="module" src="editor.mjs"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="heading">
+      <h1>The Box <span>作品编排</span></h1>
+      <div class="actions">
+        <span id="status" role="status"></span>
+        <a id="preview" href="../" target="_blank" rel="noopener">预览</a>
+        <button id="copy">复制预览链接</button>
+      </div>
+    </div>
+    <p>拖动作品或用左右箭头调整顺序。勾选「开场」的作品会按总览顺序进入滚动动画。</p>
+    <noscript>请启用 JavaScript 后编辑。</noscript>
+    <input id="manual" aria-label="手动复制预览链接" readonly hidden>
+  </header>
+  <div class="toolbar">
+    <div class="filters">
+      <button id="all" aria-pressed="true">全部作品 <span>${works.length}</span></button>
+      <button id="selected" aria-pressed="false">开场 <span>${sequence.length}</span></button>
+    </div>
+    <div class="history">
+      <button id="bulk">全选</button>
+      <button id="clear">清空开场</button>
+      <button id="undo" disabled>撤销</button>
+      <button id="redo" disabled>重做</button>
+      <button id="reset">恢复已发布版本</button>
+    </div>
+  </div>
+  <ol>${cards.join('\n')}</ol>
+  <p id="empty" hidden>还没有选入开场的作品。切换到「全部作品」即可勾选。</p>
+  <footer>草稿仅保存在当前浏览器。将预览链接发给 Codex 确认发布后，访客才能看到修改。<a href="../" target="_blank" rel="noopener">查看已发布版本</a></footer>
+</main>
+</body>
+</html>`;
 }
