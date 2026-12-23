@@ -41,7 +41,7 @@
 
 /* The masthead scrolls away while the print stays at the viewport center. */
 .box-ready .gallery-header { position: absolute; inset: 0 0 auto; }
-.box-ready .box-track { height: calc(100dvh + var(--steps) * max(100svh, 640px)); }
+.box-ready .box-track { height: calc(100dvh + var(--steps) * max(85svh, 544px)); }
 .box-ready .box-stage {
   position: sticky;
   top: 0;
