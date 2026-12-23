@@ -57,8 +57,10 @@ const catalogue = [
 
 export const boxIds = catalogue.map(work => work.id);
 const layout = decodeLayout(fs.readFileSync(new URL('./box-order.txt', import.meta.url), 'utf8').trim(), boxIds);
-if (!layout) throw new Error('The Box order must contain every catalogue ID exactly once.');
-const works = layout.map(item => ({ ...catalogue.find(work => work.id === item.id), ...item }));
+if (!layout) throw new Error('The Box needs every catalogue ID exactly once and at least one work on view.');
+const cards = layout.map(item => ({ ...catalogue.find(work => work.id === item.id), ...item }));
+const works = cards.filter(work => !work.removed);
+const removedWorks = cards.filter(work => work.removed);
 const sequence = works.filter(work => work.selected);
 const first = sequence[0] || works[0];
 export const boxProject = {
@@ -68,7 +70,7 @@ export const boxProject = {
 };
 
 export function renderBoxProject() {
-  const prints = works.map(({id, selected, cover, image, frame, alt, video}, i) => {
+  const print = ({id, selected, cover, image, frame, alt, video}, i) => {
     const attributes = renditionAttributes(image, '../../', { sizes: 'auto, (max-width: 700px) 46vw, 24vw' });
     const media = video
       ? `<video src="../${film}" poster="../../${image.variants.at(-1).path}" width="${image.width}" height="${image.height}" autoplay loop muted playsinline preload="none" aria-label="${escapeHtml(alt)}"></video>`
@@ -79,7 +81,7 @@ export function renderBoxProject() {
       </a>
       <figcaption>${i+1}${video ? ' <span>Video · 0:19</span>' : ''}</figcaption>
     </figure>`;
-  });
+  };
   return `<main id="main" class="project-main box-project">
   <section class="box-track" id="sequence" aria-labelledby="box-title" style="--steps:${Math.max(0,sequence.length - 1)}">
     <div class="box-stage">
@@ -98,7 +100,8 @@ export function renderBoxProject() {
   </section>
   <section id="index" aria-labelledby="index-title">
     <div class="section-heading"><h2 id="index-title">Index</h2><a class="box-return" href="#sequence" hidden>Back to sequence</a></div>
-    <div class="image-index">${prints.join('\n')}</div>
+    <div class="image-index">${works.map(print).join('\n')}</div>
+    <template>${removedWorks.map(print).join('\n')}</template>
   </section>
   <dialog class="gallery-viewer" aria-label="The Box">
     <div class="viewer-toolbar"><button type="button" data-close>Close</button><nav aria-label="Index"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><a data-original>Original</a></nav></div>
@@ -108,17 +111,19 @@ export function renderBoxProject() {
 }
 
 export function renderBoxEditor() {
-  const cards = works.map(({id, image, alt, video, selected}, i) => {
+  const tiles = cards.map(({id, image, alt, video, selected, removed}, i) => {
     const media = video
       ? `<video src="../../${film}" autoplay muted loop playsinline poster="../../../${image.variants[0].path}" aria-label="走廊视频"></video>`
       : `<img ${renditionAttributes(image, '../../../', {sizes:'auto, (max-width: 700px) 45vw, 23vw'})} loading="lazy" alt="${escapeHtml(alt)}" draggable="false">`;
-    return `<li data-id="${id}">
+    return `<li data-id="${id}"${removed?' data-removed hidden':''}>
       <div class="print">${media}</div>
       <div class="controls">
         <span class="grip" title="拖动排序"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2h.1M8 2h.1M2 8h.1M8 8h.1M2 14h.1M8 14h.1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><b>${i+1}</b></span>
         <button data-move="-1" aria-label="前移" title="前移"><svg width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
         <button data-move="1" aria-label="后移" title="后移"><svg width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
         <label><input type="checkbox"${selected?' checked':''}>开场</label>
+        <button class="remove" type="button">移出</button>
+        <button class="restore" type="button">恢复</button>
       </div>
     </li>`;
   });
@@ -130,8 +135,8 @@ export function renderBoxEditor() {
   <meta name="robots" content="noindex,nofollow">
   <title>The Box · 作品编排</title>${siteFavicon('../../../')}
   <link rel="stylesheet" href="../../gallery-base.css">
-  <link rel="stylesheet" href="editor.css">
-  <script type="module" src="editor.mjs"></script>
+  <link rel="stylesheet" href="editor.css?rev=2">
+  <script type="module" src="editor.mjs?rev=2"></script>
 </head>
 <body>
 <main>
@@ -144,26 +149,29 @@ export function renderBoxEditor() {
         <button id="copy">复制预览链接</button>
       </div>
     </div>
-    <p>拖动作品或用左右箭头调整顺序。勾选「开场」的作品会按总览顺序进入滚动动画。</p>
+    <p><span id="sort-hint">拖动作品或用左右箭头排序。</span>勾选「开场」加入滚动动画。「移出」会从总览和开场撤下作品，原图保留，可随时恢复。</p>
+    <p class="publication">草稿只保存在当前浏览器，不会自动上线。确认后，复制预览链接发给 Codex 发布。</p>
     <noscript>请启用 JavaScript 后编辑。</noscript>
     <input id="manual" aria-label="手动复制预览链接" readonly hidden>
   </header>
   <div class="toolbar">
     <div class="filters">
-      <button id="all" aria-pressed="true">全部作品 <span>${works.length}</span></button>
+      <button id="all" aria-pressed="true">展出中 <span>${works.length}</span></button>
       <button id="selected" aria-pressed="false">开场 <span>${sequence.length}</span></button>
+      <button id="removed" aria-pressed="false">已移出 <span>${removedWorks.length}</span></button>
     </div>
     <div class="history">
-      <button id="bulk">全选</button>
+      <button id="bulk">全选开场</button>
       <button id="clear">清空开场</button>
+      <button id="restore-all" hidden>全部恢复</button>
       <button id="undo" disabled>撤销</button>
       <button id="redo" disabled>重做</button>
       <button id="reset">恢复已发布版本</button>
     </div>
   </div>
-  <ol>${cards.join('\n')}</ol>
-  <p id="empty" hidden>还没有选入开场的作品。切换到「全部作品」即可勾选。</p>
-  <footer>草稿仅保存在当前浏览器。将预览链接发给 Codex 确认发布后，访客才能看到修改。<a href="../" target="_blank" rel="noopener">查看已发布版本</a></footer>
+  <ol>${tiles.join('\n')}</ol>
+  <p id="empty" hidden></p>
+  <footer>恢复作品时，会保留移出前的位置和开场选择。<a href="../" target="_blank" rel="noopener">查看已发布版本</a></footer>
 </main>
 </body>
 </html>`;

@@ -1,7 +1,9 @@
-// A minus sign keeps a work in the index only. The sequence always follows
-// index order. URLs, browser drafts and the published layout use this format.
+// "-" means index only. "~" removes a work from both views but retains
+// its slot and opening preference for restoration, including after reload.
 export function encodeLayout(items) {
-  return items.map(({id, selected}) => (selected ? '' : '-') + id).join('.');
+  return items.map(({id, selected, removed}) =>
+    (removed ? '~' : '') + (selected ? '' : '-') + id
+  ).join('.');
 }
 
 export function decodeLayout(value, ids) {
@@ -9,10 +11,12 @@ export function decodeLayout(value, ids) {
   const remaining = new Set(ids);
   const result = [];
   for (const token of value.split('.')) {
-    const selected = !token.startsWith('-');
-    const id = selected ? token : token.slice(1);
+    const removed = token.startsWith('~');
+    const work = removed ? token.slice(1) : token;
+    const selected = !work.startsWith('-');
+    const id = selected ? work : work.slice(1);
     if (!remaining.delete(id)) return null;
-    result.push({id, selected});
+    result.push({id, selected, removed});
   }
-  return remaining.size ? null : result;
+  return remaining.size || result.every(item => item.removed) ? null : result;
 }

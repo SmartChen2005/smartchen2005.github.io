@@ -1,51 +1,70 @@
-import { encodeLayout, decodeLayout } from '../layout.mjs';
+import { encodeLayout, decodeLayout } from '../layout.mjs?rev=2';
 
 const $ = selector => document.querySelector(selector);
 const grid = $('ol');
 const nodes = new Map([...grid.children].map(el => [el.dataset.id, el]));
 const published = encodeLayout([...nodes].map(([id, el]) => ({
-  id, selected: el.querySelector('input').checked,
+  id, selected: el.querySelector('input').checked, removed: el.hasAttribute('data-removed'),
 })));
 const read = value => decodeLayout(value, nodes.keys());
 const key = 'gallery.the-box.draft.v1';
 let items = read(published);
-let filtered = false;
+let tab = 'all';
 const undo = [], redo = [];
 const status = $('#status');
-const visible = () => items.filter(item => !filtered || item.selected);
+const inView = item => tab === 'removed' ? item.removed :
+  !item.removed && (tab === 'all' || item.selected);
+const visible = () => items.filter(inView);
 let stored = true;
 
 try {
   const draft = read(localStorage.getItem(key));
-  if (draft) items = draft;
+  if (draft && encodeLayout(draft) === published) localStorage.removeItem(key);
+  else if (draft) items = draft;
 } catch { stored = false; }
 
 function render() {
   const value = encodeLayout(items);
   const changed = value !== published;
   const shown = visible();
-  const count = items.filter(item => item.selected).length;
-  $('#all').setAttribute('aria-pressed', !filtered);
-  $('#selected').setAttribute('aria-pressed', filtered);
+  const active = items.filter(item => !item.removed);
+  const count = active.filter(item => item.selected).length;
+  for (const button of document.querySelectorAll('.filters button')) {
+    button.setAttribute('aria-pressed', button.id === tab);
+  }
+  $('#all span').textContent = active.length;
   $('#selected span').textContent = count;
+  $('#removed span').textContent = items.length - active.length;
+  $('#empty').textContent = tab === 'removed' ? '还没有移出的作品。' : '还没有选入开场的作品。切换到「展出中」即可勾选。';
   $('#empty').hidden = shown.length !== 0;
   $('#undo').disabled = !undo.length;
   $('#redo').disabled = !redo.length;
   $('#reset').disabled = !changed;
-  $('#bulk').disabled = count === items.length;
+  $('#bulk').hidden = $('#clear').hidden = tab === 'removed';
+  $('#restore-all').hidden = tab !== 'removed';
+  $('#restore-all').disabled = items.length === active.length;
+  $('#bulk').disabled = count === active.length;
   $('#clear').disabled = count === 0;
   $('#preview').href = '../?layout=' + value;
   $('#manual').hidden = true;
-  status.textContent = !changed ? '与已发布版本一致' : stored ? '草稿已存到本机' : '未保存，请复制链接';
+  status.textContent = !changed ? '与已发布版本一致' : stored ? '草稿已保存 · 未发布' : '未保存，请复制链接';
 
+  let number = 0;
   items.forEach((item, i) => {
     const node = nodes.get(item.id);
     const position = shown.indexOf(item);
     if (grid.children[i] !== node) grid.insertBefore(node, grid.children[i]);
     node.hidden = position < 0;
-    node.querySelector('b').textContent = i + 1;
+    if (!item.removed) number++;
+    node.toggleAttribute('data-removed', item.removed);
+    node.querySelector('b').textContent = item.removed ? '' : number;
     node.querySelector('input').checked = item.selected;
-    node.querySelector('input').setAttribute('aria-label', '作品 ' + (i+1) + ' 加入开场');
+    node.querySelector('input').setAttribute('aria-label', '作品 ' + number + ' 加入开场');
+    const remove = node.querySelector('.remove');
+    remove.disabled = active.length === 1;
+    remove.title = remove.disabled ? '展览至少保留一件作品' : '从总览和开场移出';
+    remove.setAttribute('aria-label', '移出作品 ' + number);
+    node.querySelector('.restore').setAttribute('aria-label', '恢复作品 ' + (i+1));
     node.querySelector('[data-move="-1"]').disabled = position === 0;
     node.querySelector('[data-move="1"]').disabled = position === shown.length - 1;
   });
@@ -73,14 +92,19 @@ function move(from, to) {
   shown.splice(to, 0, shown.splice(from, 1)[0]);
   // In the filtered view only exchange the selected slots in the full index.
   let slot = 0;
-  update(items.map(item => filtered && !item.selected ? item : shown[slot++]));
+  update(items.map(item => inView(item) ? shown[slot++] : item));
 }
 
-$('#all').onclick = () => { filtered = false; render(); };
-$('#selected').onclick = () => { filtered = true; render(); };
-$('#bulk').onclick = () => update(items.map(item => ({...item, selected:true})));
-$('#clear').onclick = () => update(items.map(item => ({...item, selected:false})));
-$('#reset').onclick = () => update(read(published));
+for (const button of document.querySelectorAll('.filters button')) {
+  button.onclick = () => { tab = button.id; render(); };
+}
+function selectActive(selected) {
+  update(items.map(item => item.removed ? item : {...item, selected}));
+}
+$('#bulk').onclick = () => selectActive(true);
+$('#clear').onclick = () => selectActive(false);
+$('#restore-all').onclick = () => { tab = 'all'; update(items.map(item => ({...item, removed:false}))); };
+$('#reset').onclick = () => { tab = 'all'; update(read(published)); };
 $('#undo').onclick = () => { if (undo.length) { redo.push(items); update(undo.pop(), false); } };
 $('#redo').onclick = () => { if (redo.length) { undo.push(items); update(redo.pop(), false); } };
 document.addEventListener('keydown', event => {
@@ -109,12 +133,18 @@ grid.addEventListener('change', event => {
   update(items.map(item => item.id === id ? {...item, selected:event.target.checked} : item));
 });
 grid.addEventListener('click', event => {
+  const action = event.target.closest('.remove, .restore');
+  if (action) {
+    const id = action.closest('li').dataset.id;
+    update(items.map(item => item.id === id ? {...item, removed: !item.removed} : item));
+    return;
+  }
   const button = event.target.closest('[data-move]');
   if (!button) return;
   const node = button.closest('li');
   const from = visible().findIndex(item => item.id === node.dataset.id);
   move(from, from + Number(button.dataset.move));
-  (button.disabled ? node.querySelector('button:enabled') : button)?.focus({preventScroll:true});
+  (button.disabled ? node.querySelector('[data-move]:enabled') : button)?.focus({preventScroll:true});
   node.scrollIntoView({block:'nearest'});
 });
 
@@ -122,7 +152,7 @@ grid.addEventListener('click', event => {
 // change places. Touch scrolling remains native everywhere except the grip.
 let drag;
 grid.addEventListener('pointerdown', event => {
-  if (drag || !event.isPrimary || event.button !== 0) return;
+  if (tab === 'removed' || drag || !event.isPrimary || event.button !== 0) return;
   const handle = event.target.closest('.grip, .print');
   if (!handle || (event.pointerType === 'touch' && !handle.matches('.grip'))) return;
   const node = handle.closest('li');
@@ -209,6 +239,6 @@ grid.addEventListener('lostpointercapture', event => { if (drag?.pointer === eve
 window.addEventListener('resize', () => finish(false));
 window.addEventListener('keydown', e => { if (e.key === 'Escape') finish(false); });
 if (matchMedia('(pointer:coarse)').matches) {
-  $('header p').textContent = '按住编号旁的六个点拖动，或用左右箭头排序。勾选「开场」的作品会按总览顺序进入滚动动画。';
+  $('#sort-hint').textContent = '按住编号旁的六个点拖动，或用左右箭头排序。';
 }
 render();

@@ -1,4 +1,4 @@
-import { decodeLayout } from './layout.mjs';
+import { decodeLayout } from './layout.mjs?rev=2';
 
 const track = document.querySelector('.box-track');
 const stage = track.querySelector('.box-stage');
@@ -9,10 +9,14 @@ const counter = stage.querySelector('.box-current');
 const index = document.querySelector('#index');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const grid = index.querySelector('.image-index');
-const figures = new Map([...grid.children].map(el => [el.dataset.id, el]));
+// A preview can restore previously removed prints. Their inert template
+// keeps them out of the published index, opening and full-size viewer.
+const archive = index.querySelector('template');
+const figures = new Map([...grid.children, ...archive.content.children].map(el => [el.dataset.id, el]));
 const preview = decodeLayout(new URLSearchParams(location.search).get('layout'), figures.keys());
 if (preview) {
-  for (const [i, {id, selected}] of preview.entries()) {
+  grid.replaceChildren();
+  for (const [i, {id, selected}] of preview.filter(item => !item.removed).entries()) {
     const figure = figures.get(id);
     figure.toggleAttribute('data-selected', selected);
     figure.querySelector('figcaption').firstChild.textContent = String(i + 1);
@@ -44,7 +48,8 @@ const loops = new IntersectionObserver(entries => {
     else target.pause();
   }
 });
-loops.observe(index.querySelector('video'));
+const film = grid.querySelector('video');
+if (film) loops.observe(film);
 
 function mediaFor(thumb, size) {
   if (thumb instanceof HTMLVideoElement) {

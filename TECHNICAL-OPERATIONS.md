@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-23 — Remove and restore works in The Box
+
+- Apply the photographer’s shared layout with 28 works and nine opening selections. The video appears fifth in the opening.
+- In the editor, 移出 removes a work from both views. 已移出 allows restoration. A leading `~` in a layout preserves the original slot and opening choice, including the `-` marker for an index-only work. At least one work remains on view for the Gallery cover.
+- Removed works stay in the editor and an inert template for restoring previews. Their files remain available at the original URLs. Saving a browser draft does not publish it.
+
 ### 2026-12-23 — Arrange The Box and select the opening sequence
 
 - Use `/gallery/the-box-project/edit/` to reorder the complete index and select works for the opening. The editor saves drafts in the current browser. The preview URL contains the entire arrangement, so another browser can open it without access to that draft.
