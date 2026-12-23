@@ -54,7 +54,13 @@ def prepare(source):
         if all((DIST / v['path']).is_file() and hashlib.sha256((DIST / v['path']).read_bytes()).hexdigest() == v['sha256'] for v in old['variants']):
             return source, old
     with Image.open(io.BytesIO(data)) as raw:
-        if getattr(raw, 'n_frames', 1) != 1:
+        # A camera MPO may pair a still with a thumbnail or HDR gain map.
+        # Use the primary JPEG for display and keep the complete original.
+        auxiliary = raw.format == 'MPO' and raw.n_frames == 2 and (
+            raw.mpinfo[0xb002][1]['Attribute']['MPType'].startswith('Large Thumbnail')
+            or b'GainMap' in data
+        )
+        if getattr(raw, 'n_frames', 1) != 1 and not auxiliary:
             raise ValueError(f'Animated image requires a separate animation-preserving export: {source}')
         image = ImageOps.exif_transpose(raw)
         image = image.convert('RGBA' if image.mode == 'RGBA' or 'transparency' in image.info else 'RGB')

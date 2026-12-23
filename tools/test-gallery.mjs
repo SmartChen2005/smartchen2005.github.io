@@ -50,6 +50,11 @@ const photography=galleryHome.split('id="photography"')[1].split('id="stills"')[
 assert.equal(photography.split('href="the-box-project/"').length,2);
 assert(photography.includes(`${(photography.match(/class="project-card /g)||[]).length} series`));
 const box=fs.readFileSync(new URL(boxRoute,gallery),'utf8');
+assert(box.includes('<h1 id="box-title">The Box</h1>') && photography.includes('the box, sometimes more subtle'));
+assert.deepEqual([...box.matchAll(/<figcaption>(\d+)/g)].map(m=>m[1]),Array.from({length:28},(_,i)=>String(i+1)));
+assert.match(box,/<video src="[^"]+door\.mp4" muted playsinline preload="none"/);
+assert(!box.includes('autoplay'));
+assert.match(box,/aria-label="Play video 28 /);
 const frames=[...box.matchAll(/data-frame="([^"]+)"/g)];
 assert(frames.length>1 && box.includes(`--steps:${frames.length-1}"`),'One scroll interval between adjacent prints');
 assert.equal(frames.length,(box.match(/class="index-print"/g)||[]).length);
