@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-23 — Cap public photographs from The Box
+
+- Keep the 27 full-resolution files outside the website. Export JPEGs with orientation applied, original framing, embedded color profiles where present and no camera metadata. The maximum long edge is 2560 pixels. The smaller 2286-pixel work uses a 2048-pixel export. This applies to linked files and responsive images, including removed works.
+- Apply the same limit to the four matching Cathedrals of Light prints and the three matching former homepage previews. The latter also appear in the public 2026-10-27 Figures of Speech edition. Its manifest records the replacement file hashes and preserves the historical source hashes. The other two shared photographs use the Polaroid exhibition paths directly.
+- Regenerate with `python tools/prepare-gallery-images.py` and `node tools/render-gallery.mjs`. Remove obsolete derivatives after checking that no other source or route uses them. Run the Gallery image checks and verify the affected exhibition, homepage and edition manifests. Past Git commits may still contain earlier files.
+
 ### 2026-12-23 — Remove and restore works in The Box
 
 - Apply the photographer’s shared layout with 28 works and nine opening selections. The video appears fifth in the opening.

@@ -699,45 +699,45 @@
       ]
     },
     "gallery/assets/polaroid-exhibition/34a28b3739235036c7101ec21b4a0bd8.jpg": {
-      "sha256": "bfcf469b40d73dde102740005607a1ac46edb857557669d99d0f92e23ae21b39",
-      "bytes": 3866321,
-      "width": 4800,
-      "height": 3200,
+      "sha256": "f174c312438c027cf13f28664e1ba75fe0c497ccb8a582c7bd6662f6be2abb0b",
+      "bytes": 593427,
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
-          "path": "gallery/assets/optimized/2267fa7ab02499a4abe38582-480x320.webp",
+          "path": "gallery/assets/optimized/bc228984b277e1f46a99cfea-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 17790,
-          "sha256": "2267fa7ab02499a4abe385821763023dc9a8140ad448243596969b83c4af4263"
+          "bytes": 16690,
+          "sha256": "bc228984b277e1f46a99cfea90c5a394f91cd5fc1f7692ff0a9518855fce2f38"
         },
         {
-          "path": "gallery/assets/optimized/8a583324e8d813d2c9c9a13e-960x640.webp",
+          "path": "gallery/assets/optimized/8636f99521a94dfca8255bc2-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 52512,
-          "sha256": "8a583324e8d813d2c9c9a13efd49fc2651965cb422fdff7d8b801318150c05ef"
+          "bytes": 53002,
+          "sha256": "8636f99521a94dfca8255bc24f87ce2fc2c0f4d36950f61b9c85fd162680d5fd"
         },
         {
-          "path": "gallery/assets/optimized/612fb116d5b803676dedb512-1600x1067.webp",
+          "path": "gallery/assets/optimized/20ad3644a3c6b5deaec43d27-1600x1067.webp",
           "width": 1600,
           "height": 1067,
-          "bytes": 133718,
-          "sha256": "612fb116d5b803676dedb51271f36d4b28494691a49c086d5c6e5485265c7277"
+          "bytes": 141934,
+          "sha256": "20ad3644a3c6b5deaec43d2718aeb63d70faab6d9a1d62770b727c71eb55763e"
         },
         {
-          "path": "gallery/assets/optimized/9428a622ab5c34e271adc3de-2400x1600.webp",
+          "path": "gallery/assets/optimized/133cb8e0b7370920f84e68c4-2400x1600.webp",
           "width": 2400,
           "height": 1600,
-          "bytes": 323634,
-          "sha256": "9428a622ab5c34e271adc3debc7523488dd94872aadb4a8667c231a543b7c616"
+          "bytes": 313630,
+          "sha256": "133cb8e0b7370920f84e68c49c511ee118f19b39bd016e1ae3ccb077ee8b0400"
         },
         {
-          "path": "gallery/assets/optimized/258da4d0fa8a87d6b1f24278-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 555702,
-          "sha256": "258da4d0fa8a87d6b1f242785362afb5eaa69615d2afba9d08f6830b6b24e0a2"
+          "path": "gallery/assets/optimized/0f690480bdc0e24394d5b306-2560x1707.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 379162,
+          "sha256": "0f690480bdc0e24394d5b306d308363f611020972ecd366ac89f20ac60823e5f"
         }
       ]
     },
@@ -1058,45 +1058,45 @@
       ]
     },
     "gallery/assets/polaroid-exhibition/99824d179e0f4ccb82b9484200fba75c.jpg": {
-      "sha256": "744d93d299cfdc6847a35f508b2fdf94ba1c13079518d6bd249c6148f9f493f9",
-      "bytes": 3491583,
-      "width": 3840,
-      "height": 2160,
+      "sha256": "822d05f8104a46824feb007d9eadc74589bae868fe96834e52afe0b950d10c75",
+      "bytes": 785613,
+      "width": 2560,
+      "height": 1440,
       "variants": [
         {
-          "path": "gallery/assets/optimized/1a10a6903b0f6a47db7f25e7-480x270.webp",
+          "path": "gallery/assets/optimized/17b0b619037ac3cf55d84444-480x270.webp",
           "width": 480,
           "height": 270,
-          "bytes": 50252,
-          "sha256": "1a10a6903b0f6a47db7f25e79770beb25fd1b9472ec44f266a4b7538caee26b3"
+          "bytes": 48370,
+          "sha256": "17b0b619037ac3cf55d8444418851a2a20086f599e107d466dad6e889dd80bcd"
         },
         {
-          "path": "gallery/assets/optimized/39f31b810048f8675fd13fc8-960x540.webp",
+          "path": "gallery/assets/optimized/960bd188c19eb14b3612f771-960x540.webp",
           "width": 960,
           "height": 540,
-          "bytes": 171922,
-          "sha256": "39f31b810048f8675fd13fc8d8236848a826fa3dfb54cd621f21d221582edb99"
+          "bytes": 172780,
+          "sha256": "960bd188c19eb14b3612f771304ebbd9aa8172c0aa8fed3773173e1874b7a135"
         },
         {
-          "path": "gallery/assets/optimized/5b234d18f39fab8cf2ef20da-1600x900.webp",
+          "path": "gallery/assets/optimized/c493753887ed03ac5c3e5666-1600x900.webp",
           "width": 1600,
           "height": 900,
-          "bytes": 380284,
-          "sha256": "5b234d18f39fab8cf2ef20daac4b0339a3d1704b61ba725f726d19fc027e10f4"
+          "bytes": 383708,
+          "sha256": "c493753887ed03ac5c3e5666dc00d2fd63e044aa3bef35906631ea357330c8c4"
         },
         {
-          "path": "gallery/assets/optimized/de4503f0c992885fa2249d4b-2400x1350.webp",
+          "path": "gallery/assets/optimized/755e5f90d21e5f7798dd3ecc-2400x1350.webp",
           "width": 2400,
           "height": 1350,
-          "bytes": 620770,
-          "sha256": "de4503f0c992885fa2249d4b4af1e42667c97050f0bf95e7fbdc79ad37c98603"
+          "bytes": 623758,
+          "sha256": "755e5f90d21e5f7798dd3ecc3c324edd0b09bd8f4249178721d3212f6876f8ae"
         },
         {
-          "path": "gallery/assets/optimized/78ace757f0ad8902e0767397-3000x1688.webp",
-          "width": 3000,
-          "height": 1688,
-          "bytes": 781394,
-          "sha256": "78ace757f0ad8902e0767397505688ac84c0f48e80f8612eb46f616f8e99e463"
+          "path": "gallery/assets/optimized/0ec9beb41552586dcc721892-2560x1440.webp",
+          "width": 2560,
+          "height": 1440,
+          "bytes": 652090,
+          "sha256": "0ec9beb41552586dcc721892420e441233497da45fabdf8609ac993bf9da7cb7"
         }
       ]
     },
@@ -1432,1070 +1432,1070 @@
       ]
     },
     "gallery/assets/the-box/292.jpg": {
-      "sha256": "99f1783ce2f9f4bc9f5dd28538bd93855c05697fc117ac1a82906c4a20e17f72",
-      "bytes": 3985557,
-      "width": 3170,
-      "height": 4227,
+      "sha256": "349d94c65e2903dc789b09891b00fb6e3dc0d8a1a794db90b35bfc4876ccf4ec",
+      "bytes": 1080505,
+      "width": 1920,
+      "height": 2560,
       "variants": [
         {
-          "path": "gallery/assets/optimized/c5cae6d9a8de84347340a24d-360x480.webp",
+          "path": "gallery/assets/optimized/4fd23a0ed7b2acbaf73c6059-360x480.webp",
           "width": 360,
           "height": 480,
-          "bytes": 42102,
-          "sha256": "c5cae6d9a8de84347340a24d48a48f19397643ba0cc176dc8b974025f91b3118"
+          "bytes": 42108,
+          "sha256": "4fd23a0ed7b2acbaf73c60591d7d8277c7e13884fd4acf6125a5f40a650ec03c"
         },
         {
-          "path": "gallery/assets/optimized/c440d9ae3efeaca555a20486-720x960.webp",
+          "path": "gallery/assets/optimized/45fa75062d646ba47486b058-720x960.webp",
           "width": 720,
           "height": 960,
-          "bytes": 157444,
-          "sha256": "c440d9ae3efeaca555a204869ec78d127b6d7717c3a867967bcffaf47fac1d11"
+          "bytes": 156542,
+          "sha256": "45fa75062d646ba47486b0582bf5e4e15384157db6e67b54cb47ec87df727999"
         },
         {
-          "path": "gallery/assets/optimized/0626dbe58d60272382e44527-1200x1600.webp",
+          "path": "gallery/assets/optimized/33439cd2384d82149805b675-1200x1600.webp",
           "width": 1200,
           "height": 1600,
-          "bytes": 427056,
-          "sha256": "0626dbe58d60272382e4452704572c64043e4476ddbb1783a8ca4f23ada02416"
+          "bytes": 432220,
+          "sha256": "33439cd2384d82149805b67539aba4849b1b522a70f210ec38482246dbb50695"
         },
         {
-          "path": "gallery/assets/optimized/1ceb30b0da94d22bbb1f744f-1800x2400.webp",
+          "path": "gallery/assets/optimized/536e1ff3d2e3a73e585205ae-1800x2400.webp",
           "width": 1800,
           "height": 2400,
-          "bytes": 886132,
-          "sha256": "1ceb30b0da94d22bbb1f744fd48ba2dd50795b147172711fe762af23a554481b"
+          "bytes": 887858,
+          "sha256": "536e1ff3d2e3a73e585205aec723ead571ac8d7cbd05bd268464c1265c34487f"
         },
         {
-          "path": "gallery/assets/optimized/e33baa64f5f2cb5c28e8d223-2250x3000.webp",
-          "width": 2250,
-          "height": 3000,
-          "bytes": 1250048,
-          "sha256": "e33baa64f5f2cb5c28e8d223226f7f16e7ceeac6f77360af7ba11af1f8007240"
+          "path": "gallery/assets/optimized/0827746695e831cec93fc113-1920x2560.webp",
+          "width": 1920,
+          "height": 2560,
+          "bytes": 994858,
+          "sha256": "0827746695e831cec93fc113a38516b63c86df6d477cdeda3e407efe6a26224d"
         }
       ]
     },
     "gallery/assets/the-box/293.jpg": {
-      "sha256": "9474f33a98560b974d169b7eb93adf338faf4fd9b394a1b7e40c7be80910cf8a",
-      "bytes": 7498577,
-      "width": 4284,
-      "height": 5712,
+      "sha256": "ed0f5770ba0202d728cc98e06fe9d4f9adf8f2bcefe52c0ef4ce78bd4e57e56a",
+      "bytes": 1165031,
+      "width": 1920,
+      "height": 2560,
       "variants": [
         {
-          "path": "gallery/assets/optimized/206e72b0437a509f918d754b-360x480.webp",
+          "path": "gallery/assets/optimized/0e410fb8afe410a0b15dd7a8-360x480.webp",
           "width": 360,
           "height": 480,
-          "bytes": 43662,
-          "sha256": "206e72b0437a509f918d754b89246089ae94a94563d33827d93973efd47a0bbd"
+          "bytes": 43260,
+          "sha256": "0e410fb8afe410a0b15dd7a8344ee8616029dbace5613300093b7a1e5e7e8bb5"
         },
         {
-          "path": "gallery/assets/optimized/2903157f2a02d80fd4935c10-720x960.webp",
+          "path": "gallery/assets/optimized/56e38145fcafb51606e5bc71-720x960.webp",
           "width": 720,
           "height": 960,
-          "bytes": 156876,
-          "sha256": "2903157f2a02d80fd4935c104484601134d565d35ade13be5028ec7fde4beaaa"
+          "bytes": 158060,
+          "sha256": "56e38145fcafb51606e5bc71a7bc85f6f14eee2b060b6fb43f3d342c6b49ee38"
         },
         {
-          "path": "gallery/assets/optimized/2236804b6d5fc01e3f6a487a-1200x1600.webp",
+          "path": "gallery/assets/optimized/f982dd3f4d02f72994a6a5a3-1200x1600.webp",
           "width": 1200,
           "height": 1600,
-          "bytes": 423758,
-          "sha256": "2236804b6d5fc01e3f6a487a11412169ccccb7baea9e625e091cbf0200316a40"
+          "bytes": 437480,
+          "sha256": "f982dd3f4d02f72994a6a5a31bcf0765637f6b027970fabaef199f432929e69a"
         },
         {
-          "path": "gallery/assets/optimized/e95746bc177bdba3b02a37ad-1800x2400.webp",
+          "path": "gallery/assets/optimized/d41a2b0ce626eab5bce035d8-1800x2400.webp",
           "width": 1800,
           "height": 2400,
-          "bytes": 928326,
-          "sha256": "e95746bc177bdba3b02a37ad7a73ee86a44c50a2bfa8382741970477564d51a1"
+          "bytes": 921858,
+          "sha256": "d41a2b0ce626eab5bce035d8db02629ea4d377eb21f437aa19bed314f10f48ca"
         },
         {
-          "path": "gallery/assets/optimized/af0b982575b90d8a7f6f0ff2-2250x3000.webp",
-          "width": 2250,
-          "height": 3000,
-          "bytes": 1380104,
-          "sha256": "af0b982575b90d8a7f6f0ff2e24b36f4ea945870bcbdfa512d09a60e5b7f3ce2"
+          "path": "gallery/assets/optimized/ca493ad2d65a93395a50d002-1920x2560.webp",
+          "width": 1920,
+          "height": 2560,
+          "bytes": 1045404,
+          "sha256": "ca493ad2d65a93395a50d002f8b8dad6c64ee6117a9882c68f661ef618beaaa3"
         }
       ]
     },
     "gallery/assets/the-box/295.jpg": {
-      "sha256": "d5096eaa13a03a3a4391d1285fc296f8786a22344050244392e7c36eeea0c2cd",
-      "bytes": 5945946,
-      "width": 4284,
-      "height": 5712,
+      "sha256": "6d3b905d4836e0bc88ddb2f87fa4a4b1c39b41d5c3aa67d36638da346f070219",
+      "bytes": 751921,
+      "width": 1920,
+      "height": 2560,
       "variants": [
         {
-          "path": "gallery/assets/optimized/56ab63f3c3211e86bd18efbd-360x480.webp",
+          "path": "gallery/assets/optimized/c363020c16bc7ba77ca50410-360x480.webp",
           "width": 360,
           "height": 480,
-          "bytes": 19740,
-          "sha256": "56ab63f3c3211e86bd18efbdb8d43d83015c28419d288d8eafbf28553be6b210"
+          "bytes": 19866,
+          "sha256": "c363020c16bc7ba77ca50410ab0ce681678dc9dd83bf6d731a4ab5f9b1ba1fe0"
         },
         {
-          "path": "gallery/assets/optimized/bb9c7143af90be6ffc1def57-720x960.webp",
+          "path": "gallery/assets/optimized/c7206cfedd9efc2078fbf5fc-720x960.webp",
           "width": 720,
           "height": 960,
-          "bytes": 61326,
-          "sha256": "bb9c7143af90be6ffc1def57537efdb22dd2a73a29c1914c6da37f97da47e0dc"
+          "bytes": 62390,
+          "sha256": "c7206cfedd9efc2078fbf5fc03a0295f86c86f4a8c5f26e5e4d73f7bc2240aa0"
         },
         {
-          "path": "gallery/assets/optimized/e259ee8454cbf7fb330883bd-1200x1600.webp",
+          "path": "gallery/assets/optimized/3fef6f352f9b8c0de6519078-1200x1600.webp",
           "width": 1200,
           "height": 1600,
-          "bytes": 168668,
-          "sha256": "e259ee8454cbf7fb330883bd5464244480187464cf477b329404944164878430"
+          "bytes": 179542,
+          "sha256": "3fef6f352f9b8c0de651907864b806780f0610d60e344536d7572f2e38ad4695"
         },
         {
-          "path": "gallery/assets/optimized/90cf8be892428cd12ff30a01-1800x2400.webp",
+          "path": "gallery/assets/optimized/74448953684111f490058b24-1800x2400.webp",
           "width": 1800,
           "height": 2400,
-          "bytes": 428626,
-          "sha256": "90cf8be892428cd12ff30a01e608162227915565fed83c0d278d3d1a0e0640eb"
+          "bytes": 416552,
+          "sha256": "74448953684111f490058b240ff7c8d756105aa3c84da2cc929bce5762edda8c"
         },
         {
-          "path": "gallery/assets/optimized/a8f7d60cb3306ae3ee9de362-2250x3000.webp",
-          "width": 2250,
-          "height": 3000,
-          "bytes": 706692,
-          "sha256": "a8f7d60cb3306ae3ee9de36285168cc97251b5426867b2c520b6dbd4ef35888d"
+          "path": "gallery/assets/optimized/4f4dbe365945de19f3d42625-1920x2560.webp",
+          "width": 1920,
+          "height": 2560,
+          "bytes": 497416,
+          "sha256": "4f4dbe365945de19f3d426257e194e457bd3ec9edb294f7f4c397868e97b8de0"
         }
       ]
     },
     "gallery/assets/the-box/296.jpg": {
-      "sha256": "895064266cf8d676fa009df2990635028f0facef7cd1ab5ded8d31aabc008a7b",
-      "bytes": 4611316,
-      "width": 3024,
-      "height": 4032,
+      "sha256": "e8ce4fc30726d16c427d36716c32eb7bcdd407f2116ec2e76525e2942cb4c3ce",
+      "bytes": 1201233,
+      "width": 1920,
+      "height": 2560,
       "variants": [
         {
-          "path": "gallery/assets/optimized/117d969b54f9a14c0f5cca26-360x480.webp",
+          "path": "gallery/assets/optimized/ca347b3ad22954214f34492d-360x480.webp",
           "width": 360,
           "height": 480,
-          "bytes": 38214,
-          "sha256": "117d969b54f9a14c0f5cca2626444706b47dc125d96fe99baf8ebca6c2dad990"
+          "bytes": 38226,
+          "sha256": "ca347b3ad22954214f34492da6125663d3983c7ac6a16f00b7ab3b845b852157"
         },
         {
-          "path": "gallery/assets/optimized/f6a6980dfb7416d1558b886e-720x960.webp",
+          "path": "gallery/assets/optimized/d48cbda9609955c5a8c6f644-720x960.webp",
           "width": 720,
           "height": 960,
-          "bytes": 136716,
-          "sha256": "f6a6980dfb7416d1558b886e2370344ad8c0bbf41961cafdf294082f96dcdf48"
+          "bytes": 138140,
+          "sha256": "d48cbda9609955c5a8c6f64431be117897a693eb00348c0ba79af8eef38a27d7"
         },
         {
-          "path": "gallery/assets/optimized/727f6da69898c97ad89bc732-1200x1600.webp",
+          "path": "gallery/assets/optimized/4da758a61d7c58417bca5615-1200x1600.webp",
           "width": 1200,
           "height": 1600,
-          "bytes": 398268,
-          "sha256": "727f6da69898c97ad89bc732f5b0fc4a1fc731a4b3fafb5b00712a51d43339c2"
+          "bytes": 411576,
+          "sha256": "4da758a61d7c58417bca5615dfe2f1b91c4a7c1a8c493b26e99239f87de7a21e"
         },
         {
-          "path": "gallery/assets/optimized/41674867f68c592a6d06acd0-1800x2400.webp",
+          "path": "gallery/assets/optimized/f4399954c2331cde8925b48f-1800x2400.webp",
           "width": 1800,
           "height": 2400,
-          "bytes": 964210,
-          "sha256": "41674867f68c592a6d06acd0fe27460c1e30420090cc99c24519abcfc95b48b4"
+          "bytes": 940216,
+          "sha256": "f4399954c2331cde8925b48f5ffa1165a9a33a4d717f47a20febcb627fb40e82"
         },
         {
-          "path": "gallery/assets/optimized/6eaad378650bae3990bf6d23-2250x3000.webp",
-          "width": 2250,
-          "height": 3000,
-          "bytes": 1461132,
-          "sha256": "6eaad378650bae3990bf6d2388d2369180d8ef6f0b050ab9bb0b171f04bf36c8"
+          "path": "gallery/assets/optimized/b5850280ac9d786a2f5d6b32-1920x2560.webp",
+          "width": 1920,
+          "height": 2560,
+          "bytes": 1075934,
+          "sha256": "b5850280ac9d786a2f5d6b3286cc6a7af2fd7664e7c9ea706a4072514532f1ce"
         }
       ]
     },
     "gallery/assets/the-box/297.jpg": {
-      "sha256": "fdcdb69a8165ccc5e5c26001bfa8e28d075b2e9c01bc6fa2eb871988ae6ccaaf",
-      "bytes": 4350823,
-      "width": 4032,
-      "height": 3024,
+      "sha256": "a0fb3c401f4c2b54d7d2e27afc3cc6e165224bd35a85df19352323a0fb559878",
+      "bytes": 1223178,
+      "width": 2560,
+      "height": 1920,
       "variants": [
         {
-          "path": "gallery/assets/optimized/3ce7980d4b9342fe918df81e-480x360.webp",
+          "path": "gallery/assets/optimized/29e706361c6cb27e63137e61-480x360.webp",
           "width": 480,
           "height": 360,
-          "bytes": 46744,
-          "sha256": "3ce7980d4b9342fe918df81e8e819ee5494ae439be94f89fe10cc7bbc64dad23"
+          "bytes": 46992,
+          "sha256": "29e706361c6cb27e63137e614015d411f6adaa53f3928e62b41a4f3c624b5348"
         },
         {
-          "path": "gallery/assets/optimized/3c20c5d3e109b7bbdd104044-960x720.webp",
+          "path": "gallery/assets/optimized/83ea526dc10e30f23bd16bb1-960x720.webp",
           "width": 960,
           "height": 720,
-          "bytes": 159284,
-          "sha256": "3c20c5d3e109b7bbdd1040448ce19a2705bbea1576d253366306674a003e7b4e"
+          "bytes": 160100,
+          "sha256": "83ea526dc10e30f23bd16bb1cea83750d998ad460c000771256e53dc91a1826c"
         },
         {
-          "path": "gallery/assets/optimized/0e117e99ee4ad0bb4b1280d3-1600x1200.webp",
+          "path": "gallery/assets/optimized/b3d1e3b2c560592cd0c7b971-1600x1200.webp",
           "width": 1600,
           "height": 1200,
-          "bytes": 409064,
-          "sha256": "0e117e99ee4ad0bb4b1280d332963f9741356fdce1e3dd25f1647e9115006c09"
+          "bytes": 420590,
+          "sha256": "b3d1e3b2c560592cd0c7b971fa04bf84d139ab1f3d7bf77fa346b0e5829c24cc"
         },
         {
-          "path": "gallery/assets/optimized/774fb11c1dfc110c9578e2a6-2400x1800.webp",
+          "path": "gallery/assets/optimized/23b6af64995f82bf2d6d9a25-2400x1800.webp",
           "width": 2400,
           "height": 1800,
-          "bytes": 833206,
-          "sha256": "774fb11c1dfc110c9578e2a6ac62df161594f834b5e2d8739a0550c30e776c79"
+          "bytes": 825496,
+          "sha256": "23b6af64995f82bf2d6d9a25d7563501a359491a39a28f9432f7fe2d2d996e52"
         },
         {
-          "path": "gallery/assets/optimized/74c651cb4590211810a02379-3000x2250.webp",
-          "width": 3000,
-          "height": 2250,
-          "bytes": 1216678,
-          "sha256": "74c651cb4590211810a02379a32049fb4f239d2cf81a7916d82469a9eff69460"
+          "path": "gallery/assets/optimized/05253c1105323eba4ebbcd5f-2560x1920.webp",
+          "width": 2560,
+          "height": 1920,
+          "bytes": 949392,
+          "sha256": "05253c1105323eba4ebbcd5f535ead2f210fa9d4d69e37b309b0cbe08ebeecf4"
         }
       ]
     },
     "gallery/assets/the-box/298.jpg": {
-      "sha256": "b3ba6c4c0da4cd6bc2f834ba138c825021e264d94474d0217a2b4366ca2d0b25",
-      "bytes": 8277746,
-      "width": 4535,
-      "height": 3118,
+      "sha256": "8507a2e0fc80901401151d0cf137e50d2da3aaf6a63cd95628f538ac5eb4dee8",
+      "bytes": 1652414,
+      "width": 2560,
+      "height": 1760,
       "variants": [
         {
-          "path": "gallery/assets/optimized/520944f4c1201fdd8a56af29-480x330.webp",
+          "path": "gallery/assets/optimized/b4fb396a98053db116a3aaaa-480x330.webp",
           "width": 480,
           "height": 330,
-          "bytes": 18740,
-          "sha256": "520944f4c1201fdd8a56af29e9265e4cc97afe72e2493c614af56976400b3c75"
+          "bytes": 18112,
+          "sha256": "b4fb396a98053db116a3aaaa8bd9e0c1605589917ad37293d14327ce32f65a63"
         },
         {
-          "path": "gallery/assets/optimized/f54b31dfe98ad91bd54b9d61-960x660.webp",
+          "path": "gallery/assets/optimized/2f0c1e8567d2c8b08c76e511-960x660.webp",
           "width": 960,
           "height": 660,
-          "bytes": 85552,
-          "sha256": "f54b31dfe98ad91bd54b9d61f044102cfcac4bbad766f37dd7953352fd5ac35e"
+          "bytes": 88376,
+          "sha256": "2f0c1e8567d2c8b08c76e511990e0fa1b2aace18f39a71613adba0d64d113a54"
         },
         {
-          "path": "gallery/assets/optimized/3a99396378da20c98c796163-1600x1100.webp",
+          "path": "gallery/assets/optimized/515dc7ef332fc4de0ad9ee37-1600x1100.webp",
           "width": 1600,
           "height": 1100,
-          "bytes": 355244,
-          "sha256": "3a99396378da20c98c796163ac9428e1bab639ffa0800d289e984afc1c5203c1"
+          "bytes": 377020,
+          "sha256": "515dc7ef332fc4de0ad9ee37c561b1f2f324dcee70b1f4a75f97542d3a1f060a"
         },
         {
-          "path": "gallery/assets/optimized/dcee619ab7f2711934648302-2400x1650.webp",
+          "path": "gallery/assets/optimized/84bad2835cb81f087e415fb3-2400x1650.webp",
           "width": 2400,
           "height": 1650,
-          "bytes": 1033790,
-          "sha256": "dcee619ab7f27119346483023aee6ab945795df92a6d23f14c6e89279455d420"
+          "bytes": 984436,
+          "sha256": "84bad2835cb81f087e415fb33fe82777990995084fd81c8261dbaf2e32d5917f"
         },
         {
-          "path": "gallery/assets/optimized/8c624ea1015c546a2c2ad307-3000x2063.webp",
-          "width": 3000,
-          "height": 2063,
-          "bytes": 1914246,
-          "sha256": "8c624ea1015c546a2c2ad307d1a3ef084c5b5972b273291c6e5566399ef4d97d"
+          "path": "gallery/assets/optimized/7bee21fbc3094ce106ad514a-2560x1760.webp",
+          "width": 2560,
+          "height": 1760,
+          "bytes": 1186428,
+          "sha256": "7bee21fbc3094ce106ad514a99ab1860ab5d55fa2ae33574475e9c4a58236a7a"
         }
       ]
     },
     "gallery/assets/the-box/299.jpg": {
-      "sha256": "8201110805eed9942dbaa61d87d3ba4c90a6376ad5578769878c655b5a9fc1cc",
-      "bytes": 6392301,
-      "width": 6000,
-      "height": 4000,
+      "sha256": "cc386dfd76e49acf16cb8593a2b3e005ad2b5e331fc215d7950eccbc539269a2",
+      "bytes": 2478672,
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
-          "path": "gallery/assets/optimized/2fa05f63996c06c67df6e135-480x320.webp",
+          "path": "gallery/assets/optimized/306db5c3983d9c446345fd03-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 87902,
-          "sha256": "2fa05f63996c06c67df6e1352ae0c7bcc9895f8f6b14b404a8f4b61d3b0d5c21"
+          "bytes": 87772,
+          "sha256": "306db5c3983d9c446345fd03d050fd62dc95abe71a5e1b27d0f50d6a732a3653"
         },
         {
-          "path": "gallery/assets/optimized/cbf2ad80832370aba1c7e5ba-960x640.webp",
+          "path": "gallery/assets/optimized/7ca9745ad023cb1f394cea6e-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 346918,
-          "sha256": "cbf2ad80832370aba1c7e5baa9f42bb6519371faaab2bb89085fb0197c228610"
+          "bytes": 347740,
+          "sha256": "7ca9745ad023cb1f394cea6e0aba8628f1d62141ef02328a842ed119cc5c01aa"
         },
         {
-          "path": "gallery/assets/optimized/bff6538327ab6e6dd5841ffa-1600x1067.webp",
+          "path": "gallery/assets/optimized/7584046108ae46bd80807ca2-1600x1067.webp",
           "width": 1600,
           "height": 1067,
-          "bytes": 973190,
-          "sha256": "bff6538327ab6e6dd5841ffa244614e629ad0d4e7cd5750d58ab57cd7e3184e2"
+          "bytes": 973930,
+          "sha256": "7584046108ae46bd80807ca24d078081a4bd40337828cc330ad658eca289327f"
         },
         {
-          "path": "gallery/assets/optimized/36ac2de9f1b6ca10c8aa3a04-2400x1600.webp",
+          "path": "gallery/assets/optimized/3fee9c0493aa5db2b6f0ec5c-2400x1600.webp",
           "width": 2400,
           "height": 1600,
-          "bytes": 2086466,
-          "sha256": "36ac2de9f1b6ca10c8aa3a04184924c4e80d8947545564d05e5fd4b3bab009ca"
+          "bytes": 2067106,
+          "sha256": "3fee9c0493aa5db2b6f0ec5c71b7f0a88ebc6c6710fb6203a6496b3b75229528"
         },
         {
-          "path": "gallery/assets/optimized/e142ac14002e50e937ed992b-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 3155124,
-          "sha256": "e142ac14002e50e937ed992bf1e21f30d1531cb72705ff173a14a975629f2630"
+          "path": "gallery/assets/optimized/a9510d42ba970fac18357b5f-2560x1707.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 2387928,
+          "sha256": "a9510d42ba970fac18357b5ffb75c0c97b5c40243db432e4ac303617cb1e1eb9"
         }
       ]
     },
     "gallery/assets/the-box/300.jpg": {
-      "sha256": "d7e06dc760cd1a14d6c9df3f00fe733ac8b30deff21c1571979c5985694dc5da",
-      "bytes": 7225926,
-      "width": 4800,
-      "height": 3200,
+      "sha256": "7e94a3ba0b218b9fb0278fac944a0ee6709fd292467bdbc0e5d468385074ae08",
+      "bytes": 958431,
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
-          "path": "gallery/assets/optimized/6f5677e902c54c6ca839f7ae-480x320.webp",
+          "path": "gallery/assets/optimized/a29aa3c2e89139e76fae1c09-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 40204,
-          "sha256": "6f5677e902c54c6ca839f7aebb3e91bb85fde2e8b7c9fdbbe526c30b5f4c5bbd"
+          "bytes": 40082,
+          "sha256": "a29aa3c2e89139e76fae1c09206b9e30f6d08b3a61d7859bb598ab8922496a42"
         },
         {
-          "path": "gallery/assets/optimized/94a43845e4eada62c29d171c-960x640.webp",
+          "path": "gallery/assets/optimized/38785f2cb4add06caf4ffa17-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 132260,
-          "sha256": "94a43845e4eada62c29d171cee7da57c147bfd6ca08b8427cf0f33bf6f032649"
+          "bytes": 133166,
+          "sha256": "38785f2cb4add06caf4ffa1795730f9d0ada95894fcdf1eafcfa1789b2fadd9a"
         },
         {
-          "path": "gallery/assets/optimized/ab0f80682dcce3307abfd157-1600x1067.webp",
+          "path": "gallery/assets/optimized/4ec0079fe4705a8ecb2fcb43-1600x1067.webp",
           "width": 1600,
           "height": 1067,
-          "bytes": 326380,
-          "sha256": "ab0f80682dcce3307abfd15799f224e0f06eb321901189567ded039ae53fd6a3"
+          "bytes": 332258,
+          "sha256": "4ec0079fe4705a8ecb2fcb439af1454954434227a6ebaf396cedcb9514ab7ef3"
         },
         {
-          "path": "gallery/assets/optimized/e4cc267a5bfc96f8695ebf6d-2400x1600.webp",
+          "path": "gallery/assets/optimized/adafded79909c07fb9159093-2400x1600.webp",
           "width": 2400,
           "height": 1600,
-          "bytes": 629132,
-          "sha256": "e4cc267a5bfc96f8695ebf6d9047c9742a5d495d9568f4428323348325fb9038"
+          "bytes": 636796,
+          "sha256": "adafded79909c07fb9159093bb0b80b3b36a69a6947b2c0dd51090b83b3d0d7a"
         },
         {
-          "path": "gallery/assets/optimized/0abd0cdc80b92bf6f439d2fa-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 873336,
-          "sha256": "0abd0cdc80b92bf6f439d2fa50df7f961ca8096765b270fcde5a8ea6c6be9a4f"
+          "path": "gallery/assets/optimized/98eb6e0009a6fa3d3e2f1998-2560x1707.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 720280,
+          "sha256": "98eb6e0009a6fa3d3e2f1998d28c8ab4653da794b4d8816b0a89aa229f202116"
         }
       ]
     },
     "gallery/assets/the-box/301.jpg": {
-      "sha256": "4c5e0b60c299a07f56318cade6389d3fa054bf669375e0425b19ee03a7c0978a",
-      "bytes": 19586751,
-      "width": 6192,
-      "height": 4128,
+      "sha256": "ea0feb34c2ed2c92b391e1c22845b3d9e3e6e0184baee6d9d9c23862b373d14e",
+      "bytes": 732478,
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
-          "path": "gallery/assets/optimized/8d9a1c2c37104dc8715915c5-480x320.webp",
+          "path": "gallery/assets/optimized/55831d98bb29297681c3fd3c-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 15000,
-          "sha256": "8d9a1c2c37104dc8715915c59d405590bc2085f02da90a070711aca0d9693751"
+          "bytes": 15206,
+          "sha256": "55831d98bb29297681c3fd3c0f8947f660a622289b1efcc2eca071a2f2e10fe3"
         },
         {
-          "path": "gallery/assets/optimized/f682cbc5661bd78cf500e62f-960x640.webp",
+          "path": "gallery/assets/optimized/0f629d7f5ac174b5b9284338-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 48376,
-          "sha256": "f682cbc5661bd78cf500e62feaf043ef267e6a17f2e51151eb16f5914d197817"
+          "bytes": 50518,
+          "sha256": "0f629d7f5ac174b5b9284338ff6f9636e67b6bbc2746fff177ad8d19e3974891"
         },
         {
-          "path": "gallery/assets/optimized/6eaf6d685d073bd560eecc61-1600x1067.webp",
+          "path": "gallery/assets/optimized/5c7c617ae93ea1e1d6177e45-1600x1067.webp",
           "width": 1600,
           "height": 1067,
-          "bytes": 138944,
-          "sha256": "6eaf6d685d073bd560eecc61aafa086e164c03c5482a28bbce4742e1eeba9ea8"
+          "bytes": 154468,
+          "sha256": "5c7c617ae93ea1e1d6177e4532a8a29315b91e822b208a8fd066a754ce496ed9"
         },
         {
-          "path": "gallery/assets/optimized/c74a0b291b2639851b0ebcdd-2400x1600.webp",
+          "path": "gallery/assets/optimized/df9858d66779137189c5d162-2400x1600.webp",
           "width": 2400,
           "height": 1600,
-          "bytes": 379026,
-          "sha256": "c74a0b291b2639851b0ebcdd16398b1bd96e92f5b32172b346ef127753244558"
+          "bytes": 361808,
+          "sha256": "df9858d66779137189c5d1623132bebf29a276370e5a01521caec931b05dced0"
         },
         {
-          "path": "gallery/assets/optimized/dd96328e8266b03d5c468c18-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 704422,
-          "sha256": "dd96328e8266b03d5c468c18375c532625e00c2a016f1422b9e440d0511fbf68"
+          "path": "gallery/assets/optimized/65b9641c8522586b66add3c6-2560x1707.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 448428,
+          "sha256": "65b9641c8522586b66add3c6bed5575c083842eaa270dab5a9e52ce8e039af38"
         }
       ]
     },
     "gallery/assets/the-box/302.jpg": {
-      "sha256": "1cdd4f04ab58dbe270ec4f5274c86850db3e90e44b4500306d9303f93b55327d",
-      "bytes": 3256568,
-      "width": 5425,
-      "height": 3616,
+      "sha256": "d8331909f714ac5e322fe5fa4947cc3c66f83d2808a35d60a89af21b04ee542e",
+      "bytes": 654473,
+      "width": 2560,
+      "height": 1706,
       "variants": [
         {
-          "path": "gallery/assets/optimized/d14d3a38ceebebfbf2ffe706-480x320.webp",
+          "path": "gallery/assets/optimized/dfd17142edfee60df26e885e-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 27898,
-          "sha256": "d14d3a38ceebebfbf2ffe70693a176622b12480592f39b618b070b8b871d9722"
+          "bytes": 27968,
+          "sha256": "dfd17142edfee60df26e885e6f6cb775221be869ba22c2ec7d318dc1265de3a5"
         },
         {
-          "path": "gallery/assets/optimized/a6f307dcf2c98bc475688cf4-960x640.webp",
+          "path": "gallery/assets/optimized/427a94780aca883ed4f34425-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 87018,
-          "sha256": "a6f307dcf2c98bc475688cf4758c975feb5e48a6ec9d2ffcddeba790677d2050"
+          "bytes": 87860,
+          "sha256": "427a94780aca883ed4f34425ff431f6a6ad02cacbf6f05300ad215cf9293d313"
         },
         {
-          "path": "gallery/assets/optimized/a4122debcdcb942084d262b8-1600x1066.webp",
+          "path": "gallery/assets/optimized/83915fc2db833a5e5d3cc7f7-1600x1066.webp",
           "width": 1600,
           "height": 1066,
-          "bytes": 192720,
-          "sha256": "a4122debcdcb942084d262b87e41044d771f8e14d32377b514ea1ae659bc5343"
+          "bytes": 198172,
+          "sha256": "83915fc2db833a5e5d3cc7f73fa88ca291ec4dcb1c264d84b55d32240d3812e4"
         },
         {
-          "path": "gallery/assets/optimized/a5662801657b75914a19c3c5-2400x1600.webp",
+          "path": "gallery/assets/optimized/342d66c24f48e382c6c0a4f4-2400x1599.webp",
           "width": 2400,
-          "height": 1600,
-          "bytes": 379740,
-          "sha256": "a5662801657b75914a19c3c5bf8ba8e985de5f9809942b273705ec31e4f8d153"
+          "height": 1599,
+          "bytes": 382656,
+          "sha256": "342d66c24f48e382c6c0a4f49555ae109da2e18addd712819c0ef2ee235d3f6e"
         },
         {
-          "path": "gallery/assets/optimized/fe9bc95c3f4eba1628ddf44d-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 546056,
-          "sha256": "fe9bc95c3f4eba1628ddf44d1ecfed37bfad8bcbd749e379a68a3f8782c5f6db"
+          "path": "gallery/assets/optimized/a00501f1a9de8d2351633903-2560x1706.webp",
+          "width": 2560,
+          "height": 1706,
+          "bytes": 437168,
+          "sha256": "a00501f1a9de8d23516339036c4db02c14f522e6939174ec133ae25a4ea70625"
         }
       ]
     },
     "gallery/assets/the-box/303.jpg": {
-      "sha256": "35b75f056b25c90f2286d34474f711ea04f12b469c1dde9c72fe38f056785b00",
-      "bytes": 7240207,
-      "width": 5948,
-      "height": 3965,
+      "sha256": "25f3feec8758c1ecf7b1175d8e3a2b33e149ebf5a0901e4a1dff30feaba4b801",
+      "bytes": 1144027,
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
-          "path": "gallery/assets/optimized/9b50cfd0c66fe33fb67ce3ce-480x320.webp",
+          "path": "gallery/assets/optimized/bf9575fbf4f07a5f0217311a-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 47806,
-          "sha256": "9b50cfd0c66fe33fb67ce3ce922ba7a3aba56291d48cc9a77ae495b3faff90ce"
+          "bytes": 47944,
+          "sha256": "bf9575fbf4f07a5f0217311ada295f7c1a36a9191f8d62d45d059d3f7e3c7c1d"
         },
         {
-          "path": "gallery/assets/optimized/9c79c1444e1df7a766d4786b-960x640.webp",
+          "path": "gallery/assets/optimized/539c5f6d5ee6a14339fc597f-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 174112,
-          "sha256": "9c79c1444e1df7a766d4786b4f2d28d8fee6c4eb44f4b5035af754e2e47c9793"
+          "bytes": 175042,
+          "sha256": "539c5f6d5ee6a14339fc597f54a554fd20f87fede2d8a58937dc7e73f903ef28"
         },
         {
-          "path": "gallery/assets/optimized/c0d03287fe314ad783eb19c5-1600x1067.webp",
+          "path": "gallery/assets/optimized/bf6b856e2e9af82e7328ad3e-1600x1067.webp",
           "width": 1600,
           "height": 1067,
-          "bytes": 444740,
-          "sha256": "c0d03287fe314ad783eb19c510ff4a8515a919055d137e6bb004ca21a42ab365"
+          "bytes": 454262,
+          "sha256": "bf6b856e2e9af82e7328ad3e712f4a226a417da540722526eed8fe6fcf3c1046"
         },
         {
-          "path": "gallery/assets/optimized/bd1fa4366d45ba28fed96ae2-2400x1600.webp",
+          "path": "gallery/assets/optimized/6ee2e42c7a3308b27c3d71e0-2400x1600.webp",
           "width": 2400,
           "height": 1600,
-          "bytes": 913458,
-          "sha256": "bd1fa4366d45ba28fed96ae2db9766b7033b093726379471d437c4945d566fea"
+          "bytes": 914190,
+          "sha256": "6ee2e42c7a3308b27c3d71e0f4c22fa4a4bac75b7ab90752114e616ba49c85da"
         },
         {
-          "path": "gallery/assets/optimized/74661c25a72757da63b0cef3-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 1344000,
-          "sha256": "74661c25a72757da63b0cef37b4647910741fda91f4fb2c24f73d919ae805c63"
+          "path": "gallery/assets/optimized/512417371b4a86aabce727fe-2560x1707.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 1039726,
+          "sha256": "512417371b4a86aabce727fe660ca37f350673342d15973ba74c6bc66437b934"
         }
       ]
     },
     "gallery/assets/the-box/304.jpg": {
-      "sha256": "ba45ed48a2f92058b103de65324711d479b37db0b4a4e58d9830c36d78fdcc2b",
-      "bytes": 9039893,
-      "width": 6000,
-      "height": 4000,
+      "sha256": "e41e780862964bee0d3e190223c9942c88c7bef7a0f26d123acce245d6d02b01",
+      "bytes": 1358502,
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
-          "path": "gallery/assets/optimized/857b01c2174a835aa51925c0-480x320.webp",
+          "path": "gallery/assets/optimized/2ae6938a005d43aa1a091319-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 54018,
-          "sha256": "857b01c2174a835aa51925c08a2552ca94783189ad6a9a120f86fde786ad968d"
+          "bytes": 54112,
+          "sha256": "2ae6938a005d43aa1a091319025095f210c3046b9642ff0dd1ea9729f70ca8bc"
         },
         {
-          "path": "gallery/assets/optimized/09a05ce6c5ae43ed1bb99310-960x640.webp",
+          "path": "gallery/assets/optimized/8ebfed528a219e712f7da1d8-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 187380,
-          "sha256": "09a05ce6c5ae43ed1bb99310725cd896fb73c94249badb78a02adf6e9bf47572"
+          "bytes": 188838,
+          "sha256": "8ebfed528a219e712f7da1d8aecd49cfed39b2ab0fd3c30da134201257e15a8f"
         },
         {
-          "path": "gallery/assets/optimized/5ae9cd8b6282e8f0792213ff-1600x1067.webp",
+          "path": "gallery/assets/optimized/38c64ce1097d8a24de1827e1-1600x1067.webp",
           "width": 1600,
           "height": 1067,
-          "bytes": 480686,
-          "sha256": "5ae9cd8b6282e8f0792213ff0183e7500dec768b60e6de6b88f7ed2639e6d966"
+          "bytes": 487554,
+          "sha256": "38c64ce1097d8a24de1827e1b450b3edf571d8e6942cb8f57272bcd75d72d6cc"
         },
         {
-          "path": "gallery/assets/optimized/0b95be2bbd1fad4db529708c-2400x1600.webp",
+          "path": "gallery/assets/optimized/a1ef677863ffe95d3bcdb7d5-2400x1600.webp",
           "width": 2400,
           "height": 1600,
-          "bytes": 991770,
-          "sha256": "0b95be2bbd1fad4db529708c354dfa867fcab315bd35128f4b3c766472b35d0d"
+          "bytes": 988352,
+          "sha256": "a1ef677863ffe95d3bcdb7d5d9cf7dbb3ac701f006c422af99bf998d06c74800"
         },
         {
-          "path": "gallery/assets/optimized/ad8566dcf8ddc3b6e37ad613-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 1458802,
-          "sha256": "ad8566dcf8ddc3b6e37ad613e4e04ae099e10d18560659d8d4f3faf52318b81b"
+          "path": "gallery/assets/optimized/0daf7e41674582cf3460054a-2560x1707.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 1143880,
+          "sha256": "0daf7e41674582cf3460054aca2c29632f9a3d8d1f2e68059c9248be92607a20"
         }
       ]
     },
     "gallery/assets/the-box/305.jpg": {
-      "sha256": "37e446574866e9a455ec025201a8047e2e2c47dd67bfd214e357cd4ab5254543",
-      "bytes": 4222879,
-      "width": 5868,
-      "height": 3912,
+      "sha256": "746fc1fe72c715e2fd3ba166918d8b6e7667081a46321bd7f8d75a8c1ff1f8e9",
+      "bytes": 871238,
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
-          "path": "gallery/assets/optimized/faf5bcfd037868d273650239-480x320.webp",
+          "path": "gallery/assets/optimized/0b2d4cbcf17f18b93683a25d-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 35738,
-          "sha256": "faf5bcfd037868d273650239e7a3c2e001299d9d71bb2943293b78a0096ff47b"
+          "bytes": 35590,
+          "sha256": "0b2d4cbcf17f18b93683a25d1d68f696fa194f53a18dd04ce49dcf79d5a6ee12"
         },
         {
-          "path": "gallery/assets/optimized/4416fe4c39166f2eb592a7bd-960x640.webp",
+          "path": "gallery/assets/optimized/9b57ea8fff87b9a5dd2ddc82-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 120304,
-          "sha256": "4416fe4c39166f2eb592a7bde5a92244fe17f2fce670343925926d4f28578eb2"
+          "bytes": 121434,
+          "sha256": "9b57ea8fff87b9a5dd2ddc8228fc10fc3670156612d3a50f69d3cbe5f8a36e5b"
         },
         {
-          "path": "gallery/assets/optimized/3bc6d5621e111df2c54e6162-1600x1067.webp",
+          "path": "gallery/assets/optimized/0de8f50baec48edbbe7b9fab-1600x1067.webp",
           "width": 1600,
           "height": 1067,
-          "bytes": 273904,
-          "sha256": "3bc6d5621e111df2c54e61628f6305c5d1717e95868d53d4faa75aa688afc0c8"
+          "bytes": 279132,
+          "sha256": "0de8f50baec48edbbe7b9fab655b07c958edded524679c28416b15104e84bf5d"
         },
         {
-          "path": "gallery/assets/optimized/82fb71e35126bf243cec6025-2400x1600.webp",
+          "path": "gallery/assets/optimized/384fbd9609f946a68b879357-2400x1600.webp",
           "width": 2400,
           "height": 1600,
-          "bytes": 503918,
-          "sha256": "82fb71e35126bf243cec60253862901dd93af3d4fa6ca4e6e961ad03798e25cf"
+          "bytes": 508662,
+          "sha256": "384fbd9609f946a68b879357b2579e19d279bb76d5710f7cc26c8d7abe144c76"
         },
         {
-          "path": "gallery/assets/optimized/88d485fad025b1c44380f134-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 704074,
-          "sha256": "88d485fad025b1c44380f134d143e7bef184e79013d2b3ee620d0bf16873071f"
+          "path": "gallery/assets/optimized/503a4659312c28a850d22386-2560x1707.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 591360,
+          "sha256": "503a4659312c28a850d22386f57c70696314630a423ccf75159a403572b7f07a"
         }
       ]
     },
     "gallery/assets/the-box/306.jpg": {
-      "sha256": "209dfb220ba25d25f2c00ab9f6af82d18e7c519fa4ef0f64ebdede36342d36ef",
-      "bytes": 2289661,
-      "width": 2675,
-      "height": 3566,
+      "sha256": "09d8d092cef693d3d1b6e74012cac153590d737f50aa7e097a1f0f40ed98891c",
+      "bytes": 920063,
+      "width": 1920,
+      "height": 2560,
       "variants": [
         {
-          "path": "gallery/assets/optimized/f2bc4cdcfdec66ee739df65f-360x480.webp",
+          "path": "gallery/assets/optimized/a5445772fa9b4113576c38fb-360x480.webp",
           "width": 360,
           "height": 480,
-          "bytes": 31758,
-          "sha256": "f2bc4cdcfdec66ee739df65f1ec6a275eeb206bb4aa3f8d94537c10e99372033"
+          "bytes": 30828,
+          "sha256": "a5445772fa9b4113576c38fbc9b07e048a1a80e1efec762f0a1cfeec1fb727e6"
         },
         {
-          "path": "gallery/assets/optimized/bd4f711e07c498682d75c1f3-720x960.webp",
+          "path": "gallery/assets/optimized/145bfed420bb934266fbf72d-720x960.webp",
           "width": 720,
           "height": 960,
-          "bytes": 116280,
-          "sha256": "bd4f711e07c498682d75c1f3381ed1fa73bd46bdf522ab89c3f7c59adfe96945"
+          "bytes": 117902,
+          "sha256": "145bfed420bb934266fbf72dcaea3fa5756735fe0c2a2c19a4da82acaa68613d"
         },
         {
-          "path": "gallery/assets/optimized/5745753ed040bcf5a1b0c97f-1200x1600.webp",
+          "path": "gallery/assets/optimized/e43c729e63be3f08e45dfe74-1200x1600.webp",
           "width": 1200,
           "height": 1600,
-          "bytes": 303066,
-          "sha256": "5745753ed040bcf5a1b0c97fff0d2c5deff94282b0a3a8f9f60268c5c720f410"
+          "bytes": 312174,
+          "sha256": "e43c729e63be3f08e45dfe7482feeaac5281f3f8c80d6e8ee0457804e8b1a4b8"
         },
         {
-          "path": "gallery/assets/optimized/64917e65b2763fc87ffa818f-1800x2400.webp",
+          "path": "gallery/assets/optimized/c732722ab5cbc82cbd087fd1-1800x2400.webp",
           "width": 1800,
           "height": 2400,
-          "bytes": 585388,
-          "sha256": "64917e65b2763fc87ffa818f8fa01daf792fe86d8205ea81b30e0254db245b74"
+          "bytes": 596404,
+          "sha256": "c732722ab5cbc82cbd087fd16a81a6ff63d62f48f04b26de5957677de34099e4"
         },
         {
-          "path": "gallery/assets/optimized/25c303cf389416156942b8d4-2250x3000.webp",
-          "width": 2250,
-          "height": 3000,
-          "bytes": 801326,
-          "sha256": "25c303cf389416156942b8d4614cd0e1ab75af0d03999fcb1aedb7c13810fa04"
+          "path": "gallery/assets/optimized/6df00f8452461d6fc44a0fd0-1920x2560.webp",
+          "width": 1920,
+          "height": 2560,
+          "bytes": 669866,
+          "sha256": "6df00f8452461d6fc44a0fd072bc06a07215a4a2a59824df421040fc09847514"
         }
       ]
     },
     "gallery/assets/the-box/307.jpg": {
-      "sha256": "cd1ce9eddd616206d0f42e6dccde8430df289c3663d5df38da749208028f3264",
-      "bytes": 1754231,
-      "width": 4032,
-      "height": 3024,
+      "sha256": "64a51d23e1c0cf9eeda821a882f7454ed999a4186da4a1e434e0dc51e074b140",
+      "bytes": 495758,
+      "width": 2560,
+      "height": 1920,
       "variants": [
         {
-          "path": "gallery/assets/optimized/d9a870c739ba431b626780f0-480x360.webp",
+          "path": "gallery/assets/optimized/16c2831ab706ee5edff822c4-480x360.webp",
           "width": 480,
           "height": 360,
-          "bytes": 15022,
-          "sha256": "d9a870c739ba431b626780f0906e45601c964438d526997f98e3234839528a6f"
+          "bytes": 15098,
+          "sha256": "16c2831ab706ee5edff822c4f56a90ddc005137fbc24fe199f9f2519f88b385b"
         },
         {
-          "path": "gallery/assets/optimized/29f42fd545d943d70064d8db-960x720.webp",
+          "path": "gallery/assets/optimized/dbdaa18dc86f19efc220a76a-960x720.webp",
           "width": 960,
           "height": 720,
-          "bytes": 39728,
-          "sha256": "29f42fd545d943d70064d8db35459c374db2b51185fd0933a0f7388fa2a97aef"
+          "bytes": 40188,
+          "sha256": "dbdaa18dc86f19efc220a76ae66e7a030833ba5032df0cbb2a2898dd864d8da3"
         },
         {
-          "path": "gallery/assets/optimized/8670b53d5b644b38b59f3ccf-1600x1200.webp",
+          "path": "gallery/assets/optimized/852f1aa8e584b460d002cbcb-1600x1200.webp",
           "width": 1600,
           "height": 1200,
-          "bytes": 99016,
-          "sha256": "8670b53d5b644b38b59f3ccf14434adf96a8aa17cd3d15b6163ed14987988fca"
+          "bytes": 105822,
+          "sha256": "852f1aa8e584b460d002cbcbd76537b604745ee792052c0bab8ea6f500a9d1bb"
         },
         {
-          "path": "gallery/assets/optimized/ec1027bbfd986aeffe1bcc27-2400x1800.webp",
+          "path": "gallery/assets/optimized/81706c89204b57184ffb98f5-2400x1800.webp",
           "width": 2400,
           "height": 1800,
-          "bytes": 223050,
-          "sha256": "ec1027bbfd986aeffe1bcc2714d040272fb3139d9f21a24c5efef6f4436e8274"
+          "bytes": 227454,
+          "sha256": "81706c89204b57184ffb98f57229813f0ccd052df5ee65439254b386af3782e1"
         },
         {
-          "path": "gallery/assets/optimized/4b393b67522a2f9824d3ab30-3000x2250.webp",
-          "width": 3000,
-          "height": 2250,
-          "bytes": 332194,
-          "sha256": "4b393b67522a2f9824d3ab305d969fabbf4d03dd336db2649abf4d8da4efa852"
+          "path": "gallery/assets/optimized/214c71ed7e1eaf9582465bb1-2560x1920.webp",
+          "width": 2560,
+          "height": 1920,
+          "bytes": 267014,
+          "sha256": "214c71ed7e1eaf9582465bb1517c7427d28deaf2516dc8fe05a977b3d229f594"
         }
       ]
     },
     "gallery/assets/the-box/308.jpg": {
-      "sha256": "eb87ade3daddba9d9ea29eaa50f209d6d8ee43b4c7f790ce606d6e9d5c96bf6f",
-      "bytes": 2411285,
-      "width": 5302,
-      "height": 3535,
+      "sha256": "57cd3f85741f9b50c8039b0f7cb1234ab2f8c672d74aec69555a6941b80f7109",
+      "bytes": 402671,
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
-          "path": "gallery/assets/optimized/e300d975c1ee50607daacf22-480x320.webp",
+          "path": "gallery/assets/optimized/b4bb258b59f0e5845c0fdb88-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 9366,
-          "sha256": "e300d975c1ee50607daacf223c051749f47846cf2b610ff73519753e9f526e74"
+          "bytes": 9550,
+          "sha256": "b4bb258b59f0e5845c0fdb882f1921297ba9fcdbf5cd41ef530acd0e90fc8e16"
         },
         {
-          "path": "gallery/assets/optimized/2865fdfa97086cae2084b7b7-960x640.webp",
+          "path": "gallery/assets/optimized/af2cee4286fba441dda86556-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 27466,
-          "sha256": "2865fdfa97086cae2084b7b7f860244232dba441804d1d564aa6e50db25347cc"
+          "bytes": 28270,
+          "sha256": "af2cee4286fba441dda8655683df53860851e406fbbb468b655a71271bbdaab8"
         },
         {
-          "path": "gallery/assets/optimized/62c13396995102e0321f0461-1600x1067.webp",
+          "path": "gallery/assets/optimized/f029a118c36a58141703dc0d-1600x1067.webp",
           "width": 1600,
           "height": 1067,
-          "bytes": 64710,
-          "sha256": "62c13396995102e0321f0461ca17d2c9cfa0cbfe36c3eefa502b4ab92e570ffb"
+          "bytes": 69336,
+          "sha256": "f029a118c36a58141703dc0d730c1c15c2eab7203a624668ba9525b941c1688f"
         },
         {
-          "path": "gallery/assets/optimized/90618c5ff29cac59198d27fc-2400x1600.webp",
+          "path": "gallery/assets/optimized/f386eaae31f8d601b3fe218f-2400x1600.webp",
           "width": 2400,
           "height": 1600,
-          "bytes": 130110,
-          "sha256": "90618c5ff29cac59198d27fc5a5d1f8ee3676b9800278d14a7c65ffaed7e68ca"
+          "bytes": 137620,
+          "sha256": "f386eaae31f8d601b3fe218fbbc05764c9f14a62ee6bb7dc8c57284d0d4ce2be"
         },
         {
-          "path": "gallery/assets/optimized/a7f091a58884b742ad039171-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 196752,
-          "sha256": "a7f091a58884b742ad0391711b230b5dbd93a4a014e38f126a08555ba097624f"
+          "path": "gallery/assets/optimized/7cba306f4a32ef3c66c3cc38-2560x1707.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 179690,
+          "sha256": "7cba306f4a32ef3c66c3cc3883f87ace4c8868c8e21ba75350883ba2a066e4d6"
         }
       ]
     },
     "gallery/assets/the-box/309.jpg": {
-      "sha256": "d7e80b999ed314b2ed6aa8314d4342936780792f8e0a30f8b547969b755d7c70",
-      "bytes": 3110938,
-      "width": 2912,
-      "height": 3883,
+      "sha256": "06a2bf032c8247a044eb5def391c6f6d7fdbcca6b21c2832b3ea442165bb2b88",
+      "bytes": 877926,
+      "width": 1920,
+      "height": 2560,
       "variants": [
         {
-          "path": "gallery/assets/optimized/2238e78cd271de5bdc837644-360x480.webp",
+          "path": "gallery/assets/optimized/43bb7b23bf226fcf916757ad-360x480.webp",
           "width": 360,
           "height": 480,
-          "bytes": 32182,
-          "sha256": "2238e78cd271de5bdc8376443768b7303b0bd6c9a0e6d5494530244345be7176"
+          "bytes": 32416,
+          "sha256": "43bb7b23bf226fcf916757ada25d6e2420928dbbe8615fa81dd1aeda3ceba2f6"
         },
         {
-          "path": "gallery/assets/optimized/a798e0990ff87847f38bc800-720x960.webp",
+          "path": "gallery/assets/optimized/0ba689bab8824789f240e337-720x960.webp",
           "width": 720,
           "height": 960,
-          "bytes": 102732,
-          "sha256": "a798e0990ff87847f38bc8004f35f757e7b7f433a521a38a48a83159668b3974"
+          "bytes": 104014,
+          "sha256": "0ba689bab8824789f240e33750fc0db03305f58d39555c5fab5740a56043806b"
         },
         {
-          "path": "gallery/assets/optimized/26fbd32b14e405989d839583-1200x1600.webp",
+          "path": "gallery/assets/optimized/8a4dfa433a12207c9f0053dd-1200x1600.webp",
           "width": 1200,
           "height": 1600,
-          "bytes": 255966,
-          "sha256": "26fbd32b14e405989d839583aea560d208f459bcc8446324c081ee66fe570377"
+          "bytes": 267098,
+          "sha256": "8a4dfa433a12207c9f0053dd1447bbc920e3e8260a443c3c960203e38316a31c"
         },
         {
-          "path": "gallery/assets/optimized/1296b8dbf0add8a89305154d-1800x2400.webp",
+          "path": "gallery/assets/optimized/f312c6663eba04bd250ca59d-1800x2400.webp",
           "width": 1800,
           "height": 2400,
-          "bytes": 561998,
-          "sha256": "1296b8dbf0add8a89305154d16743c379f7e96d3090879aaeb659bb329681a12"
+          "bytes": 545532,
+          "sha256": "f312c6663eba04bd250ca59dbc91dc2f8435ac9df1f7a04346ec24004d38e8e5"
         },
         {
-          "path": "gallery/assets/optimized/cf03a796d79bc57c0b038390-2250x3000.webp",
-          "width": 2250,
-          "height": 3000,
-          "bytes": 812194,
-          "sha256": "cf03a796d79bc57c0b038390624627d03b92b029ea0a8ee53f6d5729dc149291"
+          "path": "gallery/assets/optimized/a819c2c34a79df6f14637db8-1920x2560.webp",
+          "width": 1920,
+          "height": 2560,
+          "bytes": 624794,
+          "sha256": "a819c2c34a79df6f14637db8fb173b1e985477fb2fd1504877fc2d5efef53cdd"
         }
       ]
     },
     "gallery/assets/the-box/311.jpg": {
-      "sha256": "d551529e0cce40b2e4c59cde222ce2fecdc9ec6c5c3b87426c6e82f0aee062e2",
-      "bytes": 7276081,
-      "width": 4928,
-      "height": 3288,
+      "sha256": "205b2158ea6343265a35d14664b79cad2dc9b9bfd93c13932717f87259092253",
+      "bytes": 1022710,
+      "width": 2560,
+      "height": 1708,
       "variants": [
         {
-          "path": "gallery/assets/optimized/af8bfed1759e0c6a0e2af5da-480x320.webp",
+          "path": "gallery/assets/optimized/862a53a7878550916ebbeefa-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 56526,
-          "sha256": "af8bfed1759e0c6a0e2af5dad8ab91e853200b94df9297fb818e77c2151ff08f"
+          "bytes": 56704,
+          "sha256": "862a53a7878550916ebbeefa819a411e4deb541485929435032f5982276f8671"
         },
         {
-          "path": "gallery/assets/optimized/5761d6181bca79de4895aed8-960x641.webp",
+          "path": "gallery/assets/optimized/ca0874776efb2bb1d025d468-960x640.webp",
           "width": 960,
-          "height": 641,
-          "bytes": 170058,
-          "sha256": "5761d6181bca79de4895aed83d85ddab9aeffe581727cbcfcf1d27e8454b9ae4"
+          "height": 640,
+          "bytes": 168986,
+          "sha256": "ca0874776efb2bb1d025d468be887b4785ceae548d2c3cc3265da3c42a1382b2"
         },
         {
-          "path": "gallery/assets/optimized/b57a71d1f4b9621a2dc68f01-1600x1068.webp",
+          "path": "gallery/assets/optimized/6b07b1e524a961c9221dd6bf-1600x1068.webp",
           "width": 1600,
           "height": 1068,
-          "bytes": 353216,
-          "sha256": "b57a71d1f4b9621a2dc68f014912076593e2a5ac5d903defcf47b47a89e956b5"
+          "bytes": 357048,
+          "sha256": "6b07b1e524a961c9221dd6bf66bc63c6e7c42ed9d35d0890dbbdcbee282ad147"
         },
         {
-          "path": "gallery/assets/optimized/eee5fdf8c7fc9b7dd26d3e57-2400x1601.webp",
+          "path": "gallery/assets/optimized/e4321ab361423b97574fe202-2400x1601.webp",
           "width": 2400,
           "height": 1601,
-          "bytes": 620082,
-          "sha256": "eee5fdf8c7fc9b7dd26d3e5763cdb82e2b023ae6fe4e6040df905ac321e32035"
+          "bytes": 632522,
+          "sha256": "e4321ab361423b97574fe2025dc53c63ca795ee9ad1a0149fb84e8cc54374fc1"
         },
         {
-          "path": "gallery/assets/optimized/748690a44cd091b620b40f5d-3000x2002.webp",
-          "width": 3000,
-          "height": 2002,
-          "bytes": 805490,
-          "sha256": "748690a44cd091b620b40f5d83d841e4ed2919e8ae95d1e950270ffd194f8f8b"
+          "path": "gallery/assets/optimized/2338b65db6d88c7ae4286182-2560x1708.webp",
+          "width": 2560,
+          "height": 1708,
+          "bytes": 687808,
+          "sha256": "2338b65db6d88c7ae42861827a4cccfb4af92d8e354b4d8aa608de1cc02b6513"
         }
       ]
     },
     "gallery/assets/the-box/313.jpg": {
-      "sha256": "2ee5a770b84b51010ab77d51ecb184eee1c775d42778b2d5707aee14089c716a",
-      "bytes": 8389291,
-      "width": 6000,
-      "height": 4000,
+      "sha256": "200e8e483d3c7d74fc72e92b0cfbaa4d24c811e582cdec44629a922a3c4877db",
+      "bytes": 870179,
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
-          "path": "gallery/assets/optimized/bba67c1f4f10754241d30ccf-480x320.webp",
+          "path": "gallery/assets/optimized/7faaa260b5704fc26887f1cf-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 33454,
-          "sha256": "bba67c1f4f10754241d30ccf14443c44ea35ad3f998a9f1d045f1d374dec0bc7"
+          "bytes": 33480,
+          "sha256": "7faaa260b5704fc26887f1cf891de65dd58d86fc7ee033a99c9628915649a0f5"
         },
         {
-          "path": "gallery/assets/optimized/c3d3d601444c0326db463626-960x640.webp",
+          "path": "gallery/assets/optimized/a78a8dadf4e2e2c55adf2e9f-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 101128,
-          "sha256": "c3d3d601444c0326db46362681519ec289622482cd5bfbec7d134814c4bced79"
+          "bytes": 102260,
+          "sha256": "a78a8dadf4e2e2c55adf2e9f60c11f14fc175eeaa00b25b8ebc6e35f0c6c42d7"
         },
         {
-          "path": "gallery/assets/optimized/4f11d1c04781fa4666cb35b7-1600x1067.webp",
+          "path": "gallery/assets/optimized/06dda4594a42be00f09d4bfc-1600x1067.webp",
           "width": 1600,
           "height": 1067,
-          "bytes": 251102,
-          "sha256": "4f11d1c04781fa4666cb35b7b5b82efdb3cdb4da699b9e3bd53f3ea2cfd708c9"
+          "bytes": 255836,
+          "sha256": "06dda4594a42be00f09d4bfcf83d4b7ed0b4eba18c2467968aaaa417856bb722"
         },
         {
-          "path": "gallery/assets/optimized/b83319e33f4a28a15cab80b3-2400x1600.webp",
+          "path": "gallery/assets/optimized/541b5e9ee8300eae74aaaf51-2400x1600.webp",
           "width": 2400,
           "height": 1600,
-          "bytes": 493724,
-          "sha256": "b83319e33f4a28a15cab80b366f1b782dd238c7dcd51724236875757935a3840"
+          "bytes": 492494,
+          "sha256": "541b5e9ee8300eae74aaaf514c776a013196b19a0f06dc5921b868e80afa219d"
         },
         {
-          "path": "gallery/assets/optimized/4605f8ad957c7aefb027ccaa-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 712010,
-          "sha256": "4605f8ad957c7aefb027ccaa3944326ba9ba90b77ae0436042e16f24b187c272"
+          "path": "gallery/assets/optimized/f193c448476a4ed4fe57744e-2560x1707.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 579926,
+          "sha256": "f193c448476a4ed4fe57744e53ac25cb122c547bb25506b2a36074f3b179325f"
         }
       ]
     },
     "gallery/assets/the-box/314.jpg": {
-      "sha256": "9f0812929ea48a0193e13914daff683381dcc4a10ea6a3d041a09d0b96d6bd7f",
-      "bytes": 281137,
-      "width": 2286,
-      "height": 1286,
+      "sha256": "3afc1ef83d145bfb97a56a0525b41d09168c1f099b3efef3c2e5a909fcc8cfb0",
+      "bytes": 199007,
+      "width": 2048,
+      "height": 1152,
       "variants": [
         {
-          "path": "gallery/assets/optimized/21a056edb54f6ce5bb46abe3-480x270.webp",
+          "path": "gallery/assets/optimized/a7fe303e712ab9683cb4c1f5-480x270.webp",
           "width": 480,
           "height": 270,
-          "bytes": 12298,
-          "sha256": "21a056edb54f6ce5bb46abe3b377926e22603637ba79adb22caa06a21e16bda9"
+          "bytes": 12380,
+          "sha256": "a7fe303e712ab9683cb4c1f55742bfd9b271682b444239bcdf68bd62de3a040e"
         },
         {
-          "path": "gallery/assets/optimized/d307f8ad063cf384a49a98f5-960x540.webp",
+          "path": "gallery/assets/optimized/2c8af2670391080fa252ab88-960x540.webp",
           "width": 960,
           "height": 540,
-          "bytes": 32318,
-          "sha256": "d307f8ad063cf384a49a98f5a7e535fd304a2b1820ca07c451a18241ae7ddd7c"
+          "bytes": 32632,
+          "sha256": "2c8af2670391080fa252ab8859fa237262733a1a3eed7d0f54565ec57ca8d380"
         },
         {
-          "path": "gallery/assets/optimized/fa95a407db97274998c719a2-1600x900.webp",
+          "path": "gallery/assets/optimized/c7e40a348ad22c0f9ffa9da6-1600x900.webp",
           "width": 1600,
           "height": 900,
-          "bytes": 65200,
-          "sha256": "fa95a407db97274998c719a2aac08b171b759ceaf2349075c13c99024a4d2c43"
+          "bytes": 65598,
+          "sha256": "c7e40a348ad22c0f9ffa9da600527d677b5d385a1ac3413ddfabc7428a97aa5d"
         },
         {
-          "path": "gallery/assets/optimized/42d410ad2f6d29b17c64d534-2286x1286.webp",
-          "width": 2286,
-          "height": 1286,
-          "bytes": 102948,
-          "sha256": "42d410ad2f6d29b17c64d5340de602b9f0b939ec3a799c1638f55d8a8c497b5a"
+          "path": "gallery/assets/optimized/8d84e78c1a6887c82e236834-2048x1152.webp",
+          "width": 2048,
+          "height": 1152,
+          "bytes": 97270,
+          "sha256": "8d84e78c1a6887c82e2368346e1040b33b1e3ac5ac67de6152d38116d0a31c53"
         }
       ]
     },
     "gallery/assets/the-box/315.jpg": {
-      "sha256": "96297a9f7d28fe1eeb791e9389c929fb86658fd8215f510f241940ba157ed8de",
-      "bytes": 8558199,
-      "width": 6000,
-      "height": 4000,
+      "sha256": "eedf2b02b8951471b9592675f50be011b967f589de6c1047ee85d4a7e8244b59",
+      "bytes": 1436350,
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
-          "path": "gallery/assets/optimized/8c117621ca985b9402d01f15-480x320.webp",
+          "path": "gallery/assets/optimized/5f9af4cc627933cfc94b64c7-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 64560,
-          "sha256": "8c117621ca985b9402d01f15bdcce329db073b0965c11743a9bb88ddab6f4012"
+          "bytes": 64466,
+          "sha256": "5f9af4cc627933cfc94b64c70b701143a0142860cc50dd82965049cb693bff5b"
         },
         {
-          "path": "gallery/assets/optimized/d2adf072c42c4cdb5dc3c83a-960x640.webp",
+          "path": "gallery/assets/optimized/61ce41398dae4d79c97a5d35-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 215110,
-          "sha256": "d2adf072c42c4cdb5dc3c83a749266a648c40d2fad94df20945fbf2b651ad0ce"
+          "bytes": 215688,
+          "sha256": "61ce41398dae4d79c97a5d35a075e39bab78a96f79dbc7978aa746a4b3da6e02"
         },
         {
-          "path": "gallery/assets/optimized/ec0a456bb7ef58e29f21cda4-1600x1067.webp",
+          "path": "gallery/assets/optimized/fdf7b64cddbd85396d0538bc-1600x1067.webp",
           "width": 1600,
           "height": 1067,
-          "bytes": 482424,
-          "sha256": "ec0a456bb7ef58e29f21cda481488f0d49e6a70ebc342ea13c7597ccc1e01947"
+          "bytes": 487160,
+          "sha256": "fdf7b64cddbd85396d0538bc7b319f13e11c37dfebc187bb9f909fd546bbf921"
         },
         {
-          "path": "gallery/assets/optimized/40c44b85f25f5018a40f9227-2400x1600.webp",
+          "path": "gallery/assets/optimized/6b8ea2b777b964c47ace3611-2400x1600.webp",
           "width": 2400,
           "height": 1600,
-          "bytes": 892034,
-          "sha256": "40c44b85f25f5018a40f9227cba4cafc392f3883a7e030b5df59f9e2ba8c9a35"
+          "bytes": 907752,
+          "sha256": "6b8ea2b777b964c47ace3611c0433627c9700ddbc11eefc221cc859d386c69b9"
         },
         {
-          "path": "gallery/assets/optimized/53ed4d084ee59136e96ba053-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 1232108,
-          "sha256": "53ed4d084ee59136e96ba0535013a58de27fad1ee3603c4b37b348ed68250cea"
+          "path": "gallery/assets/optimized/5cd16ada6fd0c945099f0958-2560x1707.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 1033898,
+          "sha256": "5cd16ada6fd0c945099f0958da7d12f106a8d603b34b70b54547c22968834d5d"
         }
       ]
     },
     "gallery/assets/the-box/316.jpg": {
-      "sha256": "118e6824ccf604173e680193af9cfa45277dc595474f03c4b355310e3543eb95",
-      "bytes": 14864191,
-      "width": 6048,
-      "height": 8064,
+      "sha256": "a6374a2d9fdfcc04ad054df875bdbace620b1b0616796995d0b240b451962cea",
+      "bytes": 1128007,
+      "width": 1920,
+      "height": 2560,
       "variants": [
         {
-          "path": "gallery/assets/optimized/fe3e90c22e805efa11ffa1e8-360x480.webp",
+          "path": "gallery/assets/optimized/58d7ebb91ceebcc668e888dd-360x480.webp",
           "width": 360,
           "height": 480,
-          "bytes": 32260,
-          "sha256": "fe3e90c22e805efa11ffa1e820f0b66199a64efd64e950216b72ebb94737eca5"
+          "bytes": 32312,
+          "sha256": "58d7ebb91ceebcc668e888ddad8a655d958ec4eaf021dd43f7961e621dea4aae"
         },
         {
-          "path": "gallery/assets/optimized/0345495d3f1da3423d21d8af-720x960.webp",
+          "path": "gallery/assets/optimized/5712708a27e0f1afe01b1c2e-720x960.webp",
           "width": 720,
           "height": 960,
-          "bytes": 147022,
-          "sha256": "0345495d3f1da3423d21d8afc8ee8b265719a3a4eb5f426b3d3bb93a4cc5efc8"
+          "bytes": 147590,
+          "sha256": "5712708a27e0f1afe01b1c2e1f537d1cd92aa28ef25962cfef4d21e288fdcc89"
         },
         {
-          "path": "gallery/assets/optimized/f11d57dfeed40748ca5d370c-1200x1600.webp",
+          "path": "gallery/assets/optimized/ce70c23361a2dcf07c0ac41e-1200x1600.webp",
           "width": 1200,
           "height": 1600,
-          "bytes": 435358,
-          "sha256": "f11d57dfeed40748ca5d370c9e8777c4eeb55d1e5ddaa85184254473e5465a5f"
+          "bytes": 437378,
+          "sha256": "ce70c23361a2dcf07c0ac41e745a2cff2fd5b534d609b99cbdb8f5a1fb53aff6"
         },
         {
-          "path": "gallery/assets/optimized/834b6ce54182b307e1f0e2d5-1800x2400.webp",
+          "path": "gallery/assets/optimized/867f03c18fae2b5694646df2-1800x2400.webp",
           "width": 1800,
           "height": 2400,
-          "bytes": 977350,
-          "sha256": "834b6ce54182b307e1f0e2d5752f98ffa4ff0e9faf1c529c6e84fbfed8f75e97"
+          "bytes": 940792,
+          "sha256": "867f03c18fae2b5694646df23673cf3b9fb8cbac6799a3044a5760b6cf7a019b"
         },
         {
-          "path": "gallery/assets/optimized/9b70af565d6a169c21cb4bed-2250x3000.webp",
-          "width": 2250,
-          "height": 3000,
-          "bytes": 1497070,
-          "sha256": "9b70af565d6a169c21cb4bed2986d94b935586a25e06f97bd60e9dbbc6bb9f99"
+          "path": "gallery/assets/optimized/d2424100faa77cf025e00ee7-1920x2560.webp",
+          "width": 1920,
+          "height": 2560,
+          "bytes": 1079678,
+          "sha256": "d2424100faa77cf025e00ee764ee915aa629262a3ff609eed1762e38ccab3b62"
         }
       ]
     },
     "gallery/assets/the-box/317.jpg": {
-      "sha256": "ec9b2be2cfcf0a32de35d1e09712ae4766d88fca63131bb6905323d412af09a0",
-      "bytes": 2889471,
-      "width": 5884,
-      "height": 3922,
+      "sha256": "cd140d1ddfbe6a2be1e5eb6d29c1e56f15c9c0d3f1d745f3a09259dd4f1604b0",
+      "bytes": 349337,
+      "width": 2560,
+      "height": 1706,
       "variants": [
         {
-          "path": "gallery/assets/optimized/a5df9c933ae5ad65c2aeede9-480x320.webp",
+          "path": "gallery/assets/optimized/f73edfefe391243f9808d6e2-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 13936,
-          "sha256": "a5df9c933ae5ad65c2aeede901cd45cc89b4da26f374d8f1a56911f15591570a"
+          "bytes": 13982,
+          "sha256": "f73edfefe391243f9808d6e2e9fd2d18490c658c026ae4587e527da1be9c7cb4"
         },
         {
-          "path": "gallery/assets/optimized/1569237f8ec45e68e344025e-960x640.webp",
+          "path": "gallery/assets/optimized/2bb0d9a0ca6499893d0c1801-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 30360,
-          "sha256": "1569237f8ec45e68e344025e3ddcbe2297ede7b774e598a5e901604345456429"
+          "bytes": 30586,
+          "sha256": "2bb0d9a0ca6499893d0c180178b9c0f7eed531c7ce079eb33dd207cd80ed12d8"
         },
         {
-          "path": "gallery/assets/optimized/b58fd91863c2a83e0e15992d-1600x1066.webp",
+          "path": "gallery/assets/optimized/ff84ee1583cb1d02470d5f95-1600x1066.webp",
           "width": 1600,
           "height": 1066,
-          "bytes": 61028,
-          "sha256": "b58fd91863c2a83e0e15992dd0e6c1d1f6ce02663d907e8ddfdd4ee75d1418ab"
+          "bytes": 63762,
+          "sha256": "ff84ee1583cb1d02470d5f95684fd5c363673ba2cb473ff5e3f5ec9436286ced"
         },
         {
-          "path": "gallery/assets/optimized/c3621edbaef29e16670ec8ef-2400x1600.webp",
+          "path": "gallery/assets/optimized/3a3aa3d88f0496ae8b73002b-2400x1599.webp",
           "width": 2400,
-          "height": 1600,
-          "bytes": 112434,
-          "sha256": "c3621edbaef29e16670ec8ef84cac4b7775bcead8a6bda7f18b38c9e1b58f0f2"
+          "height": 1599,
+          "bytes": 117458,
+          "sha256": "3a3aa3d88f0496ae8b73002bdcae55ca389cefa18dccd79f84993afd2d332cd1"
         },
         {
-          "path": "gallery/assets/optimized/1534ad7d29bc2afce6305a36-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 168362,
-          "sha256": "1534ad7d29bc2afce6305a364a2f180cae87815cdc248cfab30e69a862d6373b"
+          "path": "gallery/assets/optimized/88ff5cc8163d20ae0a64ac24-2560x1706.webp",
+          "width": 2560,
+          "height": 1706,
+          "bytes": 139556,
+          "sha256": "88ff5cc8163d20ae0a64ac24b4774364ffd23d7ba67443a845c86776660aaac4"
         }
       ]
     },
     "gallery/assets/the-box/318.jpg": {
-      "sha256": "ce941beb97e8d729def8789d2ede7cbd3886e9780103211e7ac43f08bde2c4d6",
-      "bytes": 5448025,
-      "width": 5472,
-      "height": 3648,
+      "sha256": "fc7a76f7ce6c167e0a55331ce0af07ea636152cb2137d3296bcee4ba65535795",
+      "bytes": 640777,
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
-          "path": "gallery/assets/optimized/5eae85f4915b555d4552c2d1-480x320.webp",
+          "path": "gallery/assets/optimized/bcefa0d2d95bbec435d36108-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 18330,
-          "sha256": "5eae85f4915b555d4552c2d1bfb4728502aa5fb498c96e65cf3ac8c05547f9d0"
+          "bytes": 18470,
+          "sha256": "bcefa0d2d95bbec435d361087460d67e59cb8e87badd0eefca3d76f20480e602"
         },
         {
-          "path": "gallery/assets/optimized/e67e6163faaae3942223a5b5-960x640.webp",
+          "path": "gallery/assets/optimized/660405a8d52f07c5745f92b3-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 58840,
-          "sha256": "e67e6163faaae3942223a5b5674a70d4f5ec2dd100c5d2f0bb2f38e0e2c4b099"
+          "bytes": 59572,
+          "sha256": "660405a8d52f07c5745f92b3602eab03fd0ccb89f879ba4d18ee3c0f08898210"
         },
         {
-          "path": "gallery/assets/optimized/f9e3aebb3cec2e17624f06d5-1600x1067.webp",
+          "path": "gallery/assets/optimized/0a431843a7c4537b2471e51b-1600x1067.webp",
           "width": 1600,
           "height": 1067,
-          "bytes": 142312,
-          "sha256": "f9e3aebb3cec2e17624f06d510db0301dfff4afe362ddaf53aae0193e7948556"
+          "bytes": 147996,
+          "sha256": "0a431843a7c4537b2471e51b11a2eaa0602caca6f20abdbcb9945d902acf7aa8"
         },
         {
-          "path": "gallery/assets/optimized/d3f1ab89123e8c17f29375ac-2400x1600.webp",
+          "path": "gallery/assets/optimized/1bd0453016e0b8640cacee59-2400x1600.webp",
           "width": 2400,
           "height": 1600,
-          "bytes": 302810,
-          "sha256": "d3f1ab89123e8c17f29375ac03d1620790711a46c39a6bd92a0f6270cc4d0925"
+          "bytes": 308054,
+          "sha256": "1bd0453016e0b8640cacee597e4cb5ab0b8c9c30bb606589c46cd07f1c31689c"
         },
         {
-          "path": "gallery/assets/optimized/4feaaded508d5743248a5e57-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 484872,
-          "sha256": "4feaaded508d5743248a5e571f051bc76352f7db1f179690989f0b93631f2613"
+          "path": "gallery/assets/optimized/b228e1dfc5c6dfdf3014b5d6-2560x1707.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 380858,
+          "sha256": "b228e1dfc5c6dfdf3014b5d664737f1f30be52a55707cb219eb2b60414bc005f"
         }
       ]
     },
     "gallery/assets/the-box/319.jpg": {
-      "sha256": "533b0cb502a449409e7e71df2edbdf8599556ccdd6ad600aebb223a24b56ab79",
-      "bytes": 3370045,
-      "width": 6000,
-      "height": 4000,
+      "sha256": "8ddbb80458d4b6659961047468fb6e7693de4e0f77b007f67a5d35cf30e03ded",
+      "bytes": 490942,
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
-          "path": "gallery/assets/optimized/29b01e5ba09a780997a068c0-480x320.webp",
+          "path": "gallery/assets/optimized/5394bc9ae561120d64269d14-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 19384,
-          "sha256": "29b01e5ba09a780997a068c07e4f86d23d46684d2fb51ba39dbd43083c2484b3"
+          "bytes": 19312,
+          "sha256": "5394bc9ae561120d64269d149549b344de998087f6b9d7a5534c8607081b8086"
         },
         {
-          "path": "gallery/assets/optimized/585ca29c41495325fae92a7d-960x640.webp",
+          "path": "gallery/assets/optimized/f05228733598856366409fb0-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 54150,
-          "sha256": "585ca29c41495325fae92a7d3a7d3196168866534b59fedd73fb8a3fe19988d8"
+          "bytes": 54616,
+          "sha256": "f05228733598856366409fb0679b9cbd8f7684d579c32cb08fbbb745d7c297d1"
         },
         {
-          "path": "gallery/assets/optimized/ff2e2030010bca911e0c8a08-1600x1067.webp",
+          "path": "gallery/assets/optimized/7daf2f29d9e48858daf9b858-1600x1067.webp",
           "width": 1600,
           "height": 1067,
-          "bytes": 118682,
-          "sha256": "ff2e2030010bca911e0c8a0809f640fd5d46355579be10b0e9722673e61485c7"
+          "bytes": 122004,
+          "sha256": "7daf2f29d9e48858daf9b858c4a3d5dc8b23556208c448cd44ea6d285613d213"
         },
         {
-          "path": "gallery/assets/optimized/d9419cec5ffb405b33f564d6-2400x1600.webp",
+          "path": "gallery/assets/optimized/3c974993efddbceaefb51ba1-2400x1600.webp",
           "width": 2400,
           "height": 1600,
-          "bytes": 246270,
-          "sha256": "d9419cec5ffb405b33f564d6ed7799e97036b0b35ce53ce95a5623f56ca85400"
+          "bytes": 242752,
+          "sha256": "3c974993efddbceaefb51ba17e7c4152e6c01fdafb0963c9323bc46cb60adca7"
         },
         {
-          "path": "gallery/assets/optimized/d439ba4ad2d04963b41545ee-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 395586,
-          "sha256": "d439ba4ad2d04963b41545eea3ebc54f9a6572ade912d0eeb4a8cea7e8988a9c"
+          "path": "gallery/assets/optimized/684babc5dbcaacb2cbc76057-2560x1707.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 293566,
+          "sha256": "684babc5dbcaacb2cbc76057b2bc00aca38d5e25e9f8800d50e006a2542cba9e"
         }
       ]
     },
@@ -5972,88 +5972,88 @@
       ]
     },
     "gallery/assets/works/cathedrals-do1040397.jpg": {
-      "sha256": "a56aa88d4d8ab997ac8e14f9db5a7b9f254c591f7383ff4b1c9b56b6ef0fc658",
-      "bytes": 8573986,
-      "width": 6000,
-      "height": 4000,
+      "sha256": "eedf2b02b8951471b9592675f50be011b967f589de6c1047ee85d4a7e8244b59",
+      "bytes": 1436350,
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
-          "path": "gallery/assets/optimized/8c117621ca985b9402d01f15-480x320.webp",
+          "path": "gallery/assets/optimized/5f9af4cc627933cfc94b64c7-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 64560,
-          "sha256": "8c117621ca985b9402d01f15bdcce329db073b0965c11743a9bb88ddab6f4012"
+          "bytes": 64466,
+          "sha256": "5f9af4cc627933cfc94b64c70b701143a0142860cc50dd82965049cb693bff5b"
         },
         {
-          "path": "gallery/assets/optimized/d2adf072c42c4cdb5dc3c83a-960x640.webp",
+          "path": "gallery/assets/optimized/61ce41398dae4d79c97a5d35-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 215110,
-          "sha256": "d2adf072c42c4cdb5dc3c83a749266a648c40d2fad94df20945fbf2b651ad0ce"
+          "bytes": 215688,
+          "sha256": "61ce41398dae4d79c97a5d35a075e39bab78a96f79dbc7978aa746a4b3da6e02"
         },
         {
-          "path": "gallery/assets/optimized/ec0a456bb7ef58e29f21cda4-1600x1067.webp",
+          "path": "gallery/assets/optimized/fdf7b64cddbd85396d0538bc-1600x1067.webp",
           "width": 1600,
           "height": 1067,
-          "bytes": 482424,
-          "sha256": "ec0a456bb7ef58e29f21cda481488f0d49e6a70ebc342ea13c7597ccc1e01947"
+          "bytes": 487160,
+          "sha256": "fdf7b64cddbd85396d0538bc7b319f13e11c37dfebc187bb9f909fd546bbf921"
         },
         {
-          "path": "gallery/assets/optimized/40c44b85f25f5018a40f9227-2400x1600.webp",
+          "path": "gallery/assets/optimized/6b8ea2b777b964c47ace3611-2400x1600.webp",
           "width": 2400,
           "height": 1600,
-          "bytes": 892034,
-          "sha256": "40c44b85f25f5018a40f9227cba4cafc392f3883a7e030b5df59f9e2ba8c9a35"
+          "bytes": 907752,
+          "sha256": "6b8ea2b777b964c47ace3611c0433627c9700ddbc11eefc221cc859d386c69b9"
         },
         {
-          "path": "gallery/assets/optimized/53ed4d084ee59136e96ba053-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 1232108,
-          "sha256": "53ed4d084ee59136e96ba0535013a58de27fad1ee3603c4b37b348ed68250cea"
+          "path": "gallery/assets/optimized/5cd16ada6fd0c945099f0958-2560x1707.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 1033898,
+          "sha256": "5cd16ada6fd0c945099f0958da7d12f106a8d603b34b70b54547c22968834d5d"
         }
       ]
     },
     "gallery/assets/works/cathedrals-do1040663.jpg": {
-      "sha256": "c6c1de326845432c9dd777da8d332da75761a7ea6d522e136f360723c8c996a7",
-      "bytes": 8406050,
-      "width": 6000,
-      "height": 4000,
+      "sha256": "200e8e483d3c7d74fc72e92b0cfbaa4d24c811e582cdec44629a922a3c4877db",
+      "bytes": 870179,
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
-          "path": "gallery/assets/optimized/bba67c1f4f10754241d30ccf-480x320.webp",
+          "path": "gallery/assets/optimized/7faaa260b5704fc26887f1cf-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 33454,
-          "sha256": "bba67c1f4f10754241d30ccf14443c44ea35ad3f998a9f1d045f1d374dec0bc7"
+          "bytes": 33480,
+          "sha256": "7faaa260b5704fc26887f1cf891de65dd58d86fc7ee033a99c9628915649a0f5"
         },
         {
-          "path": "gallery/assets/optimized/c3d3d601444c0326db463626-960x640.webp",
+          "path": "gallery/assets/optimized/a78a8dadf4e2e2c55adf2e9f-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 101128,
-          "sha256": "c3d3d601444c0326db46362681519ec289622482cd5bfbec7d134814c4bced79"
+          "bytes": 102260,
+          "sha256": "a78a8dadf4e2e2c55adf2e9f60c11f14fc175eeaa00b25b8ebc6e35f0c6c42d7"
         },
         {
-          "path": "gallery/assets/optimized/4f11d1c04781fa4666cb35b7-1600x1067.webp",
+          "path": "gallery/assets/optimized/06dda4594a42be00f09d4bfc-1600x1067.webp",
           "width": 1600,
           "height": 1067,
-          "bytes": 251102,
-          "sha256": "4f11d1c04781fa4666cb35b7b5b82efdb3cdb4da699b9e3bd53f3ea2cfd708c9"
+          "bytes": 255836,
+          "sha256": "06dda4594a42be00f09d4bfcf83d4b7ed0b4eba18c2467968aaaa417856bb722"
         },
         {
-          "path": "gallery/assets/optimized/b83319e33f4a28a15cab80b3-2400x1600.webp",
+          "path": "gallery/assets/optimized/541b5e9ee8300eae74aaaf51-2400x1600.webp",
           "width": 2400,
           "height": 1600,
-          "bytes": 493724,
-          "sha256": "b83319e33f4a28a15cab80b366f1b782dd238c7dcd51724236875757935a3840"
+          "bytes": 492494,
+          "sha256": "541b5e9ee8300eae74aaaf514c776a013196b19a0f06dc5921b868e80afa219d"
         },
         {
-          "path": "gallery/assets/optimized/4605f8ad957c7aefb027ccaa-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 712010,
-          "sha256": "4605f8ad957c7aefb027ccaa3944326ba9ba90b77ae0436042e16f24b187c272"
+          "path": "gallery/assets/optimized/f193c448476a4ed4fe57744e-2560x1707.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 579926,
+          "sha256": "f193c448476a4ed4fe57744e53ac25cb122c547bb25506b2a36074f3b179325f"
         }
       ]
     },
@@ -6101,45 +6101,45 @@
       ]
     },
     "gallery/assets/works/cathedrals-do1050186.jpg": {
-      "sha256": "32eabc59b52afe9f8d7b4d6fbffa08c39d6633cc144380213eef5eeb001c81ee",
-      "bytes": 4225744,
-      "width": 5868,
-      "height": 3912,
+      "sha256": "746fc1fe72c715e2fd3ba166918d8b6e7667081a46321bd7f8d75a8c1ff1f8e9",
+      "bytes": 871238,
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
-          "path": "gallery/assets/optimized/faf5bcfd037868d273650239-480x320.webp",
+          "path": "gallery/assets/optimized/0b2d4cbcf17f18b93683a25d-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 35738,
-          "sha256": "faf5bcfd037868d273650239e7a3c2e001299d9d71bb2943293b78a0096ff47b"
+          "bytes": 35590,
+          "sha256": "0b2d4cbcf17f18b93683a25d1d68f696fa194f53a18dd04ce49dcf79d5a6ee12"
         },
         {
-          "path": "gallery/assets/optimized/4416fe4c39166f2eb592a7bd-960x640.webp",
+          "path": "gallery/assets/optimized/9b57ea8fff87b9a5dd2ddc82-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 120304,
-          "sha256": "4416fe4c39166f2eb592a7bde5a92244fe17f2fce670343925926d4f28578eb2"
+          "bytes": 121434,
+          "sha256": "9b57ea8fff87b9a5dd2ddc8228fc10fc3670156612d3a50f69d3cbe5f8a36e5b"
         },
         {
-          "path": "gallery/assets/optimized/3bc6d5621e111df2c54e6162-1600x1067.webp",
+          "path": "gallery/assets/optimized/0de8f50baec48edbbe7b9fab-1600x1067.webp",
           "width": 1600,
           "height": 1067,
-          "bytes": 273904,
-          "sha256": "3bc6d5621e111df2c54e61628f6305c5d1717e95868d53d4faa75aa688afc0c8"
+          "bytes": 279132,
+          "sha256": "0de8f50baec48edbbe7b9fab655b07c958edded524679c28416b15104e84bf5d"
         },
         {
-          "path": "gallery/assets/optimized/82fb71e35126bf243cec6025-2400x1600.webp",
+          "path": "gallery/assets/optimized/384fbd9609f946a68b879357-2400x1600.webp",
           "width": 2400,
           "height": 1600,
-          "bytes": 503918,
-          "sha256": "82fb71e35126bf243cec60253862901dd93af3d4fa6ca4e6e961ad03798e25cf"
+          "bytes": 508662,
+          "sha256": "384fbd9609f946a68b879357b2579e19d279bb76d5710f7cc26c8d7abe144c76"
         },
         {
-          "path": "gallery/assets/optimized/88d485fad025b1c44380f134-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 704074,
-          "sha256": "88d485fad025b1c44380f134d143e7bef184e79013d2b3ee620d0bf16873071f"
+          "path": "gallery/assets/optimized/503a4659312c28a850d22386-2560x1707.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 591360,
+          "sha256": "503a4659312c28a850d22386f57c70696314630a423ccf75159a403572b7f07a"
         }
       ]
     },
@@ -6187,45 +6187,45 @@
       ]
     },
     "gallery/assets/works/cathedrals-dsc00736.jpg": {
-      "sha256": "f989887b55eebe4b833994e6a223afcc08e06a5e00e2cdbd3c6506a4cee365cc",
-      "bytes": 2435158,
-      "width": 6000,
-      "height": 4000,
+      "sha256": "e85c118bfbd11e8b5a02a1a76d42d72fe10e2aef459258eae18acd6091d5a709",
+      "bytes": 491039,
+      "width": 2560,
+      "height": 1707,
       "variants": [
         {
-          "path": "gallery/assets/optimized/0de5e46d1fc3d3b168d9d9a3-480x320.webp",
+          "path": "gallery/assets/optimized/bd9ba185d3240413e533d9df-480x320.webp",
           "width": 480,
           "height": 320,
-          "bytes": 19410,
-          "sha256": "0de5e46d1fc3d3b168d9d9a35d87c91a05c2e871c0407667129b32f8aec6707e"
+          "bytes": 19800,
+          "sha256": "bd9ba185d3240413e533d9df540b5a6b0c3e92affa345920eb24fa69853a0314"
         },
         {
-          "path": "gallery/assets/optimized/5abe8ec154b46b149b96fa16-960x640.webp",
+          "path": "gallery/assets/optimized/6bc8efb7fa49ecdbf40f0e00-960x640.webp",
           "width": 960,
           "height": 640,
-          "bytes": 54218,
-          "sha256": "5abe8ec154b46b149b96fa168524f7f9aabbdc6d040df887200646ad25597f4e"
+          "bytes": 54556,
+          "sha256": "6bc8efb7fa49ecdbf40f0e00c6b9ff669e140613c2f1db79fc082aefbe4c1ff6"
         },
         {
-          "path": "gallery/assets/optimized/3681b6d4849981159af80de2-1600x1067.webp",
+          "path": "gallery/assets/optimized/bbe80cb8c9b3b5b0693f91bd-1600x1067.webp",
           "width": 1600,
           "height": 1067,
-          "bytes": 117982,
-          "sha256": "3681b6d4849981159af80de221882b07b5fb9a1f89c6cd1d1ce86ee1a9d4821a"
+          "bytes": 121332,
+          "sha256": "bbe80cb8c9b3b5b0693f91bdab5620a34288d0ee6cb259c62df298aba6a6aa52"
         },
         {
-          "path": "gallery/assets/optimized/c7d2b9e417db9df240297105-2400x1600.webp",
+          "path": "gallery/assets/optimized/cf006c8ecb6137b6b55fd13f-2400x1600.webp",
           "width": 2400,
           "height": 1600,
-          "bytes": 243648,
-          "sha256": "c7d2b9e417db9df240297105860745ac88dd40fd042948609ff3f6a9bf7b746e"
+          "bytes": 241224,
+          "sha256": "cf006c8ecb6137b6b55fd13fe3d9d3c61d1e2d1e0dbf85b16f473fa36cdeb14a"
         },
         {
-          "path": "gallery/assets/optimized/fc70392f114c1fe6470f3f95-3000x2000.webp",
-          "width": 3000,
-          "height": 2000,
-          "bytes": 405126,
-          "sha256": "fc70392f114c1fe6470f3f952d44c10bb75db56c22f39d6590915773acad266d"
+          "path": "gallery/assets/optimized/2dd49e89302d7ebb8a9b1b45-2560x1707.webp",
+          "width": 2560,
+          "height": 1707,
+          "bytes": 293512,
+          "sha256": "2dd49e89302d7ebb8a9b1b458188442949c668081d01a98c9af2c453cfbbfea3"
         }
       ]
     },

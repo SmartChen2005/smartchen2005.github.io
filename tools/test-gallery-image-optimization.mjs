@@ -29,6 +29,23 @@ for(const [source,record] of Object.entries(manifest.images)){
   }
 }
 for(const target of Object.values(manifest.aliases))assert(manifest.images[target]);
+// The Box has a stricter cap on the linked files themselves. Include the
+// off-view template and copies used by other exhibitions and the old home.
+const box=fs.readFileSync('dist/gallery/the-box-project/index.html','utf8');
+const boxPhotos=[...box.matchAll(/href="\.\.\/(assets\/[^"]+\.jpg)" data-frame=/g)].map(m=>'gallery/'+m[1]);
+assert.equal(new Set(boxPhotos).size,27);
+const sharedPrints=['do1040397','do1040663','do1050186','dsc00736'].map(id=>'gallery/assets/works/cathedrals-'+id+'.jpg');
+for(const file of [...boxPhotos,...sharedPrints]){
+  const record=manifest.images[file];
+  assert(record && Math.max(record.width,record.height)<=2560,'Oversized Box image: '+file);
+}
+for(const id of ['7791361ef9a438ead7e13223550a212b','c6495aef5fe2fd2016e174644e7e9637','f85d2017537b65c254e52f035d2aa3ee']){
+  for(const base of ['dist/','dist/projects/figures-of-speech/editions/2026-10-27/runtime/']){
+    const file=base+'photography-preview/'+id+'.jpg';
+    const {width,height}=imageDimensions(fs.readFileSync(file));
+    assert(Math.max(width,height)<=2560,'Oversized Box preview: '+file);
+  }
+}
 for(const relative of fs.readdirSync('dist/gallery/assets',{recursive:true})){
   if(relative.startsWith('optimized'+path.sep)||! /\.(?:webp|jpe?g|png|avif|gif)$/i.test(relative))continue;
   assert(manifest.aliases['gallery/assets/'+relative.replaceAll('\\','/')],'Every retained Gallery raster must be covered');

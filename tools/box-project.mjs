@@ -5,7 +5,7 @@ import { imageRendition, renditionAttributes } from './gallery-media.mjs';
 import { siteFavicon } from './site-favicon.mjs';
 
 // Keep the camera roll numbers as source identifiers, independent of the
-// catalogue order. Two prints already have byte-identical originals on site.
+// catalogue order. Two prints share their web exports with the Polaroid exhibition.
 const shared = {
   310: 'polaroid-exhibition/34a28b3739235036c7101ec21b4a0bd8.jpg',
   312: 'polaroid-exhibition/99824d179e0f4ccb82b9484200fba75c.jpg',
@@ -52,6 +52,9 @@ const catalogue = [
   const cover = 'assets/' + (shared[id] || `the-box/${id}.${video ? 'png' : 'jpg'}`);
   const image = imageRendition('gallery/' + cover);
   if (!image) throw new Error('Missing Box photograph: ' + cover);
+  if (Math.max(image.width, image.height) > 2560) {
+    throw new Error('Export The Box photographs at a maximum long edge of 2560px before publishing: ' + cover);
+  }
   return { id: String(id), cover, image, frame, alt, video };
 });
 
@@ -104,7 +107,7 @@ export function renderBoxProject() {
     <template>${removedWorks.map(print).join('\n')}</template>
   </section>
   <dialog class="gallery-viewer" aria-label="The Box">
-    <div class="viewer-toolbar"><button type="button" data-close>Close</button><nav aria-label="Index"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><a data-original>Original</a></nav></div>
+    <div class="viewer-toolbar"><button type="button" data-close>Close</button><nav aria-label="Index"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><a data-original>Open file</a></nav></div>
     <figure class="viewer-work"><figcaption aria-live="polite"></figcaption></figure>
   </dialog>
 </main>`;
