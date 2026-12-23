@@ -143,7 +143,7 @@ const galleryHome=fs.readFileSync(new URL('../dist/gallery/index.html',import.me
 const leftBlock=galleryHome.split('<div class="photography-main">')[1].split('<div class="photography-rail">')[0];
 assert.deepEqual([...leftBlock.matchAll(/<article class="project-card[^\"]*"><a href="([^\"]+)"/g)].map(m=>m[1]),['rhythms-of-chaos/','deliberate-practice/','cathedrals-of-light/']);
 const rail=galleryHome.split('<div class="photography-rail">')[1].split('id="stills"')[0];
-assert.deepEqual([...rail.matchAll(/class="project-card editorial-compact"><a href="([^"]+)"/g)].map(m=>m[1]),['intro-to-darkroom/','analog-and-digital/','surface-of-the-moon/']);
+assert.deepEqual([...rail.matchAll(/class="project-card editorial-compact"><a href="([^"]+)"/g)].map(m=>m[1]),['the-box-project/','intro-to-darkroom/','analog-and-digital/','surface-of-the-moon/']);
 // The Polaroid exhibition has its own ordered source and test-stills.mjs check.
 for(const slug of ['rhythms-of-chaos','analog-and-digital','deliberate-practice']){
  const page=snapshot.pages.find(p=>p.properties.Slug===slug);
@@ -178,7 +178,7 @@ const qa=path.resolve('tools/stills-qa/gallery-converter-test');fs.mkdirSync(qa,
 const emptyPath=path.join(qa,'empty.json');fs.writeFileSync(emptyPath,JSON.stringify({...snapshot,pages:[]}));
 const output=path.join(qa,'site');
 const empty=spawnSync(process.execPath,['tools/render-gallery.mjs','--snapshot',emptyPath,'--out',output],{encoding:'utf8'});
-assert.equal(empty.status,0,empty.stderr);assert.match(fs.readFileSync(path.join(output,'index.html'),'utf8'),/No published photography projects/);
+assert.equal(empty.status,0,empty.stderr);assert.match(fs.readFileSync(path.join(output,'index.html'),'utf8'),/href="the-box-project\/"/);
 const curatedPath=path.join(qa,'unpublished-curation.json');
 const unpublished=new Set(['rhythms-of-chaos','cathedrals-of-light']);
 const curatedSnapshot={...snapshot,pages:snapshot.pages.map(p=>unpublished.has(p.properties.Slug)?{...p,properties:{...p.properties,Published:false}}:p)};
@@ -189,6 +189,7 @@ assert.equal(curated.status,0,curated.stderr);
 const photoSection=fs.readFileSync(path.join(curatedOutput,'index.html'),'utf8').split('id="photography"')[1].split('id="stills"')[0];
 const destinations=[...photoSection.matchAll(/<article class="project-card[^\"]*"><a href="([^\"]+)"/g)].map(m=>m[1]);
 const expected=snapshot.pages.filter(p=>p.properties.Type==='Photography'&&p.properties.Featured!=='__YES__'&&!unpublished.has(p.properties.Slug)).map(p=>p.properties.Slug+'/');
+expected.push('the-box-project/');
 assert.deepEqual(destinations.sort(),expected.sort(),'Unpublishing curated projects must retain each remaining project once');
 const protectedPage=fs.readFileSync(path.join(output,'index.html'),'utf8');
 const invalid=path.join(qa,'invalid.json');fs.writeFileSync(invalid,JSON.stringify({...snapshot,pages:[{...snapshot.pages[0],properties:{...snapshot.pages[0].properties,Slug:'../escape'}}]}));

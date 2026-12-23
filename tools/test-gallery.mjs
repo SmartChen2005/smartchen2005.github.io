@@ -17,10 +17,11 @@ for(const p of projects){
  assert(fs.statSync(new URL(`assets/${p.id}.jpg`,gallery)).size>0);
 }
 // The original catalog preserves provenance; public routes follow the active CMS.
+const boxRoute='the-box-project/index.html';
 const statementRoute='personal-statement/index.html';
-const pages=[new URL('index.html',gallery),new URL('gran-turismo/index.html',gallery),new URL(statementRoute,gallery),new URL('dist/projects/gran-turismo/index.html',root),...published.map(p=>new URL(`${p.properties.Slug}/index.html`,gallery))];
+const pages=[new URL('index.html',gallery),new URL('gran-turismo/index.html',gallery),new URL(statementRoute,gallery),new URL(boxRoute,gallery),new URL('dist/projects/gran-turismo/index.html',root),...published.map(p=>new URL(`${p.properties.Slug}/index.html`,gallery))];
 const managed=JSON.parse(fs.readFileSync(new URL('generated-pages.json',gallery),'utf8'));
-assert.deepEqual(new Set(managed),new Set(['index.html','gran-turismo/index.html',statementRoute,...published.map(p=>p.properties.Slug+'/index.html')]),'Managed routes include local entries and published CMS projects');
+assert.deepEqual(new Set(managed),new Set(['index.html','gran-turismo/index.html',statementRoute,boxRoute,...published.map(p=>p.properties.Slug+'/index.html')]),'Managed routes include local entries and published CMS projects');
 for(const file of pages){
  const html=fs.readFileSync(file,'utf8');
  assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,`One page heading: ${file}`);
@@ -44,7 +45,18 @@ const stillCss=fs.readFileSync(new URL('dist/projects/polaroid-of-yesterday/phot
 assert.match(stillCss,/@import url\('\.\.\/\.\.\/\.\.\/gallery\/gallery-base.css'\)/);
 for(const file of ['gallery.css','gallery-base.css'])assert(!/object-fit:\s*cover|filter:|box-shadow:/.test(fs.readFileSync(new URL(file,gallery),'utf8')),'Neutral, uncropped photographs');
 const galleryHome=fs.readFileSync(new URL('index.html',gallery),'utf8');
-assert(galleryHome.includes(`${published.length+2} projects`),'Count both local entries and each published exhibition once');
+assert(galleryHome.includes(`${published.length+3} projects`),'Count all local entries and each published exhibition once');
+const photography=galleryHome.split('id="photography"')[1].split('id="stills"')[0];
+assert.equal(photography.split('href="the-box-project/"').length,2);
+assert(photography.includes(`${(photography.match(/class="project-card /g)||[]).length} series`));
+const box=fs.readFileSync(new URL(boxRoute,gallery),'utf8');
+const frames=[...box.matchAll(/data-frame="([^"]+)"/g)];
+assert(frames.length>1 && box.includes(`--steps:${frames.length-1}"`),'One scroll interval between adjacent prints');
+assert.equal(frames.length,(box.match(/class="index-print"/g)||[]).length);
+for(const [,frame] of frames){
+ const [x,y,w,h]=frame.split(' ').map(Number);
+ assert(x>=0&&y>=0&&w>0&&h>0&&x+w<=100&&y+h<=100,'The opening must fit inside its photograph');
+}
 const publishedSlugs=new Set(published.map(p=>p.properties.Slug));
 for(const p of projects.filter(p=>!publishedSlugs.has(p.id))){
  assert(!fs.existsSync(new URL(`${p.id}/index.html`,gallery)),`Removed CMS project has no public article: ${p.id}`);
