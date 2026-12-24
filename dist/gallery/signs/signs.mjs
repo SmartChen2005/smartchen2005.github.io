@@ -1,7 +1,7 @@
 import { crossingFrame, cycle, onBoard, riding } from './crossing.mjs?rev=1';
 import { laneFrame, laneCycle, underConstruction, held } from './lane.mjs?rev=1';
 import { driftFrame, drifting } from './drift.mjs?rev=3';
-import { firstBendAt, startCycle, startFrame } from './start.mjs?rev=2';
+import { firstBendAt, speedDigits, startCycle, startFrame } from './start.mjs?rev=3';
 
 const turn = document.querySelector('.turn-control');
 const crossing = document.querySelector('.crossing-control');
@@ -64,12 +64,13 @@ function drawStart(seconds) {
   if (frame.progress !== start.progress) paintCar(driftFrame(frame.progress));
   paintStart(frame.parts);
   start = frame;
-  if (!playing) describeSpeed();
+  if (!playing) syncSpeedSign();
 }
-// Report the precise reading when stationary without renaming a focused
-// button on every frame of an automatic run.
-function describeSpeed() {
-  const reading = playing ? 'Speedometer' : 'Speedometer, ' + start.mph + ' miles per hour';
+// Pause on a complete reading, even halfway through a vertical slide.
+// Keep the accessible name stable during automatic playback.
+function syncSpeedSign() {
+  if (!playing) paintStart(speedDigits(start.mph));
+  const reading = playing ? 'Speed limit sign' : 'Speed limit sign, ' + start.mph + ' miles per hour';
   speed.setAttribute('aria-label', reading + '. Advance the start sequence');
 }
 drift.addEventListener('click', () => drawStart(drifting(start.progress) ? 0 : firstBendAt));
@@ -105,7 +106,7 @@ function switchSign() {
 
 function setPlayback(active) {
   playing = active;
-  describeSpeed();
+  syncSpeedSign();
   playback.classList.toggle('paused', !active);
   playback.querySelector('span').textContent = active ? 'Pause' : 'Play';
   schedule();

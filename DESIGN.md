@@ -80,17 +80,17 @@ Music Station's `previewEffect: 'device'` adds pointer-following inspection to t
 
 The Visual section at `/gallery/#stills` places **Signs** between **Trauma-Induced Dissociative Amnesia** and **Gran Turismo**. The three covers share one row on wide screens and use two columns at 900px and below. The Signs cover shows seven road signs in exhibition order. Hover or focus to preview the changing turn instruction.
 
-At `/gallery/signs/`, center four signs above a row of three. Keep the signal, speedometer and Mini together. Use three pairs and a centered Mini on tall screens, and one row on short landscape screens. The warning diamonds are 13% taller than the rectangular signs. Match every outer line to the displayed stroke of The Box, including on the Visual cover.
+At `/gallery/signs/`, center four signs above a row of three. Keep the signal, speed limit sign and Mini together. Use three pairs and a centered Mini on tall screens, and one row on short landscape screens. The warning diamonds are 13% taller than the rectangular signs. Match every outer line to the displayed stroke of The Box, including on the Visual cover.
 
 1. NO RIGHT TURN shifts one row to RIGHT TURN ONLY inside a fixed frame.
 2. A pedestrian jumps onto a crossing stripe as it becomes a skateboard, pushes twice, coasts and steps off.
 3. RIGHT LANE CLOSED AHEAD opens with the four centered lines from the street photograph. A worker pushes the letters left with a striped marker. The letters spring back and the I catches the worker’s hard hat.
 4. The red junction links to The Box.
 5. The signal starts in red, amber and green. Three red lights build from the top down, then turn green together.
-6. A red needle sweeps above three seven-segment digits. The speedometer reads 0 MPH until green, pauses briefly at each gear change, drops in the bends, peaks at 112 MPH and returns to zero on amber.
-7. A black Mini Cooper starts on green and drives away on a yellow slippery-road sign. Two skid marks start at the rear tyre contacts and scroll with the road at the speed shown on the dial.
+6. Keep the original black-on-white SPEED LIMIT lettering and frame still. The Visual cover reads 55. In the exhibition, the number starts at 00 and follows the Mini up to 112 and back to 00. Roll the changing digits up under acceleration and down on braking, with a brief hold at each gear change.
+7. A black Mini Cooper starts on green and drives away on a yellow slippery-road sign. Two skid marks start at the rear tyre contacts and scroll with the road at the speed shown on the sign.
 
-Pause controls the entire exhibition. Selecting the signal or speedometer cycles through the start sequence even while paused. The Mini switches between its stationary and drifting poses on the same timeline. Start with the original readings, walking pose and rear view of the Mini when visitors prefer reduced motion.
+Pause controls the entire exhibition and settles the digits on the current speed. Selecting the signal or speed limit sign cycles through the start sequence even while paused. The Mini switches between its stationary and drifting poses on the same timeline. Start with the original readings, walking pose and rear view of the Mini when visitors prefer reduced motion.
 
 ## Gran Turismo pages and Stills directory (2026-11-03)
 

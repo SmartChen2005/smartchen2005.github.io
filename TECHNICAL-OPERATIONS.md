@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-24 — Roll the Mini’s speed inside the original SPEED LIMIT sign
+
+- Restored the lettering, frame and numeral outlines from `33b5b0e`. The Visual cover reads 55. The exhibition starts at 00 and keeps the Mini’s existing acceleration, shifts and braking.
+- `dist/gallery/signs/start.mjs` samples that speed curve for two sets of clipped digits. Changing digits slide up as the Mini accelerates and down as it slows. Pause shows the exact rounded speed.
+- Run `node tools/render-gallery.mjs`, `node tools/test-gallery.mjs` and `node tools/validate-site.mjs`. Check both directions through 100, the fixed lettering, paused readings and the return to 00.
+
 ### 2026-12-24 — Show the Mini’s speed in Signs
 
 - The Visual cover and exhibition now share a speedometer drawn by `tools/gallery-signs.mjs`. Its red pointer and three digits read from the same speed curve in `dist/gallery/signs/start.mjs`.
