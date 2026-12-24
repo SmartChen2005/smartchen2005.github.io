@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { crossingFrame, cycle, onBoard, riding } from '../dist/gallery/signs/crossing.mjs';
 import { laneFrame, laneCycle, held, underConstruction } from '../dist/gallery/signs/lane.mjs';
+import { driftFrame, driftCycle, sideways, drifting } from '../dist/gallery/signs/drift.mjs';
 import { decodeLayout, encodeLayout } from '../dist/gallery/the-box-project/layout.mjs';
 import { fileURLToPath } from 'node:url';
 const root=new URL('../',import.meta.url), gallery=new URL('dist/gallery/',root);
@@ -104,7 +105,7 @@ assert.deepEqual([...stillsSection.matchAll(/<article class="project-card"><a [^
 const signs=fs.readFileSync(new URL(signsRoute,gallery),'utf8');
 for(const html of [stillsSection, signs]){
  assert(html.includes(sign) && html.includes('class="turn-strip"') && html.includes('class="crossing-sign"') &&
-   html.includes('class="lane-sign"'), 'All four signs appear together');
+   html.includes('class="lane-sign"') && html.includes('class="drift-sign"'), 'All five signs appear together');
  assert.equal(html.split('id="turn-window"').length,2,'One clipping window for the moving lettering');
 }
 assert(signs.includes('href="../the-box-project/"') && signs.includes('class="signs-playback"'));
@@ -130,6 +131,21 @@ assert.notDeepEqual(skatingFrame.deck,walkingFrame.deck,'A crossing stripe bends
 assert.notDeepEqual(skatingFrame.wheels,walkingFrame.wheels,'The wheels unfold');
 // The inner edge of the rotated 270-unit square is 135 minus half its stroke.
 const insideDiamond=(x,y,radius)=>(Math.abs(x-200)+Math.abs(y-200))/Math.SQRT2+radius<131.5;
+assert(signs.includes('class="drift-control"') && signs.includes('Drift the Mini Cooper'));
+const parked=driftFrame(0), sliding=driftFrame(sideways);
+assert.deepEqual(driftFrame(driftCycle),parked,'The Mini returns to the warning sign');
+assert(!drifting(0) && drifting(sideways));
+assert.notDeepEqual(sliding.glass,parked.glass,'Turning exposes the side windows');
+assert.notDeepEqual(sliding.tracks,parked.tracks,'Tyre marks follow the drift');
+for(const html of [stillsSection,signs]){
+ assert(html.includes(`data-part="tracks" d="${parked.tracks.d}"`),'Static signs share the initial S curves');
+}
+for(let i=0;i<150;i++){
+ const {tracks}=driftFrame(driftCycle*i/150);
+ assert.equal(tracks.d.split('M').length,3,'Two skid marks');
+ const coords=tracks.d.match(/-?[\d.]+/g).map(Number);
+ for(let j=0;j<coords.length;j+=2) assert(insideDiamond(coords[j],coords[j+1],5),'Tyre marks clear the black border');
+}
 for(let i=0;i<216;i++){
  const {head,arms}=crossingFrame(cycle*i/216);
  assert(insideDiamond(head.cx,head.cy,19),'Head clears the sign border');

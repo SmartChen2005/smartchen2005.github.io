@@ -1,11 +1,12 @@
 import { streetSign } from './box-project.mjs';
 import { crossingFrame } from '../dist/gallery/signs/crossing.mjs';
 import { laneFrame } from '../dist/gallery/signs/lane.mjs';
+import { driftFrame } from '../dist/gallery/signs/drift.mjs';
 
 export const signsProject = {
   id: 'signs',
   title: 'Signs',
-  description: 'No right turn. Right turn only. A pedestrian takes up skateboarding. Right lane closed ahead. Don’t block the box.',
+  description: 'No right turn. Right turn only. A pedestrian takes up skateboarding. Right lane closed ahead. A Mini Cooper drifts on a slippery road. Don’t block the box.',
 };
 
 // Letter outlines in the coordinate system of the supplied NO RIGHT TURN
@@ -148,9 +149,35 @@ function laneSign(preview = false) {
   </svg>`;
 }
 
+function driftSign() {
+  const part = partRenderer(driftFrame(0));
+  const yellow = '#ffda21';
+  return `<svg class="drift-sign" viewBox="0 0 400 400" width="400" height="400" aria-hidden="true" fill="#090909">
+    <g transform="rotate(45 200 200)">
+      <rect x="56" y="56" width="288" height="288" rx="12" fill="${yellow}"/>
+      <rect x="65" y="65" width="270" height="270" rx="8" fill="none" stroke="#090909" stroke-width="6"/>
+    </g>
+    <path ${part('tracks')} fill="none" stroke="#090909" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <g ${part('mini')}>
+      <path ${part('tyres')}/>
+      <path ${part('shell')}/>
+      <path ${part('roof')}/>
+      <path ${part('trim')} fill="none" stroke="${yellow}" stroke-width="3.5" stroke-linejoin="round"/>
+      <g fill="${yellow}">
+        <path ${part('glass')}/>
+        <path ${part('lamps')}/>
+        <path ${part('grille')}/>
+        <path ${part('rims')}/>
+      </g>
+      <path ${part('mirrors')}/>
+      <path ${part('slat')} stroke="#090909" stroke-width="4"/>
+    </g>
+  </svg>`;
+}
+
 export function signsCover() {
   return `<article class="project-card"><a class="signs-cover" href="${signsProject.id}/">
-    <span class="media signs-preview" aria-hidden="true">${turnSign()}${crossingSign()}${laneSign(true)}${streetSign()}</span>
+    <span class="media signs-preview" aria-hidden="true">${turnSign()}${crossingSign()}${laneSign(true)}${driftSign()}${streetSign()}</span>
     <div class="project-caption"><h3>${signsProject.title}</h3><p>Motion Graphics</p></div>
   </a></article>`;
 }
@@ -166,6 +193,9 @@ export function renderSigns() {
       </button>
       <button class="lane-control" type="button" aria-label="Right lane closed ahead. Start roadwork" disabled>
         ${laneSign()}
+      </button>
+      <button class="drift-control" type="button" aria-label="Slippery road. Drift the Mini Cooper" disabled>
+        ${driftSign()}
       </button>
       <a class="signs-box" href="../the-box-project/" aria-label="Don’t block the box — open The Box">
         ${streetSign()}

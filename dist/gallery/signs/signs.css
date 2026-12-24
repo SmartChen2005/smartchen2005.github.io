@@ -1,18 +1,19 @@
 /* In the Visual listing, reserve the shared page transition for The Box's
-   own cover. These four signs belong to a separate work. */
+   own cover. These five signs belong to a separate work. */
 @media (min-width: 901px) {
   .project-grid.stills-grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.signs-preview { justify-content: center; gap: 3.5%; }
-.signs-preview svg { width: auto; height: 39%; }
-.signs-preview :is(.crossing-sign, .lane-sign) { height: 44%; }
+.signs-preview { justify-content: center; gap: 2.4%; }
+.signs-preview svg { width: auto; height: 31%; }
+.signs-preview :is(.crossing-sign, .lane-sign, .drift-sign) { height: 35%; }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .turn-sign { view-transition-name: signs-turn; }
   .crossing-sign { view-transition-name: signs-crossing; }
   .lane-sign { view-transition-name: signs-lane; }
+  .drift-sign { view-transition-name: signs-drift; }
   .signs-preview .box-sign, .signs-box .box-sign { view-transition-name: signs-junction; }
   ::view-transition-group(signs-turn), ::view-transition-group(signs-crossing),
-  ::view-transition-group(signs-lane), ::view-transition-group(signs-junction) {
+  ::view-transition-group(signs-lane), ::view-transition-group(signs-drift), ::view-transition-group(signs-junction) {
     animation-duration: 320ms;
     animation-timing-function: cubic-bezier(.2, .7, .25, 1);
   }
@@ -23,7 +24,7 @@
 .signs-cover:focus-visible .turn-strip { transform: translateY(-284px); }
 
 .signs-page {
-  --sign-height: min(48svh, 18.5vw, 500px);
+  --sign-height: min(48svh, 15vw, 460px);
   display: grid;
   grid-template-rows: 1fr auto;
   min-height: calc(100svh - var(--gallery-header-height));
@@ -31,15 +32,15 @@
 }
 .signs-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   place-items: center;
-  width: min(100%, var(--sign-height) * 5);
+  width: min(100%, var(--sign-height) * 6.2);
   margin-inline: auto;
   padding-block: 24px;
 }
 .signs-row > * { display: block; height: var(--sign-height); }
 .turn-control { width: calc(var(--sign-height) * 863 / 1150); }
-.signs-row :is(.crossing-control, .lane-control) { height: calc(var(--sign-height) * 1.13); aspect-ratio: 1; }
+.signs-row :is(.crossing-control, .lane-control, .drift-control) { height: calc(var(--sign-height) * 1.13); aspect-ratio: 1; }
 .signs-box { width: calc(var(--sign-height) * 180 / 196); }
 .signs-row svg { display: block; height: 100%; width: 100%; }
 .signs-box .box-cross { transition: stroke-dashoffset 240ms ease-out; }
@@ -57,14 +58,22 @@
   .signs-playback:hover { color: var(--photo-ink); }
 }
 @media (max-height: 520px) {
-  .signs-page { --sign-height: min(18.5vw, max(90px, (100svh - var(--gallery-header-height) - 80px) / 1.13)); }
+  .signs-page { --sign-height: min(15vw, max(76px, (100svh - var(--gallery-header-height) - 80px) / 1.13)); }
   .signs-row { padding-block: 12px; }
   .signs-bar { min-height: 54px; }
 }
 @media (max-aspect-ratio: 6/5) {
-  .signs-page { --sign-height: min(37vw, max(90px, (95svh - var(--gallery-header-height) - 96px) / 2.26), 420px); }
-  .signs-row { width: min(100%, var(--sign-height) * 2.65); grid-template-columns: repeat(2, 1fr); align-content: center; row-gap: 5svh; padding-block: 16px; }
+  .signs-page { --sign-height: min(24vw, max(76px, (95svh - var(--gallery-header-height) - 96px) / 2.26), 420px); }
+  .signs-row { width: min(100%, var(--sign-height) * 3.9); grid-template-columns: repeat(6, 1fr); align-content: center; row-gap: 5svh; padding-block: 16px; }
+  .signs-row > * { grid-column: span 2; }
+  .signs-row .drift-control { grid-column: 2 / span 2; }
   .signs-bar { min-height: 64px; }
+}
+@media (max-aspect-ratio: 4/5) {
+  .signs-page { --sign-height: min(37vw, max(72px, (94svh - var(--gallery-header-height) - 96px) / 3.26), 420px); }
+  .signs-row { width: min(100%, var(--sign-height) * 2.65); grid-template-columns: repeat(2, 1fr); row-gap: 3svh; }
+  .signs-row > *, .signs-row .drift-control { grid-column: auto; }
+  .signs-row .signs-box { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .turn-strip, .signs-box .box-cross { transition: none; }

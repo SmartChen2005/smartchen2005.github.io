@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-24 — Drift a Mini Cooper on the slippery-road sign
+
+- The supplied slippery-road reference guided the yellow diamond and twin skid marks. `tools/gallery-signs.mjs` renders the original vector Mini in both the Visual cover and the Signs exhibition.
+- `dist/gallery/signs/drift.mjs` projects the body and wheels through a six-second drift and samples rear axle positions for the tracks. The exhibition shares the existing playback controls and reduced-motion fallback.
+- Run `node tools/render-gallery.mjs`, `node tools/test-gallery.mjs` and `node tools/validate-site.mjs`. Check the turn in both directions, the track clearance and the five-sign layouts in a browser.
+
 ### 2026-12-24 — Add RIGHT LANE CLOSED AHEAD to Signs
 
 - The supplied street photograph provided the orange diamond, border and narrow letterforms. `tools/gallery-signs.mjs` draws them as inline vectors on the Visual cover and in the exhibition. The original photograph stays outside the public archive.

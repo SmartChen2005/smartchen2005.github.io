@@ -1,9 +1,11 @@
 import { crossingFrame, cycle, onBoard, riding } from './crossing.mjs?rev=1';
 import { laneFrame, laneCycle, underConstruction, held } from './lane.mjs?rev=1';
+import { driftFrame, driftCycle, drifting, sideways } from './drift.mjs?rev=1';
 
 const turn = document.querySelector('.turn-control');
 const crossing = document.querySelector('.crossing-control');
 const lane = document.querySelector('.lane-control');
+const drift = document.querySelector('.drift-control');
 const playback = document.querySelector('.signs-playback');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let playing = !reduced.matches;
@@ -33,11 +35,13 @@ function animateSign(button, frame, duration, alternate, pose, label) {
 
 const advanceCrossing = animateSign(crossing, crossingFrame, cycle, onBoard, riding, 'Skateboarder. Show pedestrian');
 const advanceLane = animateSign(lane, laneFrame, laneCycle, underConstruction, held, 'Right lane closed ahead. Clear roadwork');
+const advanceDrift = animateSign(drift, driftFrame, driftCycle, drifting, sideways, 'Mini Cooper drifting. Straighten up');
 
 function animate(now) {
   const delta = (now - (previous ?? now)) / 1000;
   advanceCrossing(delta);
   advanceLane(delta);
+  advanceDrift(delta);
   previous = now;
   request = requestAnimationFrame(animate);
 }
