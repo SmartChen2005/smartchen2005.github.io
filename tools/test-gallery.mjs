@@ -20,10 +20,12 @@ for(const p of projects){
 // The original catalog preserves provenance; public routes follow the active CMS.
 const editorRoute='the-box-project/edit/index.html';
 const boxRoute='the-box-project/index.html';
+const signsRoute='signs/index.html';
 const statementRoute='personal-statement/index.html';
-const pages=[new URL('index.html',gallery),new URL('gran-turismo/index.html',gallery),new URL(statementRoute,gallery),new URL(boxRoute,gallery),new URL(editorRoute,gallery),new URL('dist/projects/gran-turismo/index.html',root),...published.map(p=>new URL(`${p.properties.Slug}/index.html`,gallery))];
+const localRoutes=['index.html','gran-turismo/index.html',statementRoute,boxRoute,editorRoute,signsRoute];
+const pages=[...localRoutes.map(file=>new URL(file,gallery)),new URL('dist/projects/gran-turismo/index.html',root),...published.map(p=>new URL(`${p.properties.Slug}/index.html`,gallery))];
 const managed=JSON.parse(fs.readFileSync(new URL('generated-pages.json',gallery),'utf8'));
-assert.deepEqual(new Set(managed),new Set(['index.html','gran-turismo/index.html',statementRoute,boxRoute,editorRoute,...published.map(p=>p.properties.Slug+'/index.html')]),'Managed routes include local entries and published CMS projects');
+assert.deepEqual(new Set(managed),new Set([...localRoutes,...published.map(p=>p.properties.Slug+'/index.html')]),'Managed routes include local entries and published CMS projects');
 for(const file of pages){
  const html=fs.readFileSync(file,'utf8');
  assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,`One page heading: ${file}`);
@@ -47,7 +49,7 @@ const stillCss=fs.readFileSync(new URL('dist/projects/polaroid-of-yesterday/phot
 assert.match(stillCss,/@import url\('\.\.\/\.\.\/\.\.\/gallery\/gallery-base.css'\)/);
 for(const file of ['gallery.css','gallery-base.css'])assert(!/object-fit:\s*cover|filter:|box-shadow:/.test(fs.readFileSync(new URL(file,gallery),'utf8')),'Neutral, uncropped photographs');
 const galleryHome=fs.readFileSync(new URL('index.html',gallery),'utf8');
-assert(galleryHome.includes(`${published.length+3} projects`),'Count all local entries and each published exhibition once');
+assert(galleryHome.includes(`${published.length+4} projects`),'Count all local entries and each published exhibition once');
 const photography=galleryHome.split('id="photography"')[1].split('id="stills"')[0];
 assert.equal(photography.split('href="the-box-project/"').length,2);
 assert(photography.includes(`${(photography.match(/class="project-card /g)||[]).length} series`));
@@ -94,12 +96,18 @@ for(const p of projects.filter(p=>!publishedSlugs.has(p.id))){
 }
 assert(galleryHome.includes('trauma-induced-dissociative-amnesia/'));
 const stillsSection = galleryHome.match(/id="stills"[\s\S]*?(?=<section class="gallery-section" id="films")/)?.[0];
-assert(stillsSection?.includes('id="stills-title">Visual</h2>') && stillsSection.includes('href="trauma-induced-dissociative-amnesia/"') && stillsSection.includes('href="gran-turismo/"'), 'Visual links to both independent exhibitions');
-assert(stillsSection.includes('2 projects') && stillsSection.includes('Game Screenshots'));
+assert(stillsSection?.includes('id="stills-title">Visual</h2>') && stillsSection.includes('3 projects') && stillsSection.includes('Game Screenshots'));
+assert.deepEqual([...stillsSection.matchAll(/<article class="project-card"><a [^>]*href="([^"]+)"/g)].map(m=>m[1]),
+ ['trauma-induced-dissociative-amnesia/', 'signs/', 'gran-turismo/'], 'Visual exhibition order');
+const signs=fs.readFileSync(new URL(signsRoute,gallery),'utf8');
+for(const html of [stillsSection, signs]){
+ assert(html.includes(sign) && html.includes('class="turn-strip"'), 'Both signs appear together');
+ assert.equal(html.split('id="turn-window"').length,2,'One clipping window for the moving lettering');
+}
+assert(signs.includes('href="../the-box-project/"') && signs.includes('class="signs-playback"'));
+assert(signs.includes('No right turn. Right turn only.') && signs.includes('src="signs.mjs?'));
 assert(galleryHome.indexOf('class="feature"') < galleryHome.indexOf('id="photography"'), 'Selected remains an independent feature above Photography');
 assert(galleryHome.indexOf('id="photography"') < galleryHome.indexOf('id="stills"') && galleryHome.indexOf('id="stills"') < galleryHome.indexOf('id="films"'), 'Category order is Photography, Visual, Film');
-assert.equal((stillsSection.match(/class="project-card"/g)||[]).length,2, 'Visual has two peer cards');
-assert(stillsSection.indexOf('href="trauma-induced-dissociative-amnesia/"') < stillsSection.indexOf('href="gran-turismo/"'), 'TIDA is the left card and Gran Turismo the right card');
 assert(stillsSection.includes('assets/gran-turismo-placeholder.svg'), 'Gran Turismo has an explicit image placeholder');
 const statementOpening='I believe the artist is not the ultimate authority on their own art.';
 assert.match(galleryHome, /class="feature"[\s\S]*?href="trauma-induced-dissociative-amnesia\/"[\s\S]*?<\/section>\s*<div class="statement-card">/);
@@ -110,7 +118,7 @@ assert(statementPage.includes('class="gallery-header"'));
 assert.deepEqual([...statementPage.matchAll(/<strong>([^<]*)<\/strong>/g)].map(match=>match[1]),[statementOpening]);
 assert(statementPage.includes('to become its co-storytellers.'));
 assert(!stillsSection.includes('class="feature"'), 'The Selected hero is outside Visual');
-for (const file of pages.filter(file => file.href.startsWith(gallery.href) && !file.href.endsWith(editorRoute))) assert.match(fs.readFileSync(file,'utf8'), /href="(?:\.\.\/)?#stills">Visual<\/a>/, 'Gallery Visual navigation returns to the two-entry section');
+for (const file of pages.filter(file => file.href.startsWith(gallery.href) && !file.href.endsWith(editorRoute))) assert.match(fs.readFileSync(file,'utf8'), /href="(?:\.\.\/)?#stills">Visual<\/a>/, 'Gallery Visual navigation returns to the Visual section');
 const projectDirectory=fs.readFileSync(new URL('dist/projects/index.html',root),'utf8');
 assert.match(projectDirectory, /class="directory-link" href="gran-turismo\/" target="_blank" rel="noopener noreferrer"/);
 const atlasCard = projectDirectory.match(/class="project-feature project-feature--gran-turismo"[\s\S]*?<\/li>/)?.[0];

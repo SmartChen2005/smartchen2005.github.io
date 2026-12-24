@@ -1,0 +1,68 @@
+/* In the Visual listing, reserve the shared page transition for The Box's
+   own cover. The small pair belongs to a separate work. */
+@media (min-width: 901px) {
+  .project-grid.stills-grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.signs-preview { justify-content: center; gap: 12%; }
+.signs-preview svg { width: auto; height: 80%; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .turn-sign { view-transition-name: signs-turn; }
+  .signs-preview .box-sign, .signs-box .box-sign { view-transition-name: signs-junction; }
+  ::view-transition-group(signs-turn), ::view-transition-group(signs-junction) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(.2, .7, .25, 1);
+  }
+}
+:is(.signs-preview, .signs-box) .box-sign { color: #242322; }
+.turn-strip { transition: transform 460ms cubic-bezier(.65, 0, .24, 1); }
+.turn-control.only .turn-strip,
+.signs-cover:focus-visible .turn-strip { transform: translateY(-284px); }
+
+.signs-page {
+  --sign-height: min(53svh, 42vw, 660px);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: calc(100svh - var(--gallery-header-height));
+  padding-inline: var(--margin);
+}
+.signs-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(11vw, 20svh);
+  padding-block: 24px;
+}
+.signs-pair > * { display: block; height: var(--sign-height); }
+.turn-control { width: calc(var(--sign-height) * 863 / 1150); }
+.signs-box { width: calc(var(--sign-height) * 180 / 196); }
+.signs-pair svg { display: block; height: 100%; width: 100%; }
+.signs-box .box-cross { transition: stroke-dashoffset 240ms ease-out; }
+.signs-box:focus-visible .box-cross { stroke-dashoffset: 1; }
+.signs-bar, .signs-playback { display: flex; align-items: center; }
+.signs-bar { min-height: 84px; justify-content: space-between; }
+.signs-bar h1 { margin: 0; font-size: 17px; font-weight: 400; letter-spacing: -.025em; }
+.signs-playback { gap: 9px; min-height: 44px; min-width: 60px; font-size: 12px; color: var(--photo-secondary); }
+.signs-playback .play, .signs-playback.paused .pause { display: none; }
+.signs-playback.paused .play { display: inline; }
+
+@media (hover:hover) and (pointer:fine) {
+  .signs-cover:hover .turn-strip { transform: translateY(-284px); }
+  .signs-box:hover .box-cross { stroke-dashoffset: 1; }
+  .signs-playback:hover { color: var(--photo-ink); }
+}
+@media (max-aspect-ratio: 4/5) {
+  .signs-page { --sign-height: min(68vw, max(150px, 50svh - 132px), 440px); }
+  .signs-pair { flex-direction: column; gap: 5svh; padding-block: 16px; }
+  .signs-bar { min-height: 64px; }
+}
+@media (max-height: 520px) {
+  .signs-page { --sign-height: min(42vw, max(116px, 100svh - var(--gallery-header-height) - 90px)); }
+  .signs-pair { padding-block: 12px; }
+  .signs-bar { min-height: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turn-strip, .signs-box .box-cross { transition: none; }
+}
+@media print {
+  .signs-playback { display: none; }
+}

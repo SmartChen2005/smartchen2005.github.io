@@ -76,6 +76,12 @@ The next clarification retains a separate 16:9 foreground image on Gran Turismo,
 
 Music Station's `previewEffect: 'device'` adds pointer-following inspection to the existing SVG image while keeping it a compact card. The fixed 16:9 stage supplies 700px perspective; only the image tilts (up to 9° X / 12° Y, origin 50% 55%) and shifts a few pixels, preserving the original 1.18 contain scale. Pointer positions are clamped against the stable stage bounds. Use the existing interruptible spring/RAF controller and smooth neutral return on leave/cancel, with no idle animation or second loop. Touch/coarse input, reduced motion, forced colors, keyboard focus and no-JS keep the complete static image. Preference, lifecycle, resize and offscreen cleanup use the common controller. CSS explicitly keeps the static transform for focus, reduced motion, forced colors and print. The device SVG and detail-page model remain unchanged.
 
+## Gallery — Signs (2026-12-23)
+
+The Visual section at `/gallery/#stills` now places **Signs** between **Trauma-Induced Dissociative Amnesia** and **Gran Turismo**. The three covers share one row on wide screens and use two columns at 900px and below. The cover for Signs pairs both road signs, with a manual preview on hover or keyboard focus.
+
+At `/gallery/signs/`, the black frame stays still as the lettering shifts one row between NO RIGHT TURN and RIGHT TURN ONLY. Keep the two signs at equal heights on the white Gallery canvas, side by side on wide screens and stacked on tall screens. The red junction links to The Box. Selecting the black sign changes the reading even when playback is paused.
+
 ## Gran Turismo pages and Stills directory (2026-11-03)
 
 `/projects/gran-turismo/` publishes the supplied World Atlas from `dist/projects/gran-turismo/`. It uses the shared dark Projects header over the opening scene, with the music and gameplay controls below the navigation. The shared adaptive cursor follows navigation links, map dragging, timeline adjustment and contact buttons. The Projects card below Polaroid of Yesterday opens the atlas in a new tab.

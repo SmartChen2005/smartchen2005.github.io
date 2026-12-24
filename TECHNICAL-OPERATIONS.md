@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-23 — Add Signs to Visual
+
+- `/gallery/signs/` is a local exhibition between Trauma-Induced Dissociative Amnesia and Gran Turismo. The Gallery renderer reserves the slug and includes the project in the generated page list.
+- `tools/gallery-signs.mjs` draws the turn sign from the supplied NO RIGHT TURN reference and reuses the exhibition artwork from `streetSign()`. The four lines of type move by one row inside a fixed frame. The second sign links to The Box.
+- Run `node tools/render-gallery.mjs`, `node tools/test-gallery.mjs` and `node tools/validate-site.mjs`. In the browser check both readings, manual switching, pause and resume, reduced motion, the Visual thumbnail and navigation to The Box.
+
 ### 2026-12-23 — Open The Box with the Gallery sign
 
 - The Photography listing and exhibition share the inline `streetSign()` artwork. The Gallery cover stays the same when the photographer changes the first selection. Both pages opt in to native sign transitions before the external styles load.
