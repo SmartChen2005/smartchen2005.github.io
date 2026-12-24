@@ -57,8 +57,7 @@
 .editorial-compact .editorial-copy { display: flex; flex-direction: column; align-self: stretch; justify-content: space-between; gap: 10px; }
 .editorial-compact h3 { font-size: clamp(17px, 1.1vw, 23px); line-height: 1.2; letter-spacing: -.015em; margin: 0; }
 .editorial-compact .editorial-meta { font-size: 14px; }
-.box-cover .box-sign { display: block; width: 100%; max-width: 252px; height: auto; margin-inline: auto; color: #242322; }
-.editorial-compact > .box-cover { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; }
+.box-cover .box-sign { display: block; width: 100%; max-width: calc(var(--rail-print-height, 240px) * 180 / 196); height: auto; margin-inline: auto; color: #242322; }
 .editorial-compact .box-cover h3 { font-size: clamp(20px, 1.55vw, 26px); }
 .box-cover .editorial-meta { text-wrap: balance; }
 .film-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
