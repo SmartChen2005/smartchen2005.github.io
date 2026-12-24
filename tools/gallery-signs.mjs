@@ -159,6 +159,7 @@ function driftSign() {
     </g>
     <path ${part('tracks')} fill="none" stroke="#090909" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
     <g ${part('mini')}>
+      <path ${part('mirrors')}/>
       <path ${part('tyres')}/>
       <path ${part('shell')}/>
       <path ${part('roof')}/>
@@ -166,11 +167,10 @@ function driftSign() {
       <g fill="${yellow}">
         <path ${part('glass')}/>
         <path ${part('lamps')}/>
-        <path ${part('grille')}/>
+        <path ${part('plate')}/>
         <path ${part('rims')}/>
       </g>
-      <path ${part('mirrors')}/>
-      <path ${part('slat')} stroke="#090909" stroke-width="4"/>
+      <path ${part('bumper')} stroke="${yellow}" stroke-width="4"/>
     </g>
   </svg>`;
 }

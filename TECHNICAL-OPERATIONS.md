@@ -105,6 +105,11 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-24 — Correct the direction of the Mini’s skid marks
+
+- The Visual cover and Signs exhibition now show the Mini from behind. `dist/gallery/signs/drift.mjs` uses the wheel geometry to sample fixed points on a repeating road. One camera offset scrolls the old marks down the sign as the car advances.
+- Run `node tools/render-gallery.mjs`, `node tools/test-gallery.mjs` and `node tools/validate-site.mjs`. The Gallery checks compare the start of each mark with its rear tyre and follow previously drawn marks through a complete loop.
+
 ### 2026-12-24 — Drift a Mini Cooper on the slippery-road sign
 
 - The supplied slippery-road reference guided the yellow diamond and twin skid marks. `tools/gallery-signs.mjs` renders the original vector Mini in both the Visual cover and the Signs exhibition.

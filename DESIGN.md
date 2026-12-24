@@ -85,10 +85,10 @@ At `/gallery/signs/`, frame three warning diamonds with two equally tall white s
 1. NO RIGHT TURN shifts one row to RIGHT TURN ONLY inside a fixed frame.
 2. A pedestrian jumps onto a crossing stripe as it becomes a skateboard, pushes twice, coasts and steps off.
 3. RIGHT LANE CLOSED AHEAD opens with the four centered lines from the street photograph. A worker pushes the letters left with a striped marker. The letters spring back and the I catches the worker’s hard hat.
-4. A black Mini Cooper turns across a yellow slippery-road sign. Keep the round headlights, short bonnet, flat roof and paired S-shaped tracks legible at thumbnail size. The rear tyres trace the slide as the front wheels countersteer.
+4. A black Mini Cooper drives away on a yellow slippery-road sign. The rear window, upright tail lights and number plate establish the direction of travel. Two skid marks start at the rear tyre contacts. The marks already on the road scroll together as the camera follows the car.
 5. The red junction links to The Box.
 
-Pause controls all four animations. Selecting an animated sign switches its pose even while paused. Start with the original readings, walking pose and front-facing Mini when visitors prefer reduced motion.
+Pause controls all four animations. Selecting an animated sign switches its pose even while paused. Start with the original readings, walking pose and rear view of the Mini when visitors prefer reduced motion.
 
 ## Gran Turismo pages and Stills directory (2026-11-03)
 

@@ -140,11 +140,36 @@ assert.notDeepEqual(sliding.tracks,parked.tracks,'Tyre marks follow the drift');
 for(const html of [stillsSection,signs]){
  assert(html.includes(`data-part="tracks" d="${parked.tracks.d}"`),'Static signs share the initial S curves');
 }
-for(let i=0;i<150;i++){
- const {tracks}=driftFrame(driftCycle*i/150);
- assert.equal(tracks.d.split('M').length,3,'Two skid marks');
- const coords=tracks.d.match(/-?[\d.]+/g).map(Number);
- for(let j=0;j<coords.length;j+=2) assert(insideDiamond(coords[j],coords[j+1],5),'Tyre marks clear the black border');
+function skidSamples(frame){
+ const [x,y,sx,sy]=frame.mini.transform.match(/-?[\d.]+/g).map(Number);
+ // Each tyre starts at the top of its tread and has a diameter of 38.
+ const tyres=[...frame.tyres.d.matchAll(/M(-?[\d.]+) (-?[\d.]+)h([\d.]+)/g)]
+  .map(([,a,b,width])=>[x+sx*(Number(a)+width/2),y+sy*(Number(b)+38)]);
+ const rear=tyres.slice(0,2).sort((a,b)=>a[0]-b[0]);
+ assert(rear[0][1]+rear[1][1]>tyres[2][1]+tyres[3][1],'Rear axle is nearer the viewer');
+ const lines=frame.tracks.d.split('M').slice(1);
+ assert.equal(lines.length,2);
+ return lines.map((line,wheel)=>{
+  const points=line.split('L').map(pair=>pair.split(' ').map(Number));
+  const [x,y]=points[0];
+  assert(Math.hypot(x-rear[wheel][0],y-rear[wheel][1])<.25,'Skid begins at the rear tyre contact');
+  for(const [x,y] of points) assert(insideDiamond(x,y,5),'Tyre marks clear the black border');
+  return points.slice(1,-1); // Exclude the moving contact and the clipped end.
+ });
+}
+let previousMarks=skidSamples(parked);
+for(let i=1;i<=150;i++){
+ const marks=skidSamples(driftFrame(driftCycle*i/150));
+ // At 25 fps there can be zero, one or two new road samples. Both
+ // existing trails must translate together, including at the loop seam.
+ assert([0,1,2].some(added=>{
+  const dy=marks[0][added][1]-previousMarks[0][0][1];
+  return dy>=0 && marks.every((line,w)=>line.slice(added,added+60).every(([x,y],j)=>{
+   const [oldX,oldY]=previousMarks[w][j];
+   return x===oldX && Math.abs(y-oldY-dy)<.11;
+  }));
+ }),'Existing skid marks stay fixed on the road as the camera advances');
+ previousMarks=marks;
 }
 for(let i=0;i<216;i++){
  const {head,arms}=crossingFrame(cycle*i/216);

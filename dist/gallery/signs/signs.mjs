@@ -1,6 +1,6 @@
 import { crossingFrame, cycle, onBoard, riding } from './crossing.mjs?rev=1';
 import { laneFrame, laneCycle, underConstruction, held } from './lane.mjs?rev=1';
-import { driftFrame, driftCycle, drifting, sideways } from './drift.mjs?rev=1';
+import { driftFrame, driftCycle, drifting, sideways } from './drift.mjs?rev=2';
 
 const turn = document.querySelector('.turn-control');
 const crossing = document.querySelector('.crossing-control');

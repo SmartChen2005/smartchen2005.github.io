@@ -1,78 +1,57 @@
-// Front view of a short-wheelbase Mini. The body turns around the axles
-// while the front tyres steer back into the slide.
-const beat = .75;
-export const driftCycle = 8 * beat;
-export const sideways = 2.46 * beat;
-export const drifting = t => t >= 1.5 * beat && t < 5.55 * beat;
+// Chase view. Positive depth points away from the viewer, up the road.
+export const driftCycle = 6;
+export const sideways = 1.75;
+export const drifting = t => t >= 1 && t < 5;
+const pitch = .14, axle = 76, halfTrack = 49;
 const rad = Math.PI / 180;
 const round = n => Math.round(n * 10) / 10;
 const xy = (x,y) => round(x) + ' ' + round(y);
 
-// Beat, lateral travel, ground line, yaw, body roll, scale.
-const keys = [
-  [0,    0, 183,   0,  0, 1],
-  [1,    0, 183,   0,  0, 1],
-  [1.4,-18, 190, -10,  2, .97],
-  [1.9,-15, 225,  39, -4, .88],
-  [2.4, 11, 224,  64, -5, .91],
-  [2.9, 38, 216,  48,  2, .86],
-  [3.4, 43, 204,   8,  5, .88],
-  [3.9, 20, 221, -38,  4, .87],
-  [4.4,-12, 227, -61,  5, .92],
-  [4.9,-40, 216, -43, -2, .86],
-  [5.4,-26, 197,  -9, -4, .92],
-  [5.9,  7, 192,  11,  2, .97],
-  [6.45, 0, 183,   0,  0, 1],
-  [8,    0, 183,   0,  0, 1],
-];
-
-// Smooth, flat tangents at reversals keep the tyres inside the diamond.
-function tangent(a,b,c,i) {
-  if (!a || !c) return 0;
-  const u = (b[i]-a[i]) / (b[0]-a[0]), v = (c[i]-b[i]) / (c[0]-b[0]);
-  return u*v > 0 ? 2*u*v/(u+v) : 0;
-}
-function pose(t) {
-  const k = keys.findIndex(key => key[0] > t);
-  const a = keys[k-1], b = keys[k];
-  const dt = b[0]-a[0], u = (t-a[0])/dt;
-  const value = i => a[i] + (b[i]-a[i])*u*u*(3-2*u) + dt*u*(1-u)*
-    ((1-u)*tangent(keys[k-2],a,b,i) - u*tangent(a,b,keys[k+1],i));
-  const angle = value(3)*rad;
-  return { x:200+value(1), y:value(2), s:Math.sin(angle), c:Math.cos(angle),
-    angle, roll:value(4)*rad, scale:value(5) };
+// One continuous S bend per repeat. The nose steers into each bend
+// before the body crosses the centre line, swinging the rear outwards.
+const period = 136;
+const trackEnd = 292;
+function pose(distance) {
+  const phase = 2*Math.PI*distance/period;
+  const bend = Math.sin(phase);
+  const s = Math.sin(56*rad)*bend;
+  return {
+    x: 200 - 14*Math.cos(phase) + 13*bend,
+    s, c: Math.sqrt(1-s*s), angle: Math.asin(s),
+    roll: 4*bend*rad, scale: .92 - .055*bend*bend,
+  };
 }
 
-// Lay down two tracks from the recent rear axle positions. Compress the
-// older samples towards the lower point of the sign. At rest the two
-// curves settle into the familiar S of a slippery-road warning.
-function tracks(t, car) {
-  const marks = [[], []];
-  const settle = Math.max(0, Math.min(1,(t-5.95)/1.65));
-  const blend = settle*settle*(3-2*settle);
-  const wave = u => -Math.sin(2.25*Math.PI*u*Math.tanh(7*u))*60*(1-.39*u);
-  const oldMarks = Math.min(1,Math.max(0,(2.75-t)/1.75)) ** 2;
-  for (let i=0; i<=28; i++) {
-    const u = i/28;
-    const when = Math.max(1,t) - u*1.75;
-    const past = when < 1 ? null : pose(when);
-    const taper = 1 - .1*u - .46*u*u;
-    for (let j=0; j<2; j++) {
-      const side = 2*j-1;
-      const skid = past ? past.x-200 + (side*49*past.c - 76*past.s)*past.scale
-        : side*49 + oldMarks*wave((1-when)/1.75);
-      const x = 200 + taper*((1-blend)*skid + blend*(side*49+wave(u)));
-      const y = car.y + (-76*car.c - side*49*car.s)*.09*car.scale;
-      marks[j].push([x, y + (315-y)*u]);
+// The drawing and the skid use the same tyre contact on the road.
+function contact(w,z,c,s) {
+  return [w*c + z*s, pitch*(w*s - z*c)];
+}
+function rearContacts(car) {
+  return [-halfTrack,halfTrack].map(w => {
+    const [x,y] = contact(w,-axle,car.c,car.s);
+    return [car.x+x*car.scale, y*car.scale];
+  });
+}
+
+// Sample fixed points on the road, including the previous repeat. Old
+// rubber can only scroll down with the camera, never swing with the car.
+const imprints = Array.from({length:period},(_,i) => rearContacts(pose(i)));
+function tracks(distance, car, camera) {
+  return rearContacts(car).map(([x,y],wheel) => {
+    let px = x, py = camera - distance + y;
+    let d = 'M'+xy(px,py);
+    for (let at=Math.ceil(distance)-1; at>=distance-period; at--) {
+      const [mx,offset] = imprints[(at+period)%period][wheel];
+      const my = camera - at + offset;
+      if (my >= trackEnd) {
+        d += 'L'+xy(px+(mx-px)*(trackEnd-py)/(my-py),trackEnd);
+        break;
+      }
+      d += 'L'+xy(mx,my);
+      px = mx;
+      py = my;
     }
-  }
-  return marks.map(points => {
-    let d = 'M'+xy(...points[0]);
-    for (let i=1; i<points.length-1; i++) {
-      const [x,y] = points[i], [a,b] = points[i+1];
-      d += 'Q'+xy(x,y)+' '+xy((x+a)/2,(y+b)/2);
-    }
-    return d + 'L'+xy(...points.at(-1));
+    return d;
   }).join('');
 }
 
@@ -92,46 +71,49 @@ function panel(points, radius) {
 }
 
 export function driftFrame(seconds) {
-  const t = (seconds % driftCycle) / beat;
-  const car = pose(t);
-  const {x,y,c,scale} = car, s = Math.abs(car.s);
+  const phase = (seconds % driftCycle) / driftCycle;
+  const distance = period * (phase - .067*Math.sin(phase*2*Math.PI));
+  const car = pose(distance);
+  const {x,c,scale} = car, s = Math.abs(car.s);
+  const y = 191 + 11*Math.sin(2*Math.PI*distance/period)**2;
+  const camera = distance + y;
   const mirror = car.s < 0 ? -1 : 1;
-  // Model coordinates are width, height above the road and depth towards
-  // the observer. Only the sprung body leans, never the axles.
+  // Only the sprung body leans, never the axles.
   function point(w,h,z) {
     const lean = mirror * car.roll;
-    return [w*c + z*s - (h-16)*lean, -h + .09*(z*c-w*s) - w*lean];
+    const [x,y] = contact(w,z,c,s);
+    return [x - (h-16)*lean, y - h - w*lean];
   }
   const face = (radius,...corners) => panel(corners.map(p=>point(...p)),radius);
-  const front = (w,h) => xy(...point(w,h,107));
-  const shell = face(13,[-59,14,-106],[-59,56,-106],[59,56,-106],
-    [59,57,107],[59,14,107],[-59,14,107]) +
-    face(9,[-56,45,-102],[-48,94,-91],[48,94,-91],[48,94,33],
-      [57,47,65],[-57,47,65]);
-  const roof = face(11,[-50,90,-94],[-47,96,-94],[47,96,-94],
-    [50,96,37],[50,90,37],[-50,90,37]);
-  const trimStart = 31 - 116*Math.min(1,s*2);
-  const trim = 'M'+xy(...point(-45,91,trimStart))+'L'+xy(...point(-45,91,31))+' '+xy(...point(45,91,31));
-  let glass = face(8,[-45,61,56],[-39,84,35],[39,84,35],[45,61,56]);
-  if (s>.04) glass += face(5,[-51,61,42],[-43,84,22],[-43,84,-29],[-51,61,-29]) +
-    face(6,[-51,61,-38],[-43,84,-38],[-43,84,-81],[-51,61,-90]);
-  const grille = face(5,[-24,41,107],[24,41,107],[20,22,107],[-20,22,107]);
-  const lamps = [-40,40].map(w=>'M'+front(w-11,40)+'a'+round(11*c)+
-    ' 11 0 1 0 '+xy(22*c,0)+'a'+round(11*c)+' 11 0 1 0 '+xy(-22*c,0)).join('');
+  const shell = face(11,[-59,14,-106],[-59,56,-106],[-59,56,107],
+    [59,56,107],[59,14,107],[59,14,-106]) +
+    face(9,[-56,46,-102],[-48,94,-91],[-48,94,33],[48,94,33],
+      [57,47,65],[57,47,-102]);
+  const roof = face(10,[-51,90,-94],[-49,98,-94],[-49,98,37],
+    [49,98,37],[51,90,37],[51,90,-94]);
+  const trimEnd = -91 + 122*Math.min(1,s*2);
+  const trim = 'M'+xy(...point(-45,91,-91))+'L'+xy(...point(45,91,-91))+' '+xy(...point(45,91,trimEnd));
+  let glass = face(7,[-43,60,-99],[-39,84,-92],[39,84,-92],[43,60,-99]);
+  if (s>.04) glass += face(5,[51,61,42],[43,84,22],[43,84,-29],[51,61,-29]) +
+    face(6,[51,61,-38],[43,84,-38],[43,84,-81],[51,61,-90]);
+  const plate = face(2,[-16,42,-107],[16,42,-107],[16,31,-107],[-16,31,-107]);
+  const lamps = [-43,43].map(w=>face(4,[w-6,51,-106],[w+6,51,-106],
+    [w+6,31,-106],[w-6,31,-106])).join('');
+  const bumper = 'M'+xy(...point(-51,23,-107))+'L'+xy(...point(51,23,-107));
   const mirrors = [-1,1].map(side=>face(4,[side*53,60,47],[side*67,64,47],
     [side*67,54,47],[side*53,53,47])).join('');
 
   let tyres = '', rims = '';
-  for (const z of [-76,76]) {
+  for (const z of [-axle,axle]) {
     const turn = z > 0 ? Math.abs(car.angle)*.7 : Math.abs(car.angle);
     const r = Math.sin(turn);
     for (const side of [-1,1]) {
-      const wx = side*49*c + z*s, wy = .09*(z*c-side*49*s)-19;
+      const [wx,ground] = contact(side*halfTrack,z,c,s), wy = ground-19;
       const half = 10*Math.cos(turn);
       tyres += 'M'+xy(wx-half,wy-19)+'h'+round(half*2)+'a'+xy(19*r,19)+
         ' 0 0 1 0 38h-'+round(half*2)+'a'+xy(19*r,19)+' 0 0 1 0-38Z';
-      if (side === -1 && r>.08) {
-        const cx = wx - 6*Math.cos(turn);
+      if (side === 1 && r>.08) {
+        const cx = wx + 6*Math.cos(turn);
         rims += 'M'+xy(cx-9*r,wy)+'a'+xy(9*r,9)+' 0 1 0 '+xy(18*r,0)+
           'a'+xy(9*r,9)+' 0 1 0 '+xy(-18*r,0) +
           'M'+xy(cx-22*r,wy)+'a'+xy(22*r,22)+' 0 0 1 '+xy(44*r,0)+
@@ -140,11 +122,11 @@ export function driftFrame(seconds) {
     }
   }
   return {
-    tracks: {d: tracks(t,car)},
+    tracks: {d: tracks(distance,car,camera)},
     mini: {transform:'translate('+xy(x,y)+') scale('+(mirror*scale).toFixed(3)+' '+scale.toFixed(3)+')'},
     tyres: {d:tyres}, shell: {d:shell}, roof: {d:roof}, trim: {d:trim}, glass: {d:glass},
-    lamps: {d:lamps}, grille: {d:grille}, mirrors: {d:mirrors},
-    slat: {d:'M'+front(-26,33)+'L'+front(26,33)},
+    lamps: {d:lamps}, plate: {d:plate}, mirrors: {d:mirrors},
+    bumper: {d:bumper},
     rims: {d:rims},
   };
 }
