@@ -14,8 +14,18 @@
   justify-content: space-between;
   background: var(--photo-canvas);
 }
-.box-title { display: flex; align-items: center; gap: 16px; }
-.box-sign { flex: none; width: clamp(58px, 8.8svh, 80px); height: auto; color: #242322; }
+.box-title { display: flex; align-items: center; gap: 16px; opacity: 0; }
+.box-dock { flex: none; width: clamp(58px, 8.8svh, 80px); aspect-ratio: 180 / 196; }
+.box-sign {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(66vw, 51dvh);
+  height: auto;
+  color: #242322;
+  z-index: 1;
+  pointer-events: none;
+}
 .box-bar h1 {
   margin: 0;
   font-size: 17px;
@@ -40,10 +50,10 @@
 .box-project figcaption { font-variant-numeric: tabular-nums; color: var(--photo-secondary); }
 .box-project figcaption span { margin-left: 8px; }
 
-/* The masthead scrolls away while the print stays at the viewport center. */
-.box-ready .gallery-header { position: absolute; inset: 0 0 auto; }
+/* Center the sign before the module loads and keep a native link to the grid. */
+.gallery-header { position: absolute; inset: 0 0 auto; }
 .box-ready .box-track { height: calc(100dvh + var(--steps) * max(85svh, 544px)); }
-.box-ready .box-stage {
+.box-stage {
   position: sticky;
   top: 0;
   height: 100dvh;
@@ -73,7 +83,8 @@
   .box-tools { gap: clamp(10px, 8vw - 13px, 18px); }
   .box-bar h1 { font-size: 15px; }
   .box-title { gap: 10px; }
-  .box-sign { width: 58px; }
+  .box-dock { width: 58px; }
+  .box-sign { width: min(66vw, 51dvh, max(100px, 90dvh - 250px)); }
   .box-title p { margin-top: 3px; font-size: 13px; }
   .box-scroll { bottom: 100%; }
   .box-bar a { gap: 6px; }
@@ -81,12 +92,13 @@
 }
 @media (max-height: 520px) {
   .box-bar { padding-block: 0; }
-  .box-sign { width: 44px; }
+  .box-dock { width: 44px; }
   .box-scroll { display: none; }
-  .box-ready .gallery-header { padding-block: 0; min-height: 0; }
-  .box-ready .gallery-brand { min-height: 44px; padding-block: 0; }
+  .gallery-header { padding-block: 0; min-height: 0; }
+  .gallery-brand { min-height: 44px; padding-block: 0; }
 }
 @media print {
-  .box-ready .box-track, .box-ready .box-stage { height: auto; position: static; }
-  .box-tools, .box-scroll, .box-scene, .box-return { display: none; }
+  .box-ready .box-track, .box-stage { height: auto; position: static; }
+  .box-title { opacity: 1 !important; }
+  .box-sign, .box-dock, .box-tools, .box-scroll, .box-scene, .box-return { display: none; }
 }

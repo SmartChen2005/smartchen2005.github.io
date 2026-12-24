@@ -55,7 +55,10 @@ const box=fs.readFileSync(new URL(boxRoute,gallery),'utf8');
 assert(box.includes('<h1 id="box-title">The Box</h1>') && photography.includes('the box, sometimes more subtle'));
 const sign=box.match(/<svg class="box-sign"[\s\S]*?<\/svg>/)?.[0];
 assert(sign?.includes('aria-label="Don’t block the box"') && sign.includes('class="box-cross"'));
-assert(!photography.includes('class="box-sign"'),'The street sign belongs to the exhibition, not the Gallery cover');
+const boxCover=photography.split('href="the-box-project/"')[1].split('</a>')[0];
+assert(boxCover.includes(sign) && !boxCover.includes('<img'),'The Gallery cover uses the same street sign without a photograph');
+assert.equal(box.split('class="box-sign"').length,2,'A single sign moves into the caption');
+assert(box.includes('class="box-dock"') && box.includes('class="box-number" aria-live="polite" hidden'));
 const editor=fs.readFileSync(new URL(editorRoute,gallery),'utf8');
 const all=[...editor.matchAll(/<li data-id="([^"]+)"( data-removed hidden)?>[\s\S]*?<input type="checkbox"( checked)?>/g)]
   .map(([,id,removed,checked])=>({id,selected:!!checked,removed:!!removed}));

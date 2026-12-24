@@ -65,30 +65,28 @@ const cards = layout.map(item => ({ ...catalogue.find(work => work.id === item.i
 const works = cards.filter(work => !work.removed);
 const removedWorks = cards.filter(work => work.removed);
 const sequence = works.filter(work => work.selected);
-const first = sequence[0] || works[0];
 export const boxProject = {
   id: 'the-box-project', title: 'The Box', category: 'Photography',
   summary: 'the box, sometimes more subtle',
-  cover: first.cover, width: first.image.width, height: first.image.height, alt: first.alt,
 };
 
 // Redraw the photographed street sign with its own condensed lettering.
 // Each arm of the X starts at a corner so the center can open on scroll.
-function streetSign() {
+export function streetSign() {
   const crossings = [0, 90, 180, 270].map(angle =>
     `<g transform="rotate(${angle} 90 98)">
       <path d="M66 48v23q0 3 -3 3H40M66 53h48M66 69h48"/>
       <path stroke-width="1.6" d="M70 53v16m4 0V53m4 0v16m4 0V53m4 0v16m4 0V53m4 0v16m4 0V53m4 0v16m4 0V53m4 0v16"/>
     </g>`).join('');
   return `<svg class="box-sign" viewBox="0 0 180 196" width="72" height="78.4" role="img" aria-label="Don’t block the box" fill="none" stroke="currentColor">
-    <rect x="4" y="4" width="172" height="188" rx="8" stroke-width="4"/>
+    <rect x="4" y="4" width="172" height="188" rx="8" fill="white" stroke-width="4"/>
     <g stroke-width="3.1" stroke-linecap="square">
       <path d="M16 39V16h4c5 0 6 4 6 11.5S25 39 20 39Z"/>
       <ellipse cx="37" cy="27.5" rx="5" ry="11.8"/>
-      <path d="M49 39V16l10 23V16M65 16v2l-1 2M71 16h10m-5 0v23
+      <path d="M49 39V16.5l10 22V16M65 16v2l-1 2M71 16h10m-5 0v23
         M93 39V16h5c7 0 7 11 0 11h-5 5c7.5 0 7.5 12 0 12Z
         M110 16v23h7M148 21c-1-8-10-9-10 6.5s9 14.5 10 6
-        M155 16v23m10-23-10 14m5-6 6 15"/>
+        M155 16v23m10-23-9 13m4-5 6 15"/>
       <ellipse cx="127" cy="27.5" rx="5" ry="11.8"/>
     </g>
     <g stroke="#ae3640" stroke-width="2.5">
@@ -127,14 +125,15 @@ export function renderBoxProject() {
       <div class="box-scene" aria-hidden="true" hidden>
         <div class="box-opening"></div>
       </div>
+      ${streetSign()}
       <div class="box-bar">
         <div class="box-title">
-          ${streetSign()}
+          <span class="box-dock" aria-hidden="true"></span>
           <div><h1 id="box-title">${boxProject.title}</h1><p>${boxProject.summary}</p></div>
         </div>
         <button class="box-scroll" type="button" aria-label="Scroll to next work" hidden><svg aria-hidden="true" width="12" height="18" viewBox="0 0 12 18"><path d="M6 1v15m-5-5 5 5 5-5" stroke="currentColor" fill="none"/></svg></button>
-        <div class="box-tools" hidden>
-          <span aria-live="polite"><span class="box-current">1</span> / <span class="box-count">${sequence.length}</span></span>
+        <div class="box-tools">
+          <span class="box-number" aria-live="polite" hidden><span class="box-current">1</span> / <span class="box-count">${sequence.length}</span></span>
           <a href="#index">Index</a>
         </div>
       </div>

@@ -4,6 +4,10 @@ const track = document.querySelector('.box-track');
 const stage = track.querySelector('.box-stage');
 const scene = stage.querySelector('.box-scene');
 const opening = scene.querySelector('.box-opening');
+const sign = stage.querySelector('.box-sign');
+const dock = stage.querySelector('.box-dock');
+const title = stage.querySelector('.box-title');
+const number = stage.querySelector('.box-number');
 const crossing = stage.querySelector('.box-cross');
 const scrollButton = stage.querySelector('.box-scroll');
 const counter = stage.querySelector('.box-current');
@@ -38,9 +42,12 @@ const catalogue = [...grid.children].map(figure => {
 });
 const prints = catalogue.filter(work => work.selected);
 const last = prints.length - 1;
+// The unnumbered sign occupies a shorter scroll interval before print 0.
+const introSteps = .72;
+const steps = introSteps + Math.max(0, last);
 const clamp = n => Math.min(1, Math.max(0, n));
 const smooth = n => clamp(n) ** 2 * (3 - 2 * clamp(n));
-let width, height, step, position, current, animation;
+let width, height, step, position, current, animation, destination, next;
 
 // Use a live, silent loop wherever the film appears, including the index.
 const loops = new IntersectionObserver(entries => {
@@ -81,10 +88,25 @@ function place(print, x, y, scale) {
   print.image.style.transform = `translate(-50%, -50%) translate(${x}px,${y}px) scale(${scale})`;
 }
 
+function paintSign(value) {
+  const t = reduced.matches ? Math.round(clamp(value + 1)) : clamp(value + 1);
+  const move = smooth(t / .87);
+  const scale = 1 + (destination.scale - 1) * smooth(t / .81);
+  sign.style.transform = `translate(${destination.x * move}px, ${destination.y * move}px) scale(${scale})`;
+  scene.style.opacity = smooth((t - .54) / .41);
+  title.style.opacity = smooth((t - .8) / .18);
+  number.hidden = !prints.length || t < .8;
+  number.style.opacity = title.style.opacity;
+  return t;
+}
+
 function paint(value) {
+  const intro = value < 0 || position < 0 || current == null ? paintSign(value) : 1;
   position = value;
-  const i = reduced.matches ? Math.round(value) : Math.floor(value);
-  const t = reduced.matches ? 0 : smooth((value - i - (i ? .08 : 0)) / (i ? .82 : .9));
+  if (!prints.length) return;
+  const frame = Math.max(0, value);
+  const i = reduced.matches ? Math.round(frame) : Math.floor(frame);
+  const t = reduced.matches ? 0 : smooth((frame - i - .08) / .82);
   const front = prints[i], back = prints[i+1];
   if (current !== i) {
     current = i;
@@ -97,8 +119,9 @@ function paint(value) {
   const visible = t < .55 ? i : i + 1;
   const label = String(visible + 1);
   if (counter.textContent !== label) counter.textContent = label;
-  scrollButton.hidden = visible === last;
-  scrollButton.classList.toggle('in-motion', t > .04 && t < .96);
+  next = intro < .95 ? 0 : visible + 1;
+  scrollButton.hidden = next > last;
+  scrollButton.classList.toggle('in-motion', (intro > .04 && intro < .95) || (t > .04 && t < .96));
   // Clear the junction as the next print appears, then close it again.
   crossing.style.strokeDashoffset = smooth((t - .1) / .35) - smooth((t - .55) / .35);
   opening.hidden = !back || t <= .1;
@@ -128,14 +151,29 @@ function paint(value) {
   place(back, x, y, .9 + .1 * t);
 }
 
+function scrollFor(i) {
+  return i < 0 ? 0 : step * (introSteps + i);
+}
+
 function progress() {
-  return Math.max(0, Math.min(last, scrollY / step));
+  const frame = scrollY / step - introSteps;
+  if (frame < 0) return Math.max(-1, frame / introSteps);
+  return Math.min(Math.max(0, last), frame);
 }
 
 function measure() {
   width = stage.clientWidth;
   height = stage.clientHeight;
-  step = last > 0 ? (track.offsetHeight - height) / last : 1;
+  step = (track.offsetHeight - height) / steps;
+  // The dock stays in the caption layout. Measure it independently of the
+  // moving SVG, including when resizing midway through the opening.
+  const target = dock.getBoundingClientRect();
+  const bounds = stage.getBoundingClientRect();
+  destination = {
+    x: target.left + target.width / 2 - bounds.left - width / 2,
+    y: target.top + target.height / 2 - bounds.top - height / 2,
+    scale: target.width / sign.clientWidth,
+  };
   const available = Math.min(height * .62, height - 2 * Math.max(
     document.querySelector('.gallery-header').offsetHeight + 12,
     stage.querySelector('.box-bar').offsetHeight + (width <= 700 && height > 520 ? 48 : 12)
@@ -172,7 +210,7 @@ function jump(i) {
     return;
   }
   if (location.hash === '#index') history.replaceState(null, '', location.pathname + location.search);
-  window.scrollTo(0, step * Math.max(0, i));
+  window.scrollTo(0, scrollFor(i));
   paint(progress());
   stage.querySelector('.box-tools a').focus({preventScroll:true});
 }
@@ -217,29 +255,27 @@ catalogue.forEach((item, i) => item.link.addEventListener('click', event => {
   else showWork(i);
 }));
 scrollButton.addEventListener('click', event => {
-  const next = Number(counter.textContent);
   if (reduced.matches || !event.detail) jump(next);
-  else window.scrollTo({top: next * step, behavior: 'smooth'});
+  else window.scrollTo({top: scrollFor(next), behavior: 'smooth'});
 });
 window.addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
   const delta = event.key === 'ArrowRight' ? 1 : -1;
   if (viewer.open) showWork(selected + delta);
-  else if (last >= 0 && scrollY <= last * step + 1) jump(Math.round(position) + delta);
+  else if (scrollY <= scrollFor(Math.max(0, last)) + 1) jump(Math.round(position) + delta);
   else return;
   event.preventDefault();
 });
 
-if (prints.length) {
-  track.style.setProperty('--steps', last);
-  stage.querySelector('.box-count').textContent = prints.length;
-  window.addEventListener('scroll', () => {
-    if (!animation) animation = requestAnimationFrame(tick);
-  }, {passive:true});
-  reduced.addEventListener('change', measure);
-  document.documentElement.classList.add('box-ready');
-  scene.hidden = stage.querySelector('.box-tools').hidden = index.querySelector('.box-return').hidden = false;
-  measure();
-  new ResizeObserver(measure).observe(stage);
-}
+track.style.setProperty('--steps', steps);
+stage.querySelector('.box-count').textContent = prints.length;
+window.addEventListener('scroll', () => {
+  if (!animation) animation = requestAnimationFrame(tick);
+}, {passive:true});
+reduced.addEventListener('change', measure);
+document.documentElement.classList.add('box-ready');
+scene.hidden = !prints.length;
+index.querySelector('.box-return').hidden = false;
+measure();
+new ResizeObserver(measure).observe(stage);

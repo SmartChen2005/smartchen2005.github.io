@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-23 — Open The Box with the Gallery sign
+
+- The Photography listing and exhibition share the inline `streetSign()` artwork. The Gallery cover stays the same when the photographer changes the first selection. Both pages opt in to native sign transitions before the external styles load.
+- The exhibition starts on the centered sign. Scroll progress from −1 to 0 moves the sign into the title row and reveals the first selection. The sign has no catalogue number. Index links jump to the selected work, while Back to sequence returns to the sign.
+- Regenerate with `node tools/render-gallery.mjs`. Test the Gallery link, forward and reverse scroll, direct Index jumps, keyboard and reduced motion. Verify the editor previews with zero, one and multiple selections.
+
 ### 2026-12-23 — Add the street sign to The Box
 
 - `streetSign()` in `tools/box-project.mjs` draws the lettering and intersection beside the project title. The reference photograph stays off the site. The sign has no catalogue number or slot in the editor.
