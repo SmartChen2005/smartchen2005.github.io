@@ -2,12 +2,12 @@ import { boxSignFrame, streetSign } from './box-project.mjs';
 import { crossingFrame } from '../dist/gallery/signs/crossing.mjs';
 import { laneFrame } from '../dist/gallery/signs/lane.mjs';
 import { driftFrame } from '../dist/gallery/signs/drift.mjs';
-import { digitPitch, startFrame } from '../dist/gallery/signs/start.mjs';
+import { digits, startFrame } from '../dist/gallery/signs/start.mjs';
 
 export const signsProject = {
   id: 'signs',
   title: 'Signs',
-  description: 'No right turn. Right turn only. A pedestrian takes up skateboarding. Right lane closed ahead. Don’t block the box. Three red lights turn green, the speed limit climbs and a Mini Cooper drifts.',
+  description: 'No right turn. Right turn only. A pedestrian takes up skateboarding. Right lane closed ahead. Don’t block the box. Three red lights turn green and a speedometer follows a Mini Cooper through two bends.',
 };
 
 // Match the printed line on The Box after each SVG is scaled to the page.
@@ -164,45 +164,26 @@ function signalSign() {
   </svg>`;
 }
 
-// Draw the two counters from one set of tabular digits. The shared
-// window crops the rolling numerals without changing the sign's label.
-const speedDigits = [
-  'M47 0C15 0 4 26 4 61S15 122 47 122 90 96 90 61 79 0 47 0Z',
-  'M17 24L49 0V122M18 122H81',
-  'M5 30Q12 0 48 0C88 0 101 36 73 63L5 122H91',
-  'M5 12Q20 0 45 0C97 0 99 56 46 56H35M46 56C103 56 103 122 45 122Q20 122 3 111',
-  'M72 133V0H63L0 84H96',
-  'M86 2H14L10 55C33 44 90 43 90 84C90 124 43 133 3 111',
-  'M83 8C42-15 5 10 5 68C5 104 19 122 49 122C102 122 103 46 53 46Q23 46 6 70',
-  'M0 2H90L31 126',
-  'M47 57C-4 57-4 0 47 0S98 57 47 57C-12 57-12 122 47 122S106 57 47 57Z',
-  'M11 114C52 137 89 112 89 54C89 18 75 0 45 0C-8 0-9 76 41 76Q71 76 88 52',
-];
-
 function speedSign() {
   const part = partRenderer(startFrame(0).parts);
-  return `<svg class="speed-sign" viewBox="0 0 320 400" width="320" height="400" aria-hidden="true" fill="none" stroke="#090909">
+  // 0 to 120 mph in five-mile divisions. Keep the high-speed sector red.
+  const ticks = Array.from({length:25}, (_,i) => {
+    const major = i%4 === 0;
+    return `<path transform="rotate(${i*7.5} 160 162)" d="M34 162h${major?32:17}" stroke-width="${major?10:6}"${i>=20?' stroke="#df352d"':''}/>`;
+  });
+  return `<svg class="speed-sign" viewBox="0 0 320 400" width="320" height="400" aria-hidden="true" fill="#090909">
     <rect x="9" y="9" width="302" height="382" rx="17" fill="white" stroke="#242322" stroke-width="${frameWidth(400)}"/>
-    <g transform="translate(4 0)" stroke-width="7" stroke-linejoin="round">
-      <path d="M74 64C74 46 40 47 40 63S75 73 75 89S39 106 39 87
-        M88 103V52H108C128 52 128 79 108 79H88
-        M169 52H136V101H169M136 76H166
-        M217 52H184V101H217M184 76H214
-        M231 52H248C282 52 282 101 248 101H231Z"/>
-      <path d="M65 129V178H96M110 129V181
-        M128 181V130L149 178 170 130V181M188 129V181
-        M202 132H246M224 132V181"/>
+    <g stroke="#090909">
+      ${ticks.join('\n      ')}
     </g>
-    <defs>
-      <clipPath id="speed-window"><rect x="25" y="201" width="270" height="166"/></clipPath>
-      <g id="speed-drum" stroke-width="20" stroke-linejoin="round">
-        ${speedDigits.map((d,i)=>`<path transform="translate(0 ${223+i*digitPitch})" d="${d}"/>`).join('\n        ')}
-      </g>
-    </defs>
-    <g clip-path="url(#speed-window)">
-      <use x="47" href="#speed-drum" ${part('tens')}/>
-      <use x="179" href="#speed-drum" ${part('units')}/>
+    <path ${part('needle')} fill="#df352d" d="M73 160L160 153V171L73 164Z"/>
+    <circle cx="160" cy="162" r="15"/>
+    <g transform="translate(43 186) skewX(-6)">
+      ${['hundreds','tens','units'].map((name,i) =>
+        `<g transform="translate(${i*88} 0)"><path fill="#efefed" d="${digits[8]}"/><path ${part(name)}/></g>`).join('\n      ')}
     </g>
+    <path fill="none" stroke="#090909" stroke-width="9" stroke-linejoin="round"
+      d="M96 365V327L113 354L130 327V365M149 365V327H167C185 327 185 349 167 349H149M194 323V365M194 344H224M224 323V365"/>
   </svg>`;
 }
 
@@ -254,7 +235,7 @@ export function renderSigns() {
       <button class="signal-control" type="button" aria-label="Traffic lights. Advance the start sequence" disabled>
         ${signalSign()}
       </button>
-      <button class="speed-control" type="button" aria-label="Speed limit 55. Advance the start sequence" disabled>
+      <button class="speed-control" type="button" aria-label="Speedometer, 0 miles per hour. Advance the start sequence" disabled>
         ${speedSign()}
       </button>
       <button class="drift-control" type="button" aria-label="Slippery road. Drift the Mini Cooper" disabled>

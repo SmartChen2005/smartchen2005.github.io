@@ -1,7 +1,5 @@
 // Chase view. Positive depth points away from the viewer, up the road.
-export const driftCycle = 6;
-export const sideways = 1.75;
-export const drifting = t => t >= 1 && t < 5;
+export const drifting = progress => progress >= 1/6 && progress < 5/6;
 const pitch = .14, axle = 76, halfTrack = 49;
 const rad = Math.PI / 180;
 const round = n => Math.round(n * 10) / 10;
@@ -70,9 +68,8 @@ function panel(points, radius) {
   return d + 'Z';
 }
 
-export function driftFrame(seconds) {
-  const phase = (seconds % driftCycle) / driftCycle;
-  const distance = period * (phase - .067*Math.sin(phase*2*Math.PI));
+export function driftFrame(progress) {
+  const distance = period * (progress % 1);
   const car = pose(distance);
   const {x,c,scale} = car, s = Math.abs(car.s);
   const y = 191 + 11*Math.sin(2*Math.PI*distance/period)**2;

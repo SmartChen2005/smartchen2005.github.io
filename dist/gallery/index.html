@@ -142,37 +142,44 @@
     <circle cx="200" cy="120" r="37" data-part="topLight" fill="#df352d"/>
     <circle cx="200" cy="200" r="37" data-part="middleLight" fill="#ffdb45"/>
     <circle cx="200" cy="280" r="37" data-part="bottomLight" fill="#54bb60"/>
-  </svg><svg class="speed-sign" viewBox="0 0 320 400" width="320" height="400" aria-hidden="true" fill="none" stroke="#090909">
+  </svg><svg class="speed-sign" viewBox="0 0 320 400" width="320" height="400" aria-hidden="true" fill="#090909">
     <rect x="9" y="9" width="302" height="382" rx="17" fill="white" stroke="#242322" stroke-width="8.1633"/>
-    <g transform="translate(4 0)" stroke-width="7" stroke-linejoin="round">
-      <path d="M74 64C74 46 40 47 40 63S75 73 75 89S39 106 39 87
-        M88 103V52H108C128 52 128 79 108 79H88
-        M169 52H136V101H169M136 76H166
-        M217 52H184V101H217M184 76H214
-        M231 52H248C282 52 282 101 248 101H231Z"/>
-      <path d="M65 129V178H96M110 129V181
-        M128 181V130L149 178 170 130V181M188 129V181
-        M202 132H246M224 132V181"/>
+    <g stroke="#090909">
+      <path transform="rotate(0 160 162)" d="M34 162h32" stroke-width="10"/>
+      <path transform="rotate(7.5 160 162)" d="M34 162h17" stroke-width="6"/>
+      <path transform="rotate(15 160 162)" d="M34 162h17" stroke-width="6"/>
+      <path transform="rotate(22.5 160 162)" d="M34 162h17" stroke-width="6"/>
+      <path transform="rotate(30 160 162)" d="M34 162h32" stroke-width="10"/>
+      <path transform="rotate(37.5 160 162)" d="M34 162h17" stroke-width="6"/>
+      <path transform="rotate(45 160 162)" d="M34 162h17" stroke-width="6"/>
+      <path transform="rotate(52.5 160 162)" d="M34 162h17" stroke-width="6"/>
+      <path transform="rotate(60 160 162)" d="M34 162h32" stroke-width="10"/>
+      <path transform="rotate(67.5 160 162)" d="M34 162h17" stroke-width="6"/>
+      <path transform="rotate(75 160 162)" d="M34 162h17" stroke-width="6"/>
+      <path transform="rotate(82.5 160 162)" d="M34 162h17" stroke-width="6"/>
+      <path transform="rotate(90 160 162)" d="M34 162h32" stroke-width="10"/>
+      <path transform="rotate(97.5 160 162)" d="M34 162h17" stroke-width="6"/>
+      <path transform="rotate(105 160 162)" d="M34 162h17" stroke-width="6"/>
+      <path transform="rotate(112.5 160 162)" d="M34 162h17" stroke-width="6"/>
+      <path transform="rotate(120 160 162)" d="M34 162h32" stroke-width="10"/>
+      <path transform="rotate(127.5 160 162)" d="M34 162h17" stroke-width="6"/>
+      <path transform="rotate(135 160 162)" d="M34 162h17" stroke-width="6"/>
+      <path transform="rotate(142.5 160 162)" d="M34 162h17" stroke-width="6"/>
+      <path transform="rotate(150 160 162)" d="M34 162h32" stroke-width="10" stroke="#df352d"/>
+      <path transform="rotate(157.5 160 162)" d="M34 162h17" stroke-width="6" stroke="#df352d"/>
+      <path transform="rotate(165 160 162)" d="M34 162h17" stroke-width="6" stroke="#df352d"/>
+      <path transform="rotate(172.5 160 162)" d="M34 162h17" stroke-width="6" stroke="#df352d"/>
+      <path transform="rotate(180 160 162)" d="M34 162h32" stroke-width="10" stroke="#df352d"/>
     </g>
-    <defs>
-      <clipPath id="speed-window"><rect x="25" y="201" width="270" height="166"/></clipPath>
-      <g id="speed-drum" stroke-width="20" stroke-linejoin="round">
-        <path transform="translate(0 223)" d="M47 0C15 0 4 26 4 61S15 122 47 122 90 96 90 61 79 0 47 0Z"/>
-        <path transform="translate(0 393)" d="M17 24L49 0V122M18 122H81"/>
-        <path transform="translate(0 563)" d="M5 30Q12 0 48 0C88 0 101 36 73 63L5 122H91"/>
-        <path transform="translate(0 733)" d="M5 12Q20 0 45 0C97 0 99 56 46 56H35M46 56C103 56 103 122 45 122Q20 122 3 111"/>
-        <path transform="translate(0 903)" d="M72 133V0H63L0 84H96"/>
-        <path transform="translate(0 1073)" d="M86 2H14L10 55C33 44 90 43 90 84C90 124 43 133 3 111"/>
-        <path transform="translate(0 1243)" d="M83 8C42-15 5 10 5 68C5 104 19 122 49 122C102 122 103 46 53 46Q23 46 6 70"/>
-        <path transform="translate(0 1413)" d="M0 2H90L31 126"/>
-        <path transform="translate(0 1583)" d="M47 57C-4 57-4 0 47 0S98 57 47 57C-12 57-12 122 47 122S106 57 47 57Z"/>
-        <path transform="translate(0 1753)" d="M11 114C52 137 89 112 89 54C89 18 75 0 45 0C-8 0-9 76 41 76Q71 76 88 52"/>
-      </g>
-    </defs>
-    <g clip-path="url(#speed-window)">
-      <use x="47" href="#speed-drum" data-part="tens" transform="translate(0 -850)"/>
-      <use x="179" href="#speed-drum" data-part="units" transform="translate(0 -850)"/>
+    <path data-part="needle" transform="rotate(0.00 160 162)" fill="#df352d" d="M73 160L160 153V171L73 164Z"/>
+    <circle cx="160" cy="162" r="15"/>
+    <g transform="translate(43 186) skewX(-6)">
+      <g transform="translate(0 0)"><path fill="#efefed" d="M5 2H67L55 16H17ZM70 5V54L63 60L55 53V20ZM70 115V66L63 60L55 67V100ZM5 118H67L55 104H17ZM2 115V66L9 60L17 67V100ZM2 5V54L9 60L17 53V20ZM11 60L19 53H53L61 60L53 67H19Z"/><path data-part="hundreds" d=""/></g>
+      <g transform="translate(88 0)"><path fill="#efefed" d="M5 2H67L55 16H17ZM70 5V54L63 60L55 53V20ZM70 115V66L63 60L55 67V100ZM5 118H67L55 104H17ZM2 115V66L9 60L17 67V100ZM2 5V54L9 60L17 53V20ZM11 60L19 53H53L61 60L53 67H19Z"/><path data-part="tens" d=""/></g>
+      <g transform="translate(176 0)"><path fill="#efefed" d="M5 2H67L55 16H17ZM70 5V54L63 60L55 53V20ZM70 115V66L63 60L55 67V100ZM5 118H67L55 104H17ZM2 115V66L9 60L17 67V100ZM2 5V54L9 60L17 53V20ZM11 60L19 53H53L61 60L53 67H19Z"/><path data-part="units" d="M5 2H67L55 16H17ZM70 5V54L63 60L55 53V20ZM70 115V66L63 60L55 67V100ZM5 118H67L55 104H17ZM2 115V66L9 60L17 67V100ZM2 5V54L9 60L17 53V20Z"/></g>
     </g>
+    <path fill="none" stroke="#090909" stroke-width="9" stroke-linejoin="round"
+      d="M96 365V327L113 354L130 327V365M149 365V327H167C185 327 185 349 167 349H149M194 323V365M194 344H224M224 323V365"/>
   </svg><svg class="drift-sign" viewBox="0 0 400 400" width="400" height="400" aria-hidden="true" fill="#090909">
     <g transform="rotate(45 200 200)">
       <rect x="56" y="56" width="288" height="288" rx="12" fill="#ffda21"/>

@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { crossingFrame, cycle, onBoard, riding } from '../dist/gallery/signs/crossing.mjs';
 import { laneFrame, laneCycle, held, underConstruction } from '../dist/gallery/signs/lane.mjs';
-import { driftFrame, driftCycle, sideways, drifting } from '../dist/gallery/signs/drift.mjs';
-import { digitPitch, launchAt, startCycle, startFrame } from '../dist/gallery/signs/start.mjs';
+import { driftFrame, drifting } from '../dist/gallery/signs/drift.mjs';
+import { digits, firstBendAt, launchAt, startCycle, startFrame } from '../dist/gallery/signs/start.mjs';
 import { decodeLayout, encodeLayout } from '../dist/gallery/the-box-project/layout.mjs';
 import { fileURLToPath } from 'node:url';
 const root=new URL('../',import.meta.url), gallery=new URL('dist/gallery/',root);
@@ -114,8 +114,10 @@ for(const html of [stillsSection, signs]){
   const scale=['crossing','lane','signal','drift'].includes(name)?1.13:1;
   assert(Math.abs(stroke*scale/height-4/196)<1e-6,`${name} border matches The Box at display size`);
  }
- assert.equal(html.split('id="speed-window"').length,2,'One window for both drums');
- assert.equal(html.split('href="#speed-drum"').length,3,'Both drums reuse the same numerals');
+ for(const part of ['needle','hundreds','tens','units']){
+  const [[key,value]]=Object.entries(startFrame(0).parts[part]);
+  assert(html.includes(`data-part="${part}" ${key}="${value}"`),'Speedometer starts at rest on both pages');
+ }
  assert.equal(html.split('id="turn-window"').length,2,'One clipping window for the moving lettering');
 }
 assert(signs.includes('href="../the-box-project/"') && signs.includes('class="signs-playback"'));
@@ -126,20 +128,32 @@ const original=startFrame(0), stop=startFrame(original.next), go=startFrame(stop
 const colors=frame=>['topLight','middleLight','bottomLight'].map(part=>frame.parts[part].fill);
 const [red,amber,green]=colors(original);
 assert.equal(new Set([red,amber,green]).size,3);
-assert.deepEqual([original.limit,stop.limit,go.limit],[55,0,99]);
+assert(signs.includes('Speedometer, 0 miles per hour'));
+assert.deepEqual([original.mph,stop.mph,go.mph],[0,0,112]);
 assert.deepEqual(colors(stop),[red,red,red]);
 assert.deepEqual(colors(go),[green,green,green]);
 assert.deepEqual(startFrame(go.next),original);
 assert.deepEqual(startFrame(startCycle),original);
-assert.equal(startFrame(launchAt).carTime,0);
-assert(startFrame(launchAt+.1).carTime>0);
-for(const [t,limit,reds] of [[0,55,1],[2,35,1],[2.7,15,2],[3.8,0,3],[5.1,25,0],[5.8,55,0],[6.4,75,0],[7.4,99,0]]){
- const frame=startFrame(t);
- assert.equal(colors(frame).filter(color=>color===red).length,reds);
- assert.equal(frame.limit,limit);
- assert.equal(frame.parts.tens.transform,`translate(0 ${-Math.floor(limit/10)*digitPitch})`);
- assert.equal(frame.parts.units.transform,`translate(0 ${-(limit%10)*digitPitch})`);
- if(reds)assert.equal(frame.carTime,0,'Mini waits for the green lights');
+assert.deepEqual(startFrame(startCycle-.01),original,'Stopped before the loop repeats');
+for(const [dt,mph] of [[0,0],[.9,34],[1.02,34],[2.5,77],[3.24,47],[5.56,112],[6.7,60],[7.36,75],[8.5,0]]){
+ assert.equal(startFrame(launchAt+dt).mph,mph);
+}
+assert.equal(new Set(digits).size,10);
+// Compare equal intervals at the two constant-speed sections.
+const travel=dt=>startFrame(launchAt+dt+.1).progress-startFrame(launchAt+dt).progress;
+assert(Math.abs(travel(5.6)/travel(.9)-112/34)<1e-8,'Travel is proportional to the speed on the dial');
+let previous=startFrame(0);
+for(let i=1;i<=startCycle*60;i++){
+ const t=i/60, frame=startFrame(t);
+ const {mph,parts,progress}=frame;
+ if(t<=launchAt)assert.deepEqual([progress,mph],[0,0],'Car waits at zero until green');
+ assert(Math.abs(mph-previous.mph)<=2,'No jumps on acceleration or braking');
+ const angle=Number(parts.needle.transform.match(/rotate\(([\d.]+)/)[1]);
+ assert(Math.abs(angle/1.5-mph)<=.51,'Pointer agrees with the digital readout');
+ const display=['hundreds','tens','units'].map(name=>parts[name].d ? digits.indexOf(parts[name].d) : '').join('');
+ assert.equal(display,String(mph));
+ if(mph>0)assert(progress>previous.progress && progress<1,'The car moves forward when braking');
+ previous=frame;
 }
 assert(signs.includes('class="lane-control"') && signs.includes('Right lane closed ahead.'));
 const laneOpen=laneFrame(0), laneWork=laneFrame(held);
@@ -162,8 +176,9 @@ assert.notDeepEqual(skatingFrame.wheels,walkingFrame.wheels,'The wheels unfold')
 // The inner edge of the rotated 270-unit square is 135 minus half its stroke.
 const insideDiamond=(x,y,radius)=>(Math.abs(x-200)+Math.abs(y-200))/Math.SQRT2+radius<131.5;
 assert(signs.includes('class="drift-control"') && signs.includes('Drift the Mini Cooper'));
+const sideways=startFrame(firstBendAt).progress;
 const parked=driftFrame(0), sliding=driftFrame(sideways);
-assert.deepEqual(driftFrame(driftCycle),parked,'The Mini returns to the warning sign');
+assert.deepEqual(driftFrame(1),parked,'The Mini returns to the warning sign');
 assert(!drifting(0) && drifting(sideways));
 assert.notDeepEqual(sliding.glass,parked.glass,'Turning exposes the side windows');
 assert.notDeepEqual(sliding.tracks,parked.tracks,'Tyre marks follow the drift');
@@ -189,8 +204,8 @@ function skidSamples(frame){
 }
 let previousMarks=skidSamples(parked);
 for(let i=1;i<=150;i++){
- const marks=skidSamples(driftFrame(driftCycle*i/150));
- // At 25 fps there can be zero, one or two new road samples. Both
+ const marks=skidSamples(driftFrame(i/150));
+ // At these intervals there can be zero, one or two new road samples. Both
  // existing trails must translate together, including at the loop seam.
  assert([0,1,2].some(added=>{
   const dy=marks[0][added][1]-previousMarks[0][0][1];

@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-24 — Show the Mini’s speed in Signs
+
+- The Visual cover and exhibition now share a speedometer drawn by `tools/gallery-signs.mjs`. Its red pointer and three digits read from the same speed curve in `dist/gallery/signs/start.mjs`.
+- The 12-second loop integrates speed to obtain the Mini’s progress through one S bend. `dist/gallery/signs/drift.mjs` draws the car and tyre marks from that fraction of the route. Adjust the speed curve in seconds from green.
+- Run `node tools/render-gallery.mjs`, `node tools/test-gallery.mjs` and `node tools/validate-site.mjs`. Check the stationary red lights, gear changes, braking, loop seam and paused readings.
+
 ### 2026-12-24 — Pair the signal and speed limit with the Mini in Signs
 
 - The supplied road-sign reference guided the new inline signal and SPEED LIMIT 55 artwork. `tools/gallery-signs.mjs` converts the stroke ratio from `boxSignFrame` in `tools/box-project.mjs` to each viewBox, accounting for the diamond scale. Keep the scale in sync with `dist/gallery/signs/signs.css`.

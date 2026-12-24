@@ -1,7 +1,7 @@
 import { crossingFrame, cycle, onBoard, riding } from './crossing.mjs?rev=1';
 import { laneFrame, laneCycle, underConstruction, held } from './lane.mjs?rev=1';
-import { driftFrame, drifting, sideways } from './drift.mjs?rev=2';
-import { launchAt, startCycle, startFrame } from './start.mjs?rev=1';
+import { driftFrame, drifting } from './drift.mjs?rev=3';
+import { firstBendAt, startCycle, startFrame } from './start.mjs?rev=2';
 
 const turn = document.querySelector('.turn-control');
 const crossing = document.querySelector('.crossing-control');
@@ -58,15 +58,21 @@ function drawStart(seconds) {
   startTime = seconds;
   const frame = startFrame(seconds);
   if (frame.signal !== start.signal) signal.setAttribute('aria-label', frame.signal + '. Advance the start sequence');
-  if (frame.limit !== start.limit) speed.setAttribute('aria-label', 'Speed limit ' + frame.limit + '. Advance the start sequence');
-  if (drifting(frame.carTime) !== drifting(start.carTime)) {
-    drift.setAttribute('aria-label', drifting(frame.carTime) ? 'Mini Cooper drifting. Straighten up' : parkedLabel);
+  if (drifting(frame.progress) !== drifting(start.progress)) {
+    drift.setAttribute('aria-label', drifting(frame.progress) ? 'Mini Cooper drifting. Straighten up' : parkedLabel);
   }
-  if (frame.carTime !== start.carTime) paintCar(driftFrame(frame.carTime));
+  if (frame.progress !== start.progress) paintCar(driftFrame(frame.progress));
   paintStart(frame.parts);
   start = frame;
+  if (!playing) describeSpeed();
 }
-drift.addEventListener('click', () => drawStart(drifting(start.carTime) ? 0 : launchAt + sideways));
+// Report the precise reading when stationary without renaming a focused
+// button on every frame of an automatic run.
+function describeSpeed() {
+  const reading = playing ? 'Speedometer' : 'Speedometer, ' + start.mph + ' miles per hour';
+  speed.setAttribute('aria-label', reading + '. Advance the start sequence');
+}
+drift.addEventListener('click', () => drawStart(drifting(start.progress) ? 0 : firstBendAt));
 drift.disabled = false;
 for (const button of [signal,speed]) {
   button.addEventListener('click', () => drawStart(start.next));
@@ -99,6 +105,7 @@ function switchSign() {
 
 function setPlayback(active) {
   playing = active;
+  describeSpeed();
   playback.classList.toggle('paused', !active);
   playback.querySelector('span').textContent = active ? 'Pause' : 'Play';
   schedule();
