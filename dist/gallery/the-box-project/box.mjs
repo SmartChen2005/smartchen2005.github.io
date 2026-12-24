@@ -4,6 +4,7 @@ const track = document.querySelector('.box-track');
 const stage = track.querySelector('.box-stage');
 const scene = stage.querySelector('.box-scene');
 const opening = scene.querySelector('.box-opening');
+const crossing = stage.querySelector('.box-cross');
 const scrollButton = stage.querySelector('.box-scroll');
 const counter = stage.querySelector('.box-current');
 const index = document.querySelector('#index');
@@ -98,6 +99,8 @@ function paint(value) {
   if (counter.textContent !== label) counter.textContent = label;
   scrollButton.hidden = visible === last;
   scrollButton.classList.toggle('in-motion', t > .04 && t < .96);
+  // Clear the junction as the next print appears, then close it again.
+  crossing.style.strokeDashoffset = smooth((t - .1) / .35) - smooth((t - .55) / .35);
   opening.hidden = !back || t <= .1;
   front.image.style.opacity = 1 - smooth((t - .31) / .58);
   if (!t || !back) {

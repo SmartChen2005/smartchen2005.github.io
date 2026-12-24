@@ -105,6 +105,11 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-23 — Add the street sign to The Box
+
+- `streetSign()` in `tools/box-project.mjs` draws the lettering and intersection beside the project title. The reference photograph stays off the site. The sign has no catalogue number or slot in the editor.
+- Use the existing opening progress in `box.mjs` to retract the four arms of the X during a transition. Reduced motion and an empty opening keep the sign still. After regenerating the Gallery, check the sign on narrow screens, scroll both ways and try the Index link.
+
 ### 2026-12-23 — Cap public photographs from The Box
 
 - Keep the 27 full-resolution files outside the website. Export JPEGs with orientation applied, original framing, embedded color profiles where present and no camera metadata. The maximum long edge is 2560 pixels. The smaller 2286-pixel work uses a 2048-pixel export. This applies to linked files and responsive images, including removed works.

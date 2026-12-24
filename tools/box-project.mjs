@@ -72,6 +72,42 @@ export const boxProject = {
   cover: first.cover, width: first.image.width, height: first.image.height, alt: first.alt,
 };
 
+// Redraw the photographed street sign with its own condensed lettering.
+// Each arm of the X starts at a corner so the center can open on scroll.
+function streetSign() {
+  const crossings = [0, 90, 180, 270].map(angle =>
+    `<g transform="rotate(${angle} 90 98)">
+      <path d="M66 48v23q0 3 -3 3H40M66 53h48M66 69h48"/>
+      <path stroke-width="1.6" d="M70 53v16m4 0V53m4 0v16m4 0V53m4 0v16m4 0V53m4 0v16m4 0V53m4 0v16m4 0V53m4 0v16"/>
+    </g>`).join('');
+  return `<svg class="box-sign" viewBox="0 0 180 196" width="72" height="78.4" role="img" aria-label="Don’t block the box" fill="none" stroke="currentColor">
+    <rect x="4" y="4" width="172" height="188" rx="8" stroke-width="4"/>
+    <g stroke-width="3.1" stroke-linecap="square">
+      <path d="M16 39V16h4c5 0 6 4 6 11.5S25 39 20 39Z"/>
+      <ellipse cx="37" cy="27.5" rx="5" ry="11.8"/>
+      <path d="M49 39V16l10 23V16M65 16v2l-1 2M71 16h10m-5 0v23
+        M93 39V16h5c7 0 7 11 0 11h-5 5c7.5 0 7.5 12 0 12Z
+        M110 16v23h7M148 21c-1-8-10-9-10 6.5s9 14.5 10 6
+        M155 16v23m10-23-10 14m5-6 6 15"/>
+      <ellipse cx="127" cy="27.5" rx="5" ry="11.8"/>
+    </g>
+    <g stroke="#ae3640" stroke-width="2.5">
+      ${crossings}
+      <rect x="69" y="77" width="42" height="42"/>
+      <g class="box-cross" stroke-dasharray="1 1">
+        <path pathLength="1" d="M69 77l21 21"/><path pathLength="1" d="M111 77 90 98"/>
+        <path pathLength="1" d="M69 119l21-21"/><path pathLength="1" d="M111 119 90 98"/>
+      </g>
+    </g>
+    <g stroke-width="3.8" stroke-linecap="square">
+      <path d="M23 157h14m-7 0v23M45 157v23m13 0v-23m0 11H45
+        M80 157H68v23h12m-12-12h10M100 180v-23h7c9 0 9 11 0 11h-7 7c10 0 10 12 0 12Z
+        M144 157l14 23m0-23-14 23"/>
+      <ellipse cx="129" cy="168.5" rx="7.2" ry="11.9"/>
+    </g>
+  </svg>`;
+}
+
 export function renderBoxProject() {
   const print = ({id, selected, cover, image, frame, alt, video}, i) => {
     const attributes = renditionAttributes(image, '../../', { sizes: 'auto, (max-width: 700px) 46vw, 24vw' });
@@ -92,7 +128,10 @@ export function renderBoxProject() {
         <div class="box-opening"></div>
       </div>
       <div class="box-bar">
-        <div class="box-title"><h1 id="box-title">${boxProject.title}</h1><p>${boxProject.summary}</p></div>
+        <div class="box-title">
+          ${streetSign()}
+          <div><h1 id="box-title">${boxProject.title}</h1><p>${boxProject.summary}</p></div>
+        </div>
         <button class="box-scroll" type="button" aria-label="Scroll to next work" hidden><svg aria-hidden="true" width="12" height="18" viewBox="0 0 12 18"><path d="M6 1v15m-5-5 5 5 5-5" stroke="currentColor" fill="none"/></svg></button>
         <div class="box-tools" hidden>
           <span aria-live="polite"><span class="box-current">1</span> / <span class="box-count">${sequence.length}</span></span>

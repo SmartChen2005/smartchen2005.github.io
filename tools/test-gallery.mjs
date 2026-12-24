@@ -53,6 +53,9 @@ assert.equal(photography.split('href="the-box-project/"').length,2);
 assert(photography.includes(`${(photography.match(/class="project-card /g)||[]).length} series`));
 const box=fs.readFileSync(new URL(boxRoute,gallery),'utf8');
 assert(box.includes('<h1 id="box-title">The Box</h1>') && photography.includes('the box, sometimes more subtle'));
+const sign=box.match(/<svg class="box-sign"[\s\S]*?<\/svg>/)?.[0];
+assert(sign?.includes('aria-label="Don’t block the box"') && sign.includes('class="box-cross"'));
+assert(!photography.includes('class="box-sign"'),'The street sign belongs to the exhibition, not the Gallery cover');
 const editor=fs.readFileSync(new URL(editorRoute,gallery),'utf8');
 const all=[...editor.matchAll(/<li data-id="([^"]+)"( data-removed hidden)?>[\s\S]*?<input type="checkbox"( checked)?>/g)]
   .map(([,id,removed,checked])=>({id,selected:!!checked,removed:!!removed}));
