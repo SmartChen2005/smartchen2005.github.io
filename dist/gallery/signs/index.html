@@ -4,8 +4,8 @@
     .box-sign { view-transition-name: box-sign; }
     ::view-transition-group(box-sign) { animation-duration: 320ms; animation-timing-function: cubic-bezier(.2,.7,.25,1); }
   }
-</style><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="No right turn. Right turn only. A pedestrian takes up skateboarding. Don’t block the box."><link rel="icon" type="image/x-icon" href="../../favicon.ico?rev=20261028-white">
-  <title>Signs | The Gallery — Smart Chen</title><link rel="stylesheet" href="../gallery.css?rev=20261103-stills-cards"><link rel="stylesheet" href="signs.css?rev=2"><script type="module" src="signs.mjs?rev=2"></script><script type="module" src="../gallery.mjs?rev=20261029-responsive"></script><link rel="stylesheet" href="../../site-cursor.css?rev=20261028-drag-axis">
+</style><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="No right turn. Right turn only. A pedestrian takes up skateboarding. Right lane closed ahead. Don’t block the box."><link rel="icon" type="image/x-icon" href="../../favicon.ico?rev=20261028-white">
+  <title>Signs | The Gallery — Smart Chen</title><link rel="stylesheet" href="../gallery.css?rev=20261103-stills-cards"><link rel="stylesheet" href="signs.css?rev=3"><script type="module" src="signs.mjs?rev=3"></script><script type="module" src="../gallery.mjs?rev=20261029-responsive"></script><link rel="stylesheet" href="../../site-cursor.css?rev=20261028-drag-axis">
   <script type="module" src="../../site-cursor.mjs?rev=20261028-drag-axis"></script></head><body><a class="skip-link" href="#main">Skip to projects</a><header class="gallery-header"><nav class="gallery-nav" aria-label="Gallery sections"><a href="../#photography">Photography</a><a href="../#stills">Visual</a><a href="../#films">Film</a></nav><a class="gallery-brand" href="../"><img class="gallery-brand-mobius" src="../assets/mobius-outline.svg" width="360" height="120" alt="" aria-hidden="true" decoding="async"><span>The Gallery</span></a><nav class="gallery-person" aria-label="Personal site"><a href="../../">VegShark.com</a><a href="#contact">Contact</a></nav></header><main class="signs-page" id="main">
     <div class="signs-row">
       <button class="turn-control" type="button" aria-label="No right turn. Switch to Right turn only" disabled>
@@ -47,6 +47,41 @@
           <path data-part="legs" d="M200 183L229.6 225.8 243 276M200 183L186.6 233.2 157 276" stroke-width="20"/>
           <path data-part="shoes" d="M241 279h13M155 279h13" stroke-width="14"/>
         </g>
+      </g>
+    </g>
+  </svg>
+      </button>
+      <button class="lane-control" type="button" aria-label="Right lane closed ahead. Start roadwork" disabled>
+        <svg class="lane-sign" viewBox="0 0 400 400" width="400" height="400" aria-hidden="true" fill="#100e0b">
+    <g transform="rotate(45 200 200)">
+      <rect x="57" y="57" width="286" height="286" rx="9" fill="#ff4b10"/>
+      <rect x="65" y="65" width="270" height="270" rx="7" fill="none" stroke="#100e0b" stroke-width="6"/>
+    </g>
+    <g fill="none" stroke="#100e0b" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="square">
+      <g data-part="right" transform="translate(200 105) scale(1.000)"><path transform="translate(-50 -16)" d="M0 32V0H8C18 0 18 14.5 8 14.5H0M8 14.5L15 32"/><path transform="translate(-25 -16)" data-part="pin" d="M0 32V0"/><path transform="translate(-15 -16)" d="M15 7Q14 0 8 0C-3 0-3 32 8 32Q15 32 15 22V18H9"/><path transform="translate(10 -16)" d="M0 0V32M15 0V32M0 15H15"/><path transform="translate(35 -16)" d="M0 0H15M7.5 0V32"/></g>
+      <g data-part="lane" transform="translate(200 168) scale(1.000)"><path transform="translate(-44 -16)" d="M0 0V32H13"/><path transform="translate(-21 -16)" d="M0 32L8.5 0 17 32M3 22H14"/><path transform="translate(6 -16)" d="M0 32V0L15 32V0"/><path transform="translate(31 -16)" d="M13 0H0V32H13M0 15H9"/></g>
+      <g data-part="closed" transform="translate(200 231) scale(1.000)"><path transform="translate(-68.5 -16)" d="M15 7Q14 0 8 0C-3 0-3 32 8 32Q14 32 15 25"/><path transform="translate(-43.5 -16)" d="M0 0V32H13"/><path transform="translate(-20.5 -16)" d="M8 0C-3 0-3 32 8 32S19 0 8 0Z"/><path transform="translate(5.5 -16)" d="M14 6C13-3 0-2 0 6C0 15 15 15 15 25C15 35 0 34 0 26"/><path transform="translate(30.5 -16)" d="M13 0H0V32H13M0 15H9"/><path transform="translate(53.5 -16)" d="M0 0H6C18 0 18 32 6 32H0Z"/></g>
+      <g data-part="ahead" transform="translate(200 294) scale(1.000)"><path transform="translate(-58.5 -16)" d="M0 32L8.5 0 17 32M3 22H14"/><path transform="translate(-31.5 -16)" d="M0 0V32M15 0V32M0 15H15"/><path transform="translate(-6.5 -16)" d="M13 0H0V32H13M0 15H9"/><path transform="translate(16.5 -16)" d="M0 32L8.5 0 17 32M3 22H14"/><path transform="translate(43.5 -16)" d="M0 0H6C18 0 18 32 6 32H0Z"/></g>
+    </g>
+    <clipPath id="lane-window"><path d="M200 14L386 200 200 386 14 200Z"/></clipPath>
+    <g clip-path="url(#lane-window)">
+      <g data-part="marker" transform="translate(417 0) rotate(0)">
+        <path d="M-10 144H10V244H-10ZM-17 244H17V251H-17ZM-3 135H3V145H-3Z"/>
+        <path fill="#ff4b10" d="M-6 150l12 9v10l-12-9zM-6 170l12 9v10l-12-9zM-6 190l12 9v10l-12-9zM-6 210l12 9v10l-12-9zM-6 230l12 9v2h-12z"/>
+        <circle cy="131" r="9"/>
+        <path data-part="rays" opacity="0" d="M-5 116l-3-10M6 116l5-10M14 125l10-4" stroke="#100e0b" stroke-width="4.5"/>
+      </g>
+      <g data-part="worker" transform="translate(417 0) rotate(0)">
+        <g fill="none" stroke="#100e0b" stroke-linecap="round" stroke-linejoin="round">
+          <path data-part="boots" d="M54 215.6L51.1 238.8 67.1 272h-9M54 215.6L30.9 233.2 40.9 260.7h-9" stroke-width="13"/>
+          <path data-part="torso" d="M39 178.6L54 215.6" stroke-width="23"/>
+          <path data-part="sleeves" d="M39 178.6L28 176 15 161M39 178.6L28 202 15 202" stroke-width="11"/>
+        </g>
+        <circle data-part="face" transform="translate(34 155.6) rotate(0)" r="12"/>
+      </g>
+      <g data-part="hat" transform="translate(451 155.6) rotate(0)">
+        <path d="M-19-3H15" stroke="#ff4b10" stroke-width="6"/>
+        <path d="M-20-4V-9H-13Q-12-18-3-20V-22H4V-20Q13-18 14-9H16V-4Z"/>
       </g>
     </g>
   </svg>

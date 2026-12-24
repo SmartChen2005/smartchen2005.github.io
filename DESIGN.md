@@ -76,13 +76,18 @@ The next clarification retains a separate 16:9 foreground image on Gran Turismo,
 
 Music Station's `previewEffect: 'device'` adds pointer-following inspection to the existing SVG image while keeping it a compact card. The fixed 16:9 stage supplies 700px perspective; only the image tilts (up to 9° X / 12° Y, origin 50% 55%) and shifts a few pixels, preserving the original 1.18 contain scale. Pointer positions are clamped against the stable stage bounds. Use the existing interruptible spring/RAF controller and smooth neutral return on leave/cancel, with no idle animation or second loop. Touch/coarse input, reduced motion, forced colors, keyboard focus and no-JS keep the complete static image. Preference, lifecycle, resize and offscreen cleanup use the common controller. CSS explicitly keeps the static transform for focus, reduced motion, forced colors and print. The device SVG and detail-page model remain unchanged.
 
-## Gallery — Signs (2026-12-23)
+## Gallery — Signs (2026-12-24)
 
-The Visual section at `/gallery/#stills` places **Signs** between **Trauma-Induced Dissociative Amnesia** and **Gran Turismo**. The three covers share one row on wide screens and use two columns at 900px and below. The Signs cover shows the three road signs in exhibition order. Hover or focus to preview the changing turn instruction.
+The Visual section at `/gallery/#stills` places **Signs** between **Trauma-Induced Dissociative Amnesia** and **Gran Turismo**. The three covers share one row on wide screens and use two columns at 900px and below. The Signs cover shows four road signs in exhibition order. Hover or focus to preview the changing turn instruction.
 
-At `/gallery/signs/`, center the yellow pedestrian diamond between two equally tall white signs. The diamond extends 13% beyond their height. Stack all three on tall screens. On the left, the lettering shifts one row between NO RIGHT TURN and RIGHT TURN ONLY inside a fixed frame. In the center, the pedestrian walks, jumps onto a crossing stripe as it becomes a skateboard, pushes twice, coasts and steps off. The red junction on the right links to The Box.
+At `/gallery/signs/`, pair the yellow and orange diamonds between equally tall white signs. The diamonds extend 13% beyond their height. Use a two-by-two layout at aspect ratios of 6:5 or narrower. Keep the reading order on both layouts.
 
-Pause freezes both animations. Selecting the turn sign switches the reading and selecting the diamond switches between walking and skating, even while paused. Start with a still walking pose when visitors prefer reduced motion.
+1. NO RIGHT TURN shifts one row to RIGHT TURN ONLY inside a fixed frame.
+2. A pedestrian jumps onto a crossing stripe as it becomes a skateboard, pushes twice, coasts and steps off.
+3. RIGHT LANE CLOSED AHEAD opens with the four centered lines from the street photograph. A worker pushes the letters left with a striped marker. The letters spring back and the I catches the worker’s hard hat.
+4. The red junction links to The Box.
+
+Pause controls all three animations. Selecting an animated sign switches its pose even while paused. Start with the original readings and a still walking pose when visitors prefer reduced motion.
 
 ## Gran Turismo pages and Stills directory (2026-11-03)
 

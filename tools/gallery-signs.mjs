@@ -1,10 +1,11 @@
 import { streetSign } from './box-project.mjs';
 import { crossingFrame } from '../dist/gallery/signs/crossing.mjs';
+import { laneFrame } from '../dist/gallery/signs/lane.mjs';
 
 export const signsProject = {
   id: 'signs',
   title: 'Signs',
-  description: 'No right turn. Right turn only. A pedestrian takes up skateboarding. Don’t block the box.',
+  description: 'No right turn. Right turn only. A pedestrian takes up skateboarding. Right lane closed ahead. Don’t block the box.',
 };
 
 // Letter outlines in the coordinate system of the supplied NO RIGHT TURN
@@ -44,11 +45,14 @@ function turnSign() {
   </svg>`;
 }
 
-// The Gallery preview and the no-script version use the first walking pose.
-function crossingSign() {
-  const frame = crossingFrame(0);
-  const part = name => `data-part="${name}" ` + Object.entries(frame[name])
+// The cover and the no-script version share the first frame of each loop.
+function partRenderer(frame) {
+  return name => `data-part="${name}" ` + Object.entries(frame[name])
     .map(([attr, value]) => `${attr}="${value}"`).join(' ');
+}
+
+function crossingSign() {
+  const part = partRenderer(crossingFrame(0));
   return `<svg class="crossing-sign" viewBox="0 0 400 400" width="400" height="400" aria-hidden="true" fill="#090909">
     <g transform="rotate(45 200 200)">
       <rect x="55" y="55" width="290" height="290" rx="15" fill="#ffca0b"/>
@@ -78,9 +82,75 @@ function crossingSign() {
   </svg>`;
 }
 
+// Narrow construction lettering drawn from the four lines in the street
+// photograph. Stroke centerlines share a 32-unit cap height.
+const roadType = {
+  R: [15, 'M0 32V0H8C18 0 18 14.5 8 14.5H0M8 14.5L15 32'],
+  I: [0, 'M0 0V32'],
+  G: [15, 'M15 7Q14 0 8 0C-3 0-3 32 8 32Q15 32 15 22V18H9'],
+  H: [15, 'M0 0V32M15 0V32M0 15H15'],
+  T: [15, 'M0 0H15M7.5 0V32'],
+  L: [13, 'M0 0V32H13'],
+  A: [17, 'M0 32L8.5 0 17 32M3 22H14'],
+  N: [15, 'M0 32V0L15 32V0'],
+  E: [13, 'M13 0H0V32H13M0 15H9'],
+  C: [15, 'M15 7Q14 0 8 0C-3 0-3 32 8 32Q14 32 15 25'],
+  O: [16, 'M8 0C-3 0-3 32 8 32S19 0 8 0Z'],
+  S: [15, 'M14 6C13-3 0-2 0 6C0 15 15 15 15 25C15 35 0 34 0 26'],
+  D: [15, 'M0 0H6C18 0 18 32 6 32H0Z'],
+};
+
+function roadWord(word, part) {
+  const glyphs = [...word].map(letter => roadType[letter]);
+  const gap = 10;
+  let x = -(glyphs.reduce((sum, [width]) => sum + width + gap, 0) - gap) / 2;
+  return glyphs.map(([width,d],i) => {
+    const glyph = word[i] === 'I' ? part('pin') : `d="${d}"`;
+    const path = `<path transform="translate(${x} -16)" ${glyph}/>`;
+    x += width + gap;
+    return path;
+  }).join('');
+}
+
+function laneSign(preview = false) {
+  const part = partRenderer(laneFrame(0));
+  const orange = '#ff4b10';
+  return `<svg class="lane-sign" viewBox="0 0 400 400" width="400" height="400" aria-hidden="true" fill="#100e0b">
+    <g transform="rotate(45 200 200)">
+      <rect x="57" y="57" width="286" height="286" rx="9" fill="${orange}"/>
+      <rect x="65" y="65" width="270" height="270" rx="7" fill="none" stroke="#100e0b" stroke-width="6"/>
+    </g>
+    <g fill="none" stroke="#100e0b" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="square">
+      ${['RIGHT','LANE','CLOSED','AHEAD'].map(word =>
+        `<g ${part(word.toLowerCase())}>${roadWord(word, part)}</g>`).join('\n      ')}
+    </g>${preview ? '' : `
+    <clipPath id="lane-window"><path d="M200 14L386 200 200 386 14 200Z"/></clipPath>
+    <g clip-path="url(#lane-window)">
+      <g ${part('marker')}>
+        <path d="M-10 144H10V244H-10ZM-17 244H17V251H-17ZM-3 135H3V145H-3Z"/>
+        <path fill="${orange}" d="M-6 150l12 9v10l-12-9zM-6 170l12 9v10l-12-9zM-6 190l12 9v10l-12-9zM-6 210l12 9v10l-12-9zM-6 230l12 9v2h-12z"/>
+        <circle cy="131" r="9"/>
+        <path ${part('rays')} d="M-5 116l-3-10M6 116l5-10M14 125l10-4" stroke="#100e0b" stroke-width="4.5"/>
+      </g>
+      <g ${part('worker')}>
+        <g fill="none" stroke="#100e0b" stroke-linecap="round" stroke-linejoin="round">
+          <path ${part('boots')} stroke-width="13"/>
+          <path ${part('torso')} stroke-width="23"/>
+          <path ${part('sleeves')} stroke-width="11"/>
+        </g>
+        <circle ${part('face')} r="12"/>
+      </g>
+      <g ${part('hat')}>
+        <path d="M-19-3H15" stroke="${orange}" stroke-width="6"/>
+        <path d="M-20-4V-9H-13Q-12-18-3-20V-22H4V-20Q13-18 14-9H16V-4Z"/>
+      </g>
+    </g>`}
+  </svg>`;
+}
+
 export function signsCover() {
   return `<article class="project-card"><a class="signs-cover" href="${signsProject.id}/">
-    <span class="media signs-preview" aria-hidden="true">${turnSign()}${crossingSign()}${streetSign()}</span>
+    <span class="media signs-preview" aria-hidden="true">${turnSign()}${crossingSign()}${laneSign(true)}${streetSign()}</span>
     <div class="project-caption"><h3>${signsProject.title}</h3><p>Motion Graphics</p></div>
   </a></article>`;
 }
@@ -93,6 +163,9 @@ export function renderSigns() {
       </button>
       <button class="crossing-control" type="button" aria-label="Pedestrian crossing. Show skateboarder" disabled>
         ${crossingSign()}
+      </button>
+      <button class="lane-control" type="button" aria-label="Right lane closed ahead. Start roadwork" disabled>
+        ${laneSign()}
       </button>
       <a class="signs-box" href="../the-box-project/" aria-label="Don’t block the box — open The Box">
         ${streetSign()}

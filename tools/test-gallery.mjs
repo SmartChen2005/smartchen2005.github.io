@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { crossingFrame, cycle, onBoard, riding } from '../dist/gallery/signs/crossing.mjs';
+import { laneFrame, laneCycle, held, underConstruction } from '../dist/gallery/signs/lane.mjs';
 import { decodeLayout, encodeLayout } from '../dist/gallery/the-box-project/layout.mjs';
 import { fileURLToPath } from 'node:url';
 const root=new URL('../',import.meta.url), gallery=new URL('dist/gallery/',root);
@@ -102,12 +103,25 @@ assert.deepEqual([...stillsSection.matchAll(/<article class="project-card"><a [^
  ['trauma-induced-dissociative-amnesia/', 'signs/', 'gran-turismo/'], 'Visual exhibition order');
 const signs=fs.readFileSync(new URL(signsRoute,gallery),'utf8');
 for(const html of [stillsSection, signs]){
- assert(html.includes(sign) && html.includes('class="turn-strip"') && html.includes('class="crossing-sign"'), 'All three signs appear together');
+ assert(html.includes(sign) && html.includes('class="turn-strip"') && html.includes('class="crossing-sign"') &&
+   html.includes('class="lane-sign"'), 'All four signs appear together');
  assert.equal(html.split('id="turn-window"').length,2,'One clipping window for the moving lettering');
 }
 assert(signs.includes('href="../the-box-project/"') && signs.includes('class="signs-playback"'));
 assert(signs.includes('No right turn. Right turn only.') && signs.includes('src="signs.mjs?'));
 assert(signs.includes('class="crossing-control"') && signs.includes('Show skateboarder'));
+assert(signs.includes('class="lane-control"') && signs.includes('Right lane closed ahead.'));
+const laneOpen=laneFrame(0), laneWork=laneFrame(held);
+assert.deepEqual(laneFrame(laneCycle),laneOpen,'The construction loop returns to the original sign');
+assert(!underConstruction(0) && underConstruction(held));
+for(const word of ['right','lane','closed','ahead']){
+ assert(signs.includes(`data-part="${word}" transform="${laneOpen[word].transform}"`));
+ assert(stillsSection.includes(`data-part="${word}" transform="${laneOpen[word].transform}"`));
+ const center=frame=>Number(frame[word].transform.match(/translate\(([\d.]+)/)[1]);
+ assert(center(laneWork)<center(laneOpen),`${word} merges left`);
+}
+assert.notDeepEqual(laneFrame(6.6).pin,laneOpen.pin,'The I catches the helmet');
+assert.deepEqual(laneFrame(7.5).pin,laneOpen.pin,'The I returns to normal');
 const walkingFrame=crossingFrame(0), skatingFrame=crossingFrame(riding);
 assert.deepEqual(crossingFrame(cycle),walkingFrame,'The crossing returns to the initial stride');
 assert.notDeepEqual(crossingFrame(.22).legs,walkingFrame.legs,'The pedestrian takes a step');

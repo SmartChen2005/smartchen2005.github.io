@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-24 — Add RIGHT LANE CLOSED AHEAD to Signs
+
+- The supplied street photograph provided the orange diamond, border and narrow letterforms. `tools/gallery-signs.mjs` draws them as inline vectors on the Visual cover and in the exhibition. The original photograph stays outside the public archive.
+- `dist/gallery/signs/lane.mjs` animates the four lines, road worker, striped marker and helmet over 8.4 seconds. The exhibition shares playback and the animation clock with the pedestrian sign. The Visual cover uses the original lettering alone.
+- Regenerate with `node tools/render-gallery.mjs`, then run `node tools/test-gallery.mjs` and `node tools/validate-site.mjs`. Check the helmet landing, pause and manual switching, reduced motion, and both the single row and two-by-two layouts in a browser.
+
 ### 2026-12-23 — Animate the pedestrian crossing in Signs
 
 - `tools/gallery-signs.mjs` renders the same starting pose for the Visual thumbnail and the exhibition. The middle sign uses `dist/gallery/signs/crossing.mjs` for its 8.64-second cycle. The two white signs keep their original interactions.

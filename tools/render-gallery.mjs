@@ -93,8 +93,8 @@ const signTransition = `<style>
   }
 </style>`;
 const signsAssets=(prefix,layout)=>{
- if(!prefix)return '<link rel="stylesheet" href="signs/signs.css?rev=2">';
- if(layout===signsProject.id)return '<link rel="stylesheet" href="signs.css?rev=2"><script type="module" src="signs.mjs?rev=2"></script>';
+ if(!prefix)return '<link rel="stylesheet" href="signs/signs.css?rev=3">';
+ if(layout===signsProject.id)return '<link rel="stylesheet" href="signs.css?rev=3"><script type="module" src="signs.mjs?rev=3"></script>';
  return '';
 };
 const shell=(title,body,prefix='',layout='',film=false,exhibition=false)=>`<!doctype html><html lang="en"><head><meta charset="utf-8">${prefix===''||layout===boxProject.id||layout===signsProject.id?signTransition:''}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="${esc(layout===signsProject.id?signsProject.description:layout===boxProject.id?boxProject.summary:exhibition?exhibitionSubtitle:layout==='statement'?statementOpening:title==='Gran Turismo'?'Gran Turismo — game screenshots by Smart Chen.':title+' — photography and film by Smart Chen.')}">${siteFavicon(prefix+'../')}
