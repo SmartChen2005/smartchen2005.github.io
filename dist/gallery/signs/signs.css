@@ -1,14 +1,16 @@
 /* In the Visual listing, reserve the shared page transition for The Box's
-   own cover. The small pair belongs to a separate work. */
+   own cover. These three signs belong to a separate work. */
 @media (min-width: 901px) {
   .project-grid.stills-grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.signs-preview { justify-content: center; gap: 12%; }
-.signs-preview svg { width: auto; height: 80%; }
+.signs-preview { justify-content: center; gap: 5%; }
+.signs-preview svg { width: auto; height: 53%; }
+.signs-preview .crossing-sign { height: 60%; }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .turn-sign { view-transition-name: signs-turn; }
+  .crossing-sign { view-transition-name: signs-crossing; }
   .signs-preview .box-sign, .signs-box .box-sign { view-transition-name: signs-junction; }
-  ::view-transition-group(signs-turn), ::view-transition-group(signs-junction) {
+  ::view-transition-group(signs-turn), ::view-transition-group(signs-crossing), ::view-transition-group(signs-junction) {
     animation-duration: 320ms;
     animation-timing-function: cubic-bezier(.2, .7, .25, 1);
   }
@@ -19,23 +21,25 @@
 .signs-cover:focus-visible .turn-strip { transform: translateY(-284px); }
 
 .signs-page {
-  --sign-height: min(53svh, 42vw, 660px);
+  --sign-height: min(48svh, 25.8vw, 560px);
   display: grid;
   grid-template-rows: 1fr auto;
   min-height: calc(100svh - var(--gallery-header-height));
   padding-inline: var(--margin);
 }
-.signs-pair {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: min(11vw, 20svh);
+.signs-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  place-items: center;
+  width: min(100%, var(--sign-height) * 3.65);
+  margin-inline: auto;
   padding-block: 24px;
 }
-.signs-pair > * { display: block; height: var(--sign-height); }
+.signs-row > * { display: block; height: var(--sign-height); }
 .turn-control { width: calc(var(--sign-height) * 863 / 1150); }
+.signs-row .crossing-control { height: calc(var(--sign-height) * 1.13); aspect-ratio: 1; }
 .signs-box { width: calc(var(--sign-height) * 180 / 196); }
-.signs-pair svg { display: block; height: 100%; width: 100%; }
+.signs-row svg { display: block; height: 100%; width: 100%; }
 .signs-box .box-cross { transition: stroke-dashoffset 240ms ease-out; }
 .signs-box:focus-visible .box-cross { stroke-dashoffset: 1; }
 .signs-bar, .signs-playback { display: flex; align-items: center; }
@@ -50,15 +54,15 @@
   .signs-box:hover .box-cross { stroke-dashoffset: 1; }
   .signs-playback:hover { color: var(--photo-ink); }
 }
-@media (max-aspect-ratio: 4/5) {
-  .signs-page { --sign-height: min(68vw, max(150px, 50svh - 132px), 440px); }
-  .signs-pair { flex-direction: column; gap: 5svh; padding-block: 16px; }
-  .signs-bar { min-height: 64px; }
-}
 @media (max-height: 520px) {
-  .signs-page { --sign-height: min(42vw, max(116px, 100svh - var(--gallery-header-height) - 90px)); }
-  .signs-pair { padding-block: 12px; }
+  .signs-page { --sign-height: min(25.8vw, max(100px, (100svh - var(--gallery-header-height) - 80px) / 1.13)); }
+  .signs-row { padding-block: 12px; }
   .signs-bar { min-height: 54px; }
+}
+@media (max-aspect-ratio: 4/5) {
+  .signs-page { --sign-height: min(54vw, max(90px, (90svh - var(--gallery-header-height) - 96px) / 3.13), 420px); }
+  .signs-row { grid-template-columns: 1fr; align-content: center; gap: 3svh; padding-block: 16px; }
+  .signs-bar { min-height: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .turn-strip, .signs-box .box-cross { transition: none; }

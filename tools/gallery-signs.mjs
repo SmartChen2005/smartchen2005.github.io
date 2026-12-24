@@ -1,9 +1,10 @@
 import { streetSign } from './box-project.mjs';
+import { crossingFrame } from '../dist/gallery/signs/crossing.mjs';
 
 export const signsProject = {
   id: 'signs',
   title: 'Signs',
-  description: 'No right turn. Right turn only. Don’t block the box.',
+  description: 'No right turn. Right turn only. A pedestrian takes up skateboarding. Don’t block the box.',
 };
 
 // Letter outlines in the coordinate system of the supplied NO RIGHT TURN
@@ -43,18 +44,55 @@ function turnSign() {
   </svg>`;
 }
 
+// The Gallery preview and the no-script version use the first walking pose.
+function crossingSign() {
+  const frame = crossingFrame(0);
+  const part = name => `data-part="${name}" ` + Object.entries(frame[name])
+    .map(([attr, value]) => `${attr}="${value}"`).join(' ');
+  return `<svg class="crossing-sign" viewBox="0 0 400 400" width="400" height="400" aria-hidden="true" fill="#090909">
+    <g transform="rotate(45 200 200)">
+      <rect x="55" y="55" width="290" height="290" rx="15" fill="#ffca0b"/>
+      <rect x="65" y="65" width="270" height="270" rx="9" fill="none" stroke="#090909" stroke-width="7"/>
+    </g>
+    <g transform="translate(400 0) scale(-1 1)">
+      <path ${part('road')} fill="none" stroke="#090909" stroke-width="10" stroke-dasharray="48 20"/>
+      <circle ${part('head')} r="19"/>
+      <g stroke="#090909" fill="none" stroke-linejoin="round">
+        <g ${part('board')}>
+          <g ${part('wheels')}>
+            <path d="M-43 0v8M43 0v8" stroke-width="7"/>
+            <circle cx="-43" cy="12.5" r="5" stroke-width="5"/>
+            <circle cx="43" cy="12.5" r="5" stroke-width="5"/>
+          </g>
+          <path ${part('deck')} stroke-width="10"/>
+        </g>
+        <g stroke-linecap="round">
+          <path ${part('clearance')} stroke="#ffca0b" stroke-width="27"/>
+          <path ${part('body')} stroke-width="35"/>
+          <path ${part('arms')} stroke-width="16"/>
+          <path ${part('legs')} stroke-width="20"/>
+          <path ${part('shoes')} stroke-width="14"/>
+        </g>
+      </g>
+    </g>
+  </svg>`;
+}
+
 export function signsCover() {
   return `<article class="project-card"><a class="signs-cover" href="${signsProject.id}/">
-    <span class="media signs-preview" aria-hidden="true">${turnSign()}${streetSign()}</span>
-    <div class="project-caption"><h3>${signsProject.title}</h3><p>Kinetic Typography</p></div>
+    <span class="media signs-preview" aria-hidden="true">${turnSign()}${crossingSign()}${streetSign()}</span>
+    <div class="project-caption"><h3>${signsProject.title}</h3><p>Motion Graphics</p></div>
   </a></article>`;
 }
 
 export function renderSigns() {
   return `<main class="signs-page" id="main">
-    <div class="signs-pair">
+    <div class="signs-row">
       <button class="turn-control" type="button" aria-label="No right turn. Switch to Right turn only" disabled>
         ${turnSign()}
+      </button>
+      <button class="crossing-control" type="button" aria-label="Pedestrian crossing. Show skateboarder" disabled>
+        ${crossingSign()}
       </button>
       <a class="signs-box" href="../the-box-project/" aria-label="Don’t block the box — open The Box">
         ${streetSign()}

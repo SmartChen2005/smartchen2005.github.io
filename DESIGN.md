@@ -78,9 +78,11 @@ Music Station's `previewEffect: 'device'` adds pointer-following inspection to t
 
 ## Gallery — Signs (2026-12-23)
 
-The Visual section at `/gallery/#stills` now places **Signs** between **Trauma-Induced Dissociative Amnesia** and **Gran Turismo**. The three covers share one row on wide screens and use two columns at 900px and below. The cover for Signs pairs both road signs, with a manual preview on hover or keyboard focus.
+The Visual section at `/gallery/#stills` places **Signs** between **Trauma-Induced Dissociative Amnesia** and **Gran Turismo**. The three covers share one row on wide screens and use two columns at 900px and below. The Signs cover shows the three road signs in exhibition order. Hover or focus to preview the changing turn instruction.
 
-At `/gallery/signs/`, the black frame stays still as the lettering shifts one row between NO RIGHT TURN and RIGHT TURN ONLY. Keep the two signs at equal heights on the white Gallery canvas, side by side on wide screens and stacked on tall screens. The red junction links to The Box. Selecting the black sign changes the reading even when playback is paused.
+At `/gallery/signs/`, center the yellow pedestrian diamond between two equally tall white signs. The diamond extends 13% beyond their height. Stack all three on tall screens. On the left, the lettering shifts one row between NO RIGHT TURN and RIGHT TURN ONLY inside a fixed frame. In the center, the pedestrian walks, jumps onto a crossing stripe as it becomes a skateboard, pushes twice, coasts and steps off. The red junction on the right links to The Box.
+
+Pause freezes both animations. Selecting the turn sign switches the reading and selecting the diamond switches between walking and skating, even while paused. Start with a still walking pose when visitors prefer reduced motion.
 
 ## Gran Turismo pages and Stills directory (2026-11-03)
 

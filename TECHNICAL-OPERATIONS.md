@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-23 — Animate the pedestrian crossing in Signs
+
+- `tools/gallery-signs.mjs` renders the same starting pose for the Visual thumbnail and the exhibition. The middle sign uses `dist/gallery/signs/crossing.mjs` for its 8.64-second cycle. The two white signs keep their original interactions.
+- `dist/gallery/signs/signs.mjs` coordinates playback of both animations and suspends the animation loop when the tab is hidden. Select the diamond to jump between walking and skating.
+- After motion changes, run `node tools/render-gallery.mjs`, `node tools/test-gallery.mjs` and `node tools/validate-site.mjs`. Check the skateboard contacts, the shared pause control, reduced motion and the portrait layout in a browser.
+
 ### 2026-12-23 — Add Signs to Visual
 
 - `/gallery/signs/` is a local exhibition between Trauma-Induced Dissociative Amnesia and Gran Turismo. The Gallery renderer reserves the slug and includes the project in the generated page list.

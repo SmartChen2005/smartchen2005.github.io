@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { crossingFrame, cycle, onBoard, riding } from '../dist/gallery/signs/crossing.mjs';
 import { decodeLayout, encodeLayout } from '../dist/gallery/the-box-project/layout.mjs';
 import { fileURLToPath } from 'node:url';
 const root=new URL('../',import.meta.url), gallery=new URL('dist/gallery/',root);
@@ -101,11 +102,26 @@ assert.deepEqual([...stillsSection.matchAll(/<article class="project-card"><a [^
  ['trauma-induced-dissociative-amnesia/', 'signs/', 'gran-turismo/'], 'Visual exhibition order');
 const signs=fs.readFileSync(new URL(signsRoute,gallery),'utf8');
 for(const html of [stillsSection, signs]){
- assert(html.includes(sign) && html.includes('class="turn-strip"'), 'Both signs appear together');
+ assert(html.includes(sign) && html.includes('class="turn-strip"') && html.includes('class="crossing-sign"'), 'All three signs appear together');
  assert.equal(html.split('id="turn-window"').length,2,'One clipping window for the moving lettering');
 }
 assert(signs.includes('href="../the-box-project/"') && signs.includes('class="signs-playback"'));
 assert(signs.includes('No right turn. Right turn only.') && signs.includes('src="signs.mjs?'));
+assert(signs.includes('class="crossing-control"') && signs.includes('Show skateboarder'));
+const walkingFrame=crossingFrame(0), skatingFrame=crossingFrame(riding);
+assert.deepEqual(crossingFrame(cycle),walkingFrame,'The crossing returns to the initial stride');
+assert.notDeepEqual(crossingFrame(.22).legs,walkingFrame.legs,'The pedestrian takes a step');
+assert(!onBoard(0) && onBoard(riding));
+assert.notDeepEqual(skatingFrame.deck,walkingFrame.deck,'A crossing stripe bends into the skateboard');
+assert.notDeepEqual(skatingFrame.wheels,walkingFrame.wheels,'The wheels unfold');
+// The inner edge of the rotated 270-unit square is 135 minus half its stroke.
+const insideDiamond=(x,y,radius)=>(Math.abs(x-200)+Math.abs(y-200))/Math.SQRT2+radius<131.5;
+for(let i=0;i<216;i++){
+ const {head,arms}=crossingFrame(cycle*i/216);
+ assert(insideDiamond(head.cx,head.cy,19),'Head clears the sign border');
+ const joints=arms.d.match(/-?[\d.]+/g).map(Number);
+ for(let j=0;j<joints.length;j+=2) assert(insideDiamond(joints[j],joints[j+1],8),'Arms clear the sign border');
+}
 assert(galleryHome.indexOf('class="feature"') < galleryHome.indexOf('id="photography"'), 'Selected remains an independent feature above Photography');
 assert(galleryHome.indexOf('id="photography"') < galleryHome.indexOf('id="stills"') && galleryHome.indexOf('id="stills"') < galleryHome.indexOf('id="films"'), 'Category order is Photography, Visual, Film');
 assert(stillsSection.includes('assets/gran-turismo-placeholder.svg'), 'Gran Turismo has an explicit image placeholder');
