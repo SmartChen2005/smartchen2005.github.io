@@ -1,19 +1,37 @@
 import { crossingFrame, cycle, onBoard, riding } from './crossing.mjs?rev=1';
 import { laneFrame, laneCycle, underConstruction, held } from './lane.mjs?rev=1';
-import { driftFrame, driftCycle, drifting, sideways } from './drift.mjs?rev=2';
+import { driftFrame, drifting, sideways } from './drift.mjs?rev=2';
+import { launchAt, startCycle, startFrame } from './start.mjs?rev=1';
 
 const turn = document.querySelector('.turn-control');
 const crossing = document.querySelector('.crossing-control');
 const lane = document.querySelector('.lane-control');
 const drift = document.querySelector('.drift-control');
+const signal = document.querySelector('.signal-control');
+const speed = document.querySelector('.speed-control');
 const playback = document.querySelector('.signs-playback');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let playing = !reduced.matches;
 let timer;
 let previous, request;
 
+function painter(...buttons) {
+  const parts = new Map();
+  for (const button of buttons) {
+    for (const el of button.querySelectorAll('[data-part]')) parts.set(el.dataset.part,el);
+  }
+  return frame => {
+    for (const [name, attrs] of Object.entries(frame)) {
+      const el = parts.get(name);
+      for (const [key, value] of Object.entries(attrs)) {
+        if (el.getAttribute(key) !== String(value)) el.setAttribute(key, value);
+      }
+    }
+  };
+}
+
 function animateSign(button, frame, duration, alternate, pose, label) {
-  const parts = Object.fromEntries([...button.querySelectorAll('[data-part]')].map(el => [el.dataset.part, el]));
+  const paint = painter(button);
   const initial = button.getAttribute('aria-label');
   let elapsed = 0;
   function draw(seconds) {
@@ -21,12 +39,7 @@ function animateSign(button, frame, duration, alternate, pose, label) {
       button.setAttribute('aria-label', alternate(seconds) ? label : initial);
     }
     elapsed = seconds;
-    for (const [name, attrs] of Object.entries(frame(seconds))) {
-      const el = parts[name];
-      for (const [key, value] of Object.entries(attrs)) {
-        if (el.getAttribute(key) !== String(value)) el.setAttribute(key, value);
-      }
-    }
+    paint(frame(seconds));
   }
   button.addEventListener('click', () => draw(alternate(elapsed) ? 0 : pose));
   button.disabled = false;
@@ -35,13 +48,36 @@ function animateSign(button, frame, duration, alternate, pose, label) {
 
 const advanceCrossing = animateSign(crossing, crossingFrame, cycle, onBoard, riding, 'Skateboarder. Show pedestrian');
 const advanceLane = animateSign(lane, laneFrame, laneCycle, underConstruction, held, 'Right lane closed ahead. Clear roadwork');
-const advanceDrift = animateSign(drift, driftFrame, driftCycle, drifting, sideways, 'Mini Cooper drifting. Straighten up');
+
+const paintStart = painter(signal, speed);
+const paintCar = painter(drift);
+const parkedLabel = drift.getAttribute('aria-label');
+let startTime = 0;
+let start = startFrame(0);
+function drawStart(seconds) {
+  startTime = seconds;
+  const frame = startFrame(seconds);
+  if (frame.signal !== start.signal) signal.setAttribute('aria-label', frame.signal + '. Advance the start sequence');
+  if (frame.limit !== start.limit) speed.setAttribute('aria-label', 'Speed limit ' + frame.limit + '. Advance the start sequence');
+  if (drifting(frame.carTime) !== drifting(start.carTime)) {
+    drift.setAttribute('aria-label', drifting(frame.carTime) ? 'Mini Cooper drifting. Straighten up' : parkedLabel);
+  }
+  if (frame.carTime !== start.carTime) paintCar(driftFrame(frame.carTime));
+  paintStart(frame.parts);
+  start = frame;
+}
+drift.addEventListener('click', () => drawStart(drifting(start.carTime) ? 0 : launchAt + sideways));
+drift.disabled = false;
+for (const button of [signal,speed]) {
+  button.addEventListener('click', () => drawStart(start.next));
+  button.disabled = false;
+}
 
 function animate(now) {
   const delta = (now - (previous ?? now)) / 1000;
   advanceCrossing(delta);
   advanceLane(delta);
-  advanceDrift(delta);
+  drawStart((startTime + delta) % startCycle);
   previous = now;
   request = requestAnimationFrame(animate);
 }

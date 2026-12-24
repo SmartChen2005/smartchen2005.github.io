@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-24 — Pair the signal and speed limit with the Mini in Signs
+
+- The supplied road-sign reference guided the new inline signal and SPEED LIMIT 55 artwork. `tools/gallery-signs.mjs` converts the stroke ratio from `boxSignFrame` in `tools/box-project.mjs` to each viewBox, accounting for the diamond scale. Keep the scale in sync with `dist/gallery/signs/signs.css`.
+- `dist/gallery/signs/start.mjs` coordinates the three lamps, both number drums and the existing drift. All three use one playback position for autoplay, pause, keyboard and touch. The Visual cover and reduced-motion view start at 55.
+- Run `node tools/render-gallery.mjs`, `node tools/test-gallery.mjs` and `node tools/validate-site.mjs`. Check the red hold, green launch, return to 55, shared controls, border widths and all three layouts.
+
 ### 2026-12-24 — Correct the direction of the Mini’s skid marks
 
 - The Visual cover and Signs exhibition now show the Mini from behind. `dist/gallery/signs/drift.mjs` uses the wheel geometry to sample fixed points on a repeating road. One camera offset scrolls the old marks down the sign as the car advances.

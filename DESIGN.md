@@ -78,17 +78,19 @@ Music Station's `previewEffect: 'device'` adds pointer-following inspection to t
 
 ## Gallery — Signs (2026-12-24)
 
-The Visual section at `/gallery/#stills` places **Signs** between **Trauma-Induced Dissociative Amnesia** and **Gran Turismo**. The three covers share one row on wide screens and use two columns at 900px and below. The Signs cover shows five road signs in exhibition order. Hover or focus to preview the changing turn instruction.
+The Visual section at `/gallery/#stills` places **Signs** between **Trauma-Induced Dissociative Amnesia** and **Gran Turismo**. The three covers share one row on wide screens and use two columns at 900px and below. The Signs cover shows seven road signs in exhibition order. Hover or focus to preview the changing turn instruction.
 
-At `/gallery/signs/`, frame three warning diamonds with two equally tall white signs. The diamonds extend 13% beyond their height. Keep the reading order in one row on wide screens, two rows of three and two at aspect ratios up to 6:5, and two pairs above a centered junction at 4:5 and narrower.
+At `/gallery/signs/`, center four signs above a row of three. Keep the signal, speed limit and Mini together. Use three pairs and a centered Mini on tall screens, and one row on short landscape screens. The warning diamonds are 13% taller than the rectangular signs. Match every outer line to the displayed stroke of The Box, including on the Visual cover.
 
 1. NO RIGHT TURN shifts one row to RIGHT TURN ONLY inside a fixed frame.
 2. A pedestrian jumps onto a crossing stripe as it becomes a skateboard, pushes twice, coasts and steps off.
 3. RIGHT LANE CLOSED AHEAD opens with the four centered lines from the street photograph. A worker pushes the letters left with a striped marker. The letters spring back and the I catches the worker’s hard hat.
-4. A black Mini Cooper drives away on a yellow slippery-road sign. The rear window, upright tail lights and number plate establish the direction of travel. Two skid marks start at the rear tyre contacts. The marks already on the road scroll together as the camera follows the car.
-5. The red junction links to The Box.
+4. The red junction links to The Box.
+5. The signal starts in red, amber and green. Three red lights build from the top down, then turn green together.
+6. SPEED LIMIT starts at 55. The drums roll down to 00, climb to 99 after the green lights, and settle at 55.
+7. A black Mini Cooper starts on green and drives away on a yellow slippery-road sign. Two skid marks start at the rear tyre contacts and scroll with the road.
 
-Pause controls all four animations. Selecting an animated sign switches its pose even while paused. Start with the original readings, walking pose and rear view of the Mini when visitors prefer reduced motion.
+Pause controls the entire exhibition. Selecting the signal or speed limit cycles through the start sequence even while paused. The Mini switches between its stationary and drifting poses on the same timeline. Start with the original readings, walking pose and rear view of the Mini when visitors prefer reduced motion.
 
 ## Gran Turismo pages and Stills directory (2026-11-03)
 

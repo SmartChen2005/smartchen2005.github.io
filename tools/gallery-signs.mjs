@@ -1,13 +1,23 @@
-import { streetSign } from './box-project.mjs';
+import { boxSignFrame, streetSign } from './box-project.mjs';
 import { crossingFrame } from '../dist/gallery/signs/crossing.mjs';
 import { laneFrame } from '../dist/gallery/signs/lane.mjs';
 import { driftFrame } from '../dist/gallery/signs/drift.mjs';
+import { digitPitch, startFrame } from '../dist/gallery/signs/start.mjs';
 
 export const signsProject = {
   id: 'signs',
   title: 'Signs',
-  description: 'No right turn. Right turn only. A pedestrian takes up skateboarding. Right lane closed ahead. A Mini Cooper drifts on a slippery road. Don’t block the box.',
+  description: 'No right turn. Right turn only. A pedestrian takes up skateboarding. Right lane closed ahead. Don’t block the box. Three red lights turn green, the speed limit climbs and a Mini Cooper drifts.',
 };
+
+// Match the printed line on The Box after each SVG is scaled to the page.
+const frameWidth = (height, scale=1) => +(height * boxSignFrame.stroke / boxSignFrame.height / scale).toFixed(4);
+function diamond(color) {
+  return `<g transform="rotate(45 200 200)">
+      <rect x="56" y="56" width="288" height="288" rx="12" fill="${color}"/>
+      <rect x="65" y="65" width="270" height="270" rx="8" fill="none" stroke="#242322" stroke-width="${frameWidth(400,1.13)}"/>
+    </g>`;
+}
 
 // Letter outlines in the coordinate system of the supplied NO RIGHT TURN
 // sign. Reuse the same pitch and stroke weights for the fourth line.
@@ -33,7 +43,7 @@ function line(word, y, offsets) {
 // on the strip, with NO above them and ONLY below.
 function turnSign() {
   return `<svg class="turn-sign" viewBox="25 25 863 1150" width="345.2" height="460" aria-hidden="true" fill="#000" fill-rule="evenodd">
-    <rect x="52" y="52" width="809" height="1096" rx="46" fill="white" stroke="black" stroke-width="18"/>
+    <rect x="52" y="52" width="809" height="1096" rx="46" fill="white" stroke="#242322" stroke-width="${frameWidth(1150)}"/>
     <clipPath id="turn-window"><rect x="80" y="171" width="753" height="852"/></clipPath>
     <g clip-path="url(#turn-window)">
       <g class="turn-strip">
@@ -55,10 +65,7 @@ function partRenderer(frame) {
 function crossingSign() {
   const part = partRenderer(crossingFrame(0));
   return `<svg class="crossing-sign" viewBox="0 0 400 400" width="400" height="400" aria-hidden="true" fill="#090909">
-    <g transform="rotate(45 200 200)">
-      <rect x="55" y="55" width="290" height="290" rx="15" fill="#ffca0b"/>
-      <rect x="65" y="65" width="270" height="270" rx="9" fill="none" stroke="#090909" stroke-width="7"/>
-    </g>
+    ${diamond('#ffca0b')}
     <g transform="translate(400 0) scale(-1 1)">
       <path ${part('road')} fill="none" stroke="#090909" stroke-width="10" stroke-dasharray="48 20"/>
       <circle ${part('head')} r="19"/>
@@ -117,10 +124,7 @@ function laneSign(preview = false) {
   const part = partRenderer(laneFrame(0));
   const orange = '#ff4b10';
   return `<svg class="lane-sign" viewBox="0 0 400 400" width="400" height="400" aria-hidden="true" fill="#100e0b">
-    <g transform="rotate(45 200 200)">
-      <rect x="57" y="57" width="286" height="286" rx="9" fill="${orange}"/>
-      <rect x="65" y="65" width="270" height="270" rx="7" fill="none" stroke="#100e0b" stroke-width="6"/>
-    </g>
+    ${diamond(orange)}
     <g fill="none" stroke="#100e0b" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="square">
       ${['RIGHT','LANE','CLOSED','AHEAD'].map(word =>
         `<g ${part(word.toLowerCase())}>${roadWord(word, part)}</g>`).join('\n      ')}
@@ -149,14 +153,64 @@ function laneSign(preview = false) {
   </svg>`;
 }
 
+function signalSign() {
+  const part = partRenderer(startFrame(0).parts);
+  return `<svg class="signal-sign" viewBox="0 0 400 400" width="400" height="400" aria-hidden="true">
+    ${diamond('#ffcf24')}
+    <rect x="151" y="73" width="98" height="254" rx="2" fill="#090909"/>
+    <circle cx="200" cy="120" r="37" ${part('topLight')}/>
+    <circle cx="200" cy="200" r="37" ${part('middleLight')}/>
+    <circle cx="200" cy="280" r="37" ${part('bottomLight')}/>
+  </svg>`;
+}
+
+// Draw the two counters from one set of tabular digits. The shared
+// window crops the rolling numerals without changing the sign's label.
+const speedDigits = [
+  'M47 0C15 0 4 26 4 61S15 122 47 122 90 96 90 61 79 0 47 0Z',
+  'M17 24L49 0V122M18 122H81',
+  'M5 30Q12 0 48 0C88 0 101 36 73 63L5 122H91',
+  'M5 12Q20 0 45 0C97 0 99 56 46 56H35M46 56C103 56 103 122 45 122Q20 122 3 111',
+  'M72 133V0H63L0 84H96',
+  'M86 2H14L10 55C33 44 90 43 90 84C90 124 43 133 3 111',
+  'M83 8C42-15 5 10 5 68C5 104 19 122 49 122C102 122 103 46 53 46Q23 46 6 70',
+  'M0 2H90L31 126',
+  'M47 57C-4 57-4 0 47 0S98 57 47 57C-12 57-12 122 47 122S106 57 47 57Z',
+  'M11 114C52 137 89 112 89 54C89 18 75 0 45 0C-8 0-9 76 41 76Q71 76 88 52',
+];
+
+function speedSign() {
+  const part = partRenderer(startFrame(0).parts);
+  return `<svg class="speed-sign" viewBox="0 0 320 400" width="320" height="400" aria-hidden="true" fill="none" stroke="#090909">
+    <rect x="9" y="9" width="302" height="382" rx="17" fill="white" stroke="#242322" stroke-width="${frameWidth(400)}"/>
+    <g transform="translate(4 0)" stroke-width="7" stroke-linejoin="round">
+      <path d="M74 64C74 46 40 47 40 63S75 73 75 89S39 106 39 87
+        M88 103V52H108C128 52 128 79 108 79H88
+        M169 52H136V101H169M136 76H166
+        M217 52H184V101H217M184 76H214
+        M231 52H248C282 52 282 101 248 101H231Z"/>
+      <path d="M65 129V178H96M110 129V181
+        M128 181V130L149 178 170 130V181M188 129V181
+        M202 132H246M224 132V181"/>
+    </g>
+    <defs>
+      <clipPath id="speed-window"><rect x="25" y="201" width="270" height="166"/></clipPath>
+      <g id="speed-drum" stroke-width="20" stroke-linejoin="round">
+        ${speedDigits.map((d,i)=>`<path transform="translate(0 ${223+i*digitPitch})" d="${d}"/>`).join('\n        ')}
+      </g>
+    </defs>
+    <g clip-path="url(#speed-window)">
+      <use x="47" href="#speed-drum" ${part('tens')}/>
+      <use x="179" href="#speed-drum" ${part('units')}/>
+    </g>
+  </svg>`;
+}
+
 function driftSign() {
   const part = partRenderer(driftFrame(0));
   const yellow = '#ffda21';
   return `<svg class="drift-sign" viewBox="0 0 400 400" width="400" height="400" aria-hidden="true" fill="#090909">
-    <g transform="rotate(45 200 200)">
-      <rect x="56" y="56" width="288" height="288" rx="12" fill="${yellow}"/>
-      <rect x="65" y="65" width="270" height="270" rx="8" fill="none" stroke="#090909" stroke-width="6"/>
-    </g>
+    ${diamond(yellow)}
     <path ${part('tracks')} fill="none" stroke="#090909" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
     <g ${part('mini')}>
       <path ${part('mirrors')}/>
@@ -177,7 +231,7 @@ function driftSign() {
 
 export function signsCover() {
   return `<article class="project-card"><a class="signs-cover" href="${signsProject.id}/">
-    <span class="media signs-preview" aria-hidden="true">${turnSign()}${crossingSign()}${laneSign(true)}${driftSign()}${streetSign()}</span>
+    <span class="media signs-preview" aria-hidden="true">${turnSign()}${crossingSign()}${laneSign(true)}${streetSign()}${signalSign()}${speedSign()}${driftSign()}</span>
     <div class="project-caption"><h3>${signsProject.title}</h3><p>Motion Graphics</p></div>
   </a></article>`;
 }
@@ -194,12 +248,18 @@ export function renderSigns() {
       <button class="lane-control" type="button" aria-label="Right lane closed ahead. Start roadwork" disabled>
         ${laneSign()}
       </button>
-      <button class="drift-control" type="button" aria-label="Slippery road. Drift the Mini Cooper" disabled>
-        ${driftSign()}
-      </button>
       <a class="signs-box" href="../the-box-project/" aria-label="Don’t block the box — open The Box">
         ${streetSign()}
       </a>
+      <button class="signal-control" type="button" aria-label="Traffic lights. Advance the start sequence" disabled>
+        ${signalSign()}
+      </button>
+      <button class="speed-control" type="button" aria-label="Speed limit 55. Advance the start sequence" disabled>
+        ${speedSign()}
+      </button>
+      <button class="drift-control" type="button" aria-label="Slippery road. Drift the Mini Cooper" disabled>
+        ${driftSign()}
+      </button>
     </div>
     <div class="signs-bar">
       <h1>${signsProject.title}</h1>

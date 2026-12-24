@@ -70,6 +70,8 @@ export const boxProject = {
   summary: 'the box, sometimes more subtle',
 };
 
+export const boxSignFrame = {height:196, stroke:4};
+
 // Redraw the photographed street sign with its own condensed lettering.
 // Each arm of the X starts at a corner so the center can open on scroll.
 export function streetSign() {
@@ -78,8 +80,8 @@ export function streetSign() {
       <path d="M66 48v23q0 3 -3 3H40M66 53h48M66 69h48"/>
       <path stroke-width="1.6" d="M70 53v16m4 0V53m4 0v16m4 0V53m4 0v16m4 0V53m4 0v16m4 0V53m4 0v16m4 0V53m4 0v16"/>
     </g>`).join('');
-  return `<svg class="box-sign" viewBox="0 0 180 196" width="72" height="78.4" role="img" aria-label="Don’t block the box" fill="none" stroke="currentColor">
-    <rect x="4" y="4" width="172" height="188" rx="8" fill="white" stroke-width="4"/>
+  return `<svg class="box-sign" viewBox="0 0 180 ${boxSignFrame.height}" width="72" height="78.4" role="img" aria-label="Don’t block the box" fill="none" stroke="currentColor">
+    <rect x="4" y="4" width="172" height="188" rx="8" fill="white" stroke-width="${boxSignFrame.stroke}"/>
     <g stroke-width="3.1" stroke-linecap="square">
       <path d="M16 39V16h4c5 0 6 4 6 11.5S25 39 20 39Z"/>
       <ellipse cx="37" cy="27.5" rx="5" ry="11.8"/>

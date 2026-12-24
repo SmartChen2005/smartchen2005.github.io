@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { crossingFrame, cycle, onBoard, riding } from '../dist/gallery/signs/crossing.mjs';
 import { laneFrame, laneCycle, held, underConstruction } from '../dist/gallery/signs/lane.mjs';
 import { driftFrame, driftCycle, sideways, drifting } from '../dist/gallery/signs/drift.mjs';
+import { digitPitch, launchAt, startCycle, startFrame } from '../dist/gallery/signs/start.mjs';
 import { decodeLayout, encodeLayout } from '../dist/gallery/the-box-project/layout.mjs';
 import { fileURLToPath } from 'node:url';
 const root=new URL('../',import.meta.url), gallery=new URL('dist/gallery/',root);
@@ -104,13 +105,42 @@ assert.deepEqual([...stillsSection.matchAll(/<article class="project-card"><a [^
  ['trauma-induced-dissociative-amnesia/', 'signs/', 'gran-turismo/'], 'Visual exhibition order');
 const signs=fs.readFileSync(new URL(signsRoute,gallery),'utf8');
 for(const html of [stillsSection, signs]){
- assert(html.includes(sign) && html.includes('class="turn-strip"') && html.includes('class="crossing-sign"') &&
-   html.includes('class="lane-sign"') && html.includes('class="drift-sign"'), 'All five signs appear together');
+ assert(html.includes(sign) && html.includes('class="turn-strip"'), 'Keep The Box and the turn strip');
+ const artwork=[...html.matchAll(/<svg class="(\w+)-sign"[^>]*>[\s\S]*?<\/svg>/g)];
+ assert.deepEqual(artwork.map(([,name])=>name),['turn','crossing','lane','box','signal','speed','drift']);
+ for(const [svg,name] of artwork){
+  const height=Number(svg.match(/viewBox="[^"]* (\d+)"/)[1]);
+  const stroke=Number(svg.match(/<rect [^>]*?stroke-width="([\d.]+)"/)[1]);
+  const scale=['crossing','lane','signal','drift'].includes(name)?1.13:1;
+  assert(Math.abs(stroke*scale/height-4/196)<1e-6,`${name} border matches The Box at display size`);
+ }
+ assert.equal(html.split('id="speed-window"').length,2,'One window for both drums');
+ assert.equal(html.split('href="#speed-drum"').length,3,'Both drums reuse the same numerals');
  assert.equal(html.split('id="turn-window"').length,2,'One clipping window for the moving lettering');
 }
 assert(signs.includes('href="../the-box-project/"') && signs.includes('class="signs-playback"'));
 assert(signs.includes('No right turn. Right turn only.') && signs.includes('src="signs.mjs?'));
 assert(signs.includes('class="crossing-control"') && signs.includes('Show skateboarder'));
+assert(signs.includes('class="signal-control"') && signs.includes('class="speed-control"'));
+const original=startFrame(0), stop=startFrame(original.next), go=startFrame(stop.next);
+const colors=frame=>['topLight','middleLight','bottomLight'].map(part=>frame.parts[part].fill);
+const [red,amber,green]=colors(original);
+assert.equal(new Set([red,amber,green]).size,3);
+assert.deepEqual([original.limit,stop.limit,go.limit],[55,0,99]);
+assert.deepEqual(colors(stop),[red,red,red]);
+assert.deepEqual(colors(go),[green,green,green]);
+assert.deepEqual(startFrame(go.next),original);
+assert.deepEqual(startFrame(startCycle),original);
+assert.equal(startFrame(launchAt).carTime,0);
+assert(startFrame(launchAt+.1).carTime>0);
+for(const [t,limit,reds] of [[0,55,1],[2,35,1],[2.7,15,2],[3.8,0,3],[5.1,25,0],[5.8,55,0],[6.4,75,0],[7.4,99,0]]){
+ const frame=startFrame(t);
+ assert.equal(colors(frame).filter(color=>color===red).length,reds);
+ assert.equal(frame.limit,limit);
+ assert.equal(frame.parts.tens.transform,`translate(0 ${-Math.floor(limit/10)*digitPitch})`);
+ assert.equal(frame.parts.units.transform,`translate(0 ${-(limit%10)*digitPitch})`);
+ if(reds)assert.equal(frame.carTime,0,'Mini waits for the green lights');
+}
 assert(signs.includes('class="lane-control"') && signs.includes('Right lane closed ahead.'));
 const laneOpen=laneFrame(0), laneWork=laneFrame(held);
 assert.deepEqual(laneFrame(laneCycle),laneOpen,'The construction loop returns to the original sign');
