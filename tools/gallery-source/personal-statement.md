@@ -66,8 +66,6 @@ The player was no longer just experiencing the narrative. They had become part o
 
 Working on *Polaroid of Yesterday* left me with new questions. How can every game mechanic carry narrative meaning? How can I stay true to my creative vision while giving players more room to shape the story themselves?
 
-What draws me to USC is not only its programs in Game Design and Interactive Media, but also the fact that both are rooted in the School of Cinematic Arts. I want to take full advantage of this interdisciplinary environment, continuing to explore cinema's visual language, narrative structures, and emotional expression while developing a deeper understanding of game mechanics and interaction design. I don't want to simply combine film and games. I want to explore how each can strengthen the other.
-
 My goal isn't just to make games with more choices or more endings. Nor do I want to create mechanics simply because they're "fun," or visuals simply because they look "cool."
 
 I want every design decision to be intentional. Whether it's a game mechanic, an interaction, or a visual choice, it should have a reason to exist. Above all, I want interaction itself to become an invitation to participate in the storytelling, an expressive language rather than merely a way to make the story more entertaining.
