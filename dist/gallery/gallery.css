@@ -67,8 +67,14 @@
 .stills-feature .feature-copy { padding-right: 0; padding-left: 4vw; }
 .stills-feature .feature h2 { font-size: clamp(40px, 4.45vw, 64px); }
 .project-grid.stills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1024px) {
+  .project-grid.stills-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .stills-grid .media { width: 84%; max-width: 500px; aspect-ratio: 16 / 9; display: flex; align-items: center; }
 .stills-grid .media img { width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+/* A square drawing and a 2:3 sculpture photograph at the same height. */
+.stills-grid .studies-cover { display: grid; grid-template-columns: 9fr 6fr; gap: 6.25%; }
+.stills-grid .studies-cover img { min-width: 0; height: auto; }
 .stills-grid .project-caption { max-width: 500px; }
 @media (max-width: 700px) {
   .stills-grid .media { width: 100%; }

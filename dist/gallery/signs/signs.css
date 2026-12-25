@@ -1,8 +1,3 @@
-/* In the Visual listing, reserve the shared page transition for The Box's
-   own cover. These seven signs belong to a separate work. */
-@media (min-width: 901px) {
-  .project-grid.stills-grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 /* Share the 4 + 3 arrangement with the Visual cover. Diamond heights
    match the scale used to calculate their outer stroke in gallery-signs. */
 .stills-grid .signs-preview, .signs-row {

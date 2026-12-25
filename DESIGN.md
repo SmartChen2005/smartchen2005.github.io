@@ -76,9 +76,13 @@ The next clarification retains a separate 16:9 foreground image on Gran Turismo,
 
 Music Station's `previewEffect: 'device'` adds pointer-following inspection to the existing SVG image while keeping it a compact card. The fixed 16:9 stage supplies 700px perspective; only the image tilts (up to 9° X / 12° Y, origin 50% 55%) and shifts a few pixels, preserving the original 1.18 contain scale. Pointer positions are clamped against the stable stage bounds. Use the existing interruptible spring/RAF controller and smooth neutral return on leave/cancel, with no idle animation or second loop. Touch/coarse input, reduced motion, forced colors, keyboard focus and no-JS keep the complete static image. Preference, lifecycle, resize and offscreen cleanup use the common controller. CSS explicitly keeps the static transform for focus, reduced motion, forced colors and print. The device SVG and detail-page model remain unchanged.
 
+## Gallery — Studies in Line (2026-12-25)
+
+Visual shows four projects in one row from 1024px and two columns below. Studies in Line follows Signs. Its cover pairs the first drawing with the fifth image at equal height. The page presents the drawings and wire figure in two rows of three, switching to one column at 700px. Keep the original framing and label only 02 and 03 as Blind Contour Drawing in the index and viewer.
+
 ## Gallery — Signs (2026-12-24)
 
-The Visual section at `/gallery/#stills` places **Signs** between **Trauma-Induced Dissociative Amnesia** and **Gran Turismo**. The three covers share one row on wide screens and use two columns at 900px and below. The Signs cover shows seven road signs in exhibition order. Hover or focus to preview the changing turn instruction.
+The Visual section at `/gallery/#stills` places **Signs** after **Trauma-Induced Dissociative Amnesia**. The Signs cover shows seven road signs in exhibition order. Hover or focus to preview the changing turn instruction.
 
 At `/gallery/signs/`, center four signs above a row of three. Keep the signal, speed limit sign and Mini together. Use three pairs and a centered Mini on tall screens, and one row on short landscape screens. The warning diamonds are 13% taller than the rectangular signs. Match every outer line to the displayed stroke of The Box, including on the Visual cover.
 

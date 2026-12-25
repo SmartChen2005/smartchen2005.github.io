@@ -17,4 +17,12 @@
   .story--index .story-title h1 { font-size: 44px; }
   .story--index .story-intro { font-size: 20px; }
 }
+/* Keep the three drawings and the three views of the wire figure together. */
+.studies-index { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.studies-index .media { aspect-ratio: auto; }
+.studies-index .media img { height: auto; }
+@media (max-width: 700px) {
+  .studies-index { grid-template-columns: 1fr; }
+  .story[data-project="studies-in-line"] h1 { font-size: clamp(32px, 9vw, 44px); }
+}
 @media print { .image-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } .index-print { break-inside: avoid; } }

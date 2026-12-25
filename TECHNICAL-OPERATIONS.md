@@ -105,6 +105,11 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-25 — Add Studies in Line to Visual
+
+- The artist supplied six JPEGs in exhibition order and identified 02 and 03 as blind contour drawings. Keep the originals in `dist/gallery/assets/works/studies-in-line/`. The cover, captions and image descriptions live in `tools/gallery-studies.mjs`.
+- After changing images, run `python tools/prepare-gallery-images.py` before `node tools/render-gallery.mjs`. Run the Gallery, image optimization and site tests. Check the four Visual covers, both rows of images, phone layout and viewer labels.
+
 ### 2026-12-24 — Roll the Mini’s speed inside the original SPEED LIMIT sign
 
 - Restored the lettering, frame and numeral outlines from `33b5b0e`. The Visual cover reads 55. The exhibition starts at 00 and keeps the Mini’s existing acceleration, shifts and braking.

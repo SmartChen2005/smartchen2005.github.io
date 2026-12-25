@@ -352,6 +352,12 @@
     "gallery/assets/works/rhythms-do1070176.jpg": "gallery/assets/works/rhythms-do1070176.jpg",
     "gallery/assets/works/rhythms-do1070454.jpg": "gallery/assets/works/rhythms-do1070454.jpg",
     "gallery/assets/works/rhythms-do1070834.jpg": "gallery/assets/works/rhythms-do1070834.jpg",
+    "gallery/assets/works/studies-in-line/01.jpg": "gallery/assets/works/studies-in-line/01.jpg",
+    "gallery/assets/works/studies-in-line/02.jpg": "gallery/assets/works/studies-in-line/02.jpg",
+    "gallery/assets/works/studies-in-line/03.jpg": "gallery/assets/works/studies-in-line/03.jpg",
+    "gallery/assets/works/studies-in-line/04.jpg": "gallery/assets/works/studies-in-line/04.jpg",
+    "gallery/assets/works/studies-in-line/05.jpg": "gallery/assets/works/studies-in-line/05.jpg",
+    "gallery/assets/works/studies-in-line/06.jpg": "gallery/assets/works/studies-in-line/06.jpg",
     "projects/polaroid-of-yesterday/assets/room.jpg": "projects/polaroid-of-yesterday/assets/room.jpg",
     "projects/polaroid-of-yesterday/game-design-document/assets/asset-001.png": "projects/polaroid-of-yesterday/game-design-document/assets/asset-001.png",
     "projects/polaroid-of-yesterday/game-design-document/assets/asset-003.png": "projects/polaroid-of-yesterday/game-design-document/assets/asset-003.png",
@@ -7157,6 +7163,257 @@
           "height": 2000,
           "bytes": 694516,
           "sha256": "0119d7ae903070d8aa9e3aedc9c0c75be4da0b7d31cf1afea4fd46ab0a3331aa"
+        }
+      ]
+    },
+    "gallery/assets/works/studies-in-line/01.jpg": {
+      "sha256": "f97a182caefb5a84192e58452df9f6866c0d19711d1b29a89a74d8a09a1d87e9",
+      "bytes": 1861808,
+      "width": 2638,
+      "height": 2638,
+      "variants": [
+        {
+          "path": "gallery/assets/optimized/01e3d2235bd5e98a8a98e08d-480x480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 47576,
+          "sha256": "01e3d2235bd5e98a8a98e08d18e0badb8eaf8bd9885b862869f46c3cdb51f7e9"
+        },
+        {
+          "path": "gallery/assets/optimized/06fbfc825c109f6387b0e1bb-960x960.webp",
+          "width": 960,
+          "height": 960,
+          "bytes": 165186,
+          "sha256": "06fbfc825c109f6387b0e1bb614bebb0978d8085dbf464c208126015d4da9c7d"
+        },
+        {
+          "path": "gallery/assets/optimized/b0bc705d597570909f9187f2-1600x1600.webp",
+          "width": 1600,
+          "height": 1600,
+          "bytes": 390638,
+          "sha256": "b0bc705d597570909f9187f2674acc399128cbf2e33d072a6ce3d675031028e1"
+        },
+        {
+          "path": "gallery/assets/optimized/a7d561c90de60cbbb04f4a57-2400x2400.webp",
+          "width": 2400,
+          "height": 2400,
+          "bytes": 685198,
+          "sha256": "a7d561c90de60cbbb04f4a5701edf7602afb904a92414a178d7dc89e56135069"
+        },
+        {
+          "path": "gallery/assets/optimized/5752f4f4950bfd48983894ed-2638x2638.webp",
+          "width": 2638,
+          "height": 2638,
+          "bytes": 780744,
+          "sha256": "5752f4f4950bfd48983894ed13d2dc41dbf1cd3408ab284c88c7c2a5d372d924"
+        }
+      ]
+    },
+    "gallery/assets/works/studies-in-line/02.jpg": {
+      "sha256": "e2bc8950ad744669d78347670303f81023ae211f36a066cbc75ce518d98e8150",
+      "bytes": 999724,
+      "width": 2033,
+      "height": 2033,
+      "variants": [
+        {
+          "path": "gallery/assets/optimized/b06c6853e1341893d4db41ba-480x480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 29982,
+          "sha256": "b06c6853e1341893d4db41baa08a6f6d814c763a935981a8cc8cff6d432da271"
+        },
+        {
+          "path": "gallery/assets/optimized/99d0c5648bea8b16b119bc3a-960x960.webp",
+          "width": 960,
+          "height": 960,
+          "bytes": 112718,
+          "sha256": "99d0c5648bea8b16b119bc3a87b869945203cf5227a3144dfa09ece671011003"
+        },
+        {
+          "path": "gallery/assets/optimized/d4170ca0b0b17f30d3b17452-1600x1600.webp",
+          "width": 1600,
+          "height": 1600,
+          "bytes": 244428,
+          "sha256": "d4170ca0b0b17f30d3b174524510c06c75a9f6b378cfa83a4ed15bf7504f6f85"
+        },
+        {
+          "path": "gallery/assets/optimized/04aecffb3dca99f115a7da24-2033x2033.webp",
+          "width": 2033,
+          "height": 2033,
+          "bytes": 350820,
+          "sha256": "04aecffb3dca99f115a7da244fb94715cb5678f78c6c7a8810e7bbd52c00261a"
+        }
+      ]
+    },
+    "gallery/assets/works/studies-in-line/03.jpg": {
+      "sha256": "0157ba1c9a40b5fde893060ba0a4ca6e12dff958bb7fd204f634203d1f8dddde",
+      "bytes": 1886252,
+      "width": 2783,
+      "height": 2783,
+      "variants": [
+        {
+          "path": "gallery/assets/optimized/6c8e53dfe0d4e68488b448e0-480x480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 23810,
+          "sha256": "6c8e53dfe0d4e68488b448e07eebddc7c472ee7c8e01df6aab70e1ce796ecdb1"
+        },
+        {
+          "path": "gallery/assets/optimized/148a8b093c35c9a744880ae8-960x960.webp",
+          "width": 960,
+          "height": 960,
+          "bytes": 110440,
+          "sha256": "148a8b093c35c9a744880ae89afff7873a49eabe8036287fa22ddcc70f320a89"
+        },
+        {
+          "path": "gallery/assets/optimized/e4ec1a8a3c067d23d593c557-1600x1600.webp",
+          "width": 1600,
+          "height": 1600,
+          "bytes": 297916,
+          "sha256": "e4ec1a8a3c067d23d593c557112fdc2a02765f80abe1f9667a5a26d32d335e07"
+        },
+        {
+          "path": "gallery/assets/optimized/2a447f3ad0fb6c882ea09317-2400x2400.webp",
+          "width": 2400,
+          "height": 2400,
+          "bytes": 554188,
+          "sha256": "2a447f3ad0fb6c882ea093176ef5028af93b5c02b34e7483ff25fea512951a14"
+        },
+        {
+          "path": "gallery/assets/optimized/068959b55c0f42721ad04508-2783x2783.webp",
+          "width": 2783,
+          "height": 2783,
+          "bytes": 682824,
+          "sha256": "068959b55c0f42721ad04508d2e168d6a25703584953ea8d4d778c265e0e9d4a"
+        }
+      ]
+    },
+    "gallery/assets/works/studies-in-line/04.jpg": {
+      "sha256": "2a0b344031e34f4cef173aec60848b62a6203da5ea6efc70b3184697ca744a84",
+      "bytes": 5657449,
+      "width": 4128,
+      "height": 6192,
+      "variants": [
+        {
+          "path": "gallery/assets/optimized/1a6ccd24f3764c3418d8f478-320x480.webp",
+          "width": 320,
+          "height": 480,
+          "bytes": 6056,
+          "sha256": "1a6ccd24f3764c3418d8f4784a122487a461b521493a86eb2fe2522da4db450e"
+        },
+        {
+          "path": "gallery/assets/optimized/bf703c481c125348ddf3949a-640x960.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 22250,
+          "sha256": "bf703c481c125348ddf3949ab3ff2f8c5dec225b5bb84b72c345c41f06c1ddab"
+        },
+        {
+          "path": "gallery/assets/optimized/d548d26ed7b685b24aa348ef-1067x1600.webp",
+          "width": 1067,
+          "height": 1600,
+          "bytes": 96796,
+          "sha256": "d548d26ed7b685b24aa348efb3b8e724b0b28751429f4ca0485c99306a68f131"
+        },
+        {
+          "path": "gallery/assets/optimized/9342ba441479d28426639ccc-1600x2400.webp",
+          "width": 1600,
+          "height": 2400,
+          "bytes": 349042,
+          "sha256": "9342ba441479d28426639ccccd0d0f8a56c267ecece4706f3217e5d344b07f1a"
+        },
+        {
+          "path": "gallery/assets/optimized/5086d03ee4a6565cf712ac96-2000x3000.webp",
+          "width": 2000,
+          "height": 3000,
+          "bytes": 561366,
+          "sha256": "5086d03ee4a6565cf712ac9668c8deadbca8f55963ef44962d29653338453761"
+        }
+      ]
+    },
+    "gallery/assets/works/studies-in-line/05.jpg": {
+      "sha256": "41f05c027b9d8292c4119fa505f6ac76abe361e5718aa83e61f06ee966f419eb",
+      "bytes": 5725465,
+      "width": 4128,
+      "height": 6192,
+      "variants": [
+        {
+          "path": "gallery/assets/optimized/c38e8246b487cd4c56e1f7a6-320x480.webp",
+          "width": 320,
+          "height": 480,
+          "bytes": 8196,
+          "sha256": "c38e8246b487cd4c56e1f7a6a971884dfb3b2fbf1117cc10e560be0ccee558cc"
+        },
+        {
+          "path": "gallery/assets/optimized/84136f45e09a9988bb0c761d-640x960.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 28378,
+          "sha256": "84136f45e09a9988bb0c761de5c65f363171a31d4d42367ca9ca0382067eaeb8"
+        },
+        {
+          "path": "gallery/assets/optimized/c485e1fa3acf51b2c12c5c23-1067x1600.webp",
+          "width": 1067,
+          "height": 1600,
+          "bytes": 107360,
+          "sha256": "c485e1fa3acf51b2c12c5c23debf22503e204fecc0f76ec954084bd8aeff0516"
+        },
+        {
+          "path": "gallery/assets/optimized/77104a171d6ce7a59fbd6f60-1600x2400.webp",
+          "width": 1600,
+          "height": 2400,
+          "bytes": 362754,
+          "sha256": "77104a171d6ce7a59fbd6f6057e62c8edc276b4b4aeda016be5db317c7adcb55"
+        },
+        {
+          "path": "gallery/assets/optimized/7d120a0c7385d6f6e84baeb1-2000x3000.webp",
+          "width": 2000,
+          "height": 3000,
+          "bytes": 644048,
+          "sha256": "7d120a0c7385d6f6e84baeb17a2cee0935288ccdeac1e24eb1916245ade9ea35"
+        }
+      ]
+    },
+    "gallery/assets/works/studies-in-line/06.jpg": {
+      "sha256": "ef0ca5844d4efd8df647e54131f64a0784c66a4328958ce6fe6a26e97a1c57ac",
+      "bytes": 5420072,
+      "width": 4128,
+      "height": 6192,
+      "variants": [
+        {
+          "path": "gallery/assets/optimized/d785047f1eb7d29ca468947f-320x480.webp",
+          "width": 320,
+          "height": 480,
+          "bytes": 6938,
+          "sha256": "d785047f1eb7d29ca468947f2efd0e1b89de91138239337db9cbad2ce7d34ac4"
+        },
+        {
+          "path": "gallery/assets/optimized/f6f4dbfa0327593f3772926b-640x960.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 23760,
+          "sha256": "f6f4dbfa0327593f3772926bf62cd82914f71c459fb9ef525e326618bc49c033"
+        },
+        {
+          "path": "gallery/assets/optimized/9427f5fc8f2debcb286262b8-1067x1600.webp",
+          "width": 1067,
+          "height": 1600,
+          "bytes": 86986,
+          "sha256": "9427f5fc8f2debcb286262b8b1eb65a5102690f1933c192be3a96f43d846a4c0"
+        },
+        {
+          "path": "gallery/assets/optimized/c75c44dc1a9ed0bcdb5e5eb3-1600x2400.webp",
+          "width": 1600,
+          "height": 2400,
+          "bytes": 310066,
+          "sha256": "c75c44dc1a9ed0bcdb5e5eb30bb8116533564f8c6665a0d2b09bbc427bd64899"
+        },
+        {
+          "path": "gallery/assets/optimized/01db08a339402512a180d432-2000x3000.webp",
+          "width": 2000,
+          "height": 3000,
+          "bytes": 562176,
+          "sha256": "01db08a339402512a180d432372ed88f139544c4c900928f6cb7e67bfc633723"
         }
       ]
     },

@@ -25,8 +25,9 @@ for(const p of projects){
 const editorRoute='the-box-project/edit/index.html';
 const boxRoute='the-box-project/index.html';
 const signsRoute='signs/index.html';
+const studiesRoute='studies-in-line/index.html';
 const statementRoute='personal-statement/index.html';
-const localRoutes=['index.html','gran-turismo/index.html',statementRoute,boxRoute,editorRoute,signsRoute];
+const localRoutes=['index.html','gran-turismo/index.html',statementRoute,boxRoute,editorRoute,signsRoute,studiesRoute];
 const pages=[...localRoutes.map(file=>new URL(file,gallery)),new URL('dist/projects/gran-turismo/index.html',root),...published.map(p=>new URL(`${p.properties.Slug}/index.html`,gallery))];
 const managed=JSON.parse(fs.readFileSync(new URL('generated-pages.json',gallery),'utf8'));
 assert.deepEqual(new Set(managed),new Set([...localRoutes,...published.map(p=>p.properties.Slug+'/index.html')]),'Managed routes include local entries and published CMS projects');
@@ -53,7 +54,7 @@ const stillCss=fs.readFileSync(new URL('dist/projects/polaroid-of-yesterday/phot
 assert.match(stillCss,/@import url\('\.\.\/\.\.\/\.\.\/gallery\/gallery-base.css'\)/);
 for(const file of ['gallery.css','gallery-base.css'])assert(!/object-fit:\s*cover|filter:|box-shadow:/.test(fs.readFileSync(new URL(file,gallery),'utf8')),'Neutral, uncropped photographs');
 const galleryHome=fs.readFileSync(new URL('index.html',gallery),'utf8');
-assert(galleryHome.includes(`${published.length+4} projects`),'Count all local entries and each published exhibition once');
+assert(galleryHome.includes(`${published.length+5} projects`),'Count all local entries and each published exhibition once');
 const photography=galleryHome.split('id="photography"')[1].split('id="stills"')[0];
 assert.equal(photography.split('href="the-box-project/"').length,2);
 assert(photography.includes(`${(photography.match(/class="project-card /g)||[]).length} series`));
@@ -100,9 +101,16 @@ for(const p of projects.filter(p=>!publishedSlugs.has(p.id))){
 }
 assert(galleryHome.includes('trauma-induced-dissociative-amnesia/'));
 const stillsSection = galleryHome.match(/id="stills"[\s\S]*?(?=<section class="gallery-section" id="films")/)?.[0];
-assert(stillsSection?.includes('id="stills-title">Visual</h2>') && stillsSection.includes('3 projects') && stillsSection.includes('Game Screenshots'));
+assert(stillsSection?.includes('id="stills-title">Visual</h2>') && stillsSection.includes('4 projects') && stillsSection.includes('Game Screenshots'));
 assert.deepEqual([...stillsSection.matchAll(/<article class="project-card"><a [^>]*href="([^"]+)"/g)].map(m=>m[1]),
- ['trauma-induced-dissociative-amnesia/', 'signs/', 'gran-turismo/'], 'Visual exhibition order');
+ ['trauma-induced-dissociative-amnesia/', 'signs/', 'studies-in-line/', 'gran-turismo/'], 'Visual exhibition order');
+const studies=fs.readFileSync(new URL(studiesRoute,gallery),'utf8');
+assert(studies.includes('<h1>Studies in Line</h1>'));
+assert.deepEqual([...studies.matchAll(/href="\.\.\/assets\/works\/studies-in-line\/(\d+)\.jpg"/g)].map(m=>m[1]),
+ ['01','02','03','04','05','06'], 'Drawings precede the three views of the wire figure');
+const studyLabels=['01','02 · Blind Contour Drawing','03 · Blind Contour Drawing','04','05','06'];
+assert.deepEqual([...studies.matchAll(/<figcaption>([^<]+)<\/figcaption>/g)].map(m=>m[1]),studyLabels);
+assert.deepEqual([...studies.matchAll(/data-image-title="([^"]+)"/g)].map(m=>m[1]),studyLabels);
 const signs=fs.readFileSync(new URL(signsRoute,gallery),'utf8');
 for(const html of [stillsSection, signs]){
  assert(html.includes(sign) && html.includes('class="turn-strip"'), 'Keep The Box and the turn strip');
