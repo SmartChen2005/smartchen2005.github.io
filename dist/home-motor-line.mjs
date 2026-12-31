@@ -23,6 +23,17 @@ float contour(sampler2D normals,sampler2D depth,vec2 uv){
  }
  return edge;
 }
+// Sample across both diagonals. Include the centre so narrow rings and
+// shut lines still register when opposite samples land on the same panel.
+float carContour(vec2 uv,vec4 center){
+ vec2 d=texel*.41;
+ vec4 a=texture2D(cars,uv-d),b=texture2D(cars,uv+d);
+ vec4 c=texture2D(cars,uv+vec2(d.x,-d.y)),e=texture2D(cars,uv+vec2(-d.x,d.y));
+ float detail=max(length(a-b),length(c-e));
+ float ridge=length(center-(a+b+c+e)*.25);
+ float stroke=1.-smoothstep(.01,.13,length(center.rgb));
+ return max(stroke,smoothstep(.092,.41,max(detail,ridge)));
+}
 float echoContour(vec2 uv){
  // A shutter sample outside the image contributes no stroke. Clamping it would
  // stretch a border contour into a filled band during the extended chase.
@@ -49,20 +60,22 @@ float lantern(vec2 uv){
  return texture2D(lampSource,uv).a*step(depth,nearest+.000003);
 }
 void main(){
- float environmentEdge=contour(source,depthSource,vUv);float vehicleEdge=contour(cars,carDepth,vUv);
+ float environmentEdge=contour(source,depthSource,vUv);
+ vec4 vehicle=texture2D(cars,vUv);
+ float vehicleEdge=carContour(vUv,vehicle);
  vec2 velocity=vec2(0.);float depth=texture2D(depthSource,vUv).x;
  if(moving&&depth<.999999){vec4 world=inverseViewProjection*vec4(vUv*2.-1.,depth*2.-1.,1.);world/=world.w;vec4 past=previousViewProjection*world;velocity=vUv-(past.xy/past.w*.5+.5);velocity*=min(1.,mix(.045,.09,burst)/max(length(velocity),.00001));}
  // Peripheral shutter echoes lengthen with the boost; cars and text stay sharp.
  float peripheral=smoothstep(.12,.4,abs(vUv.x-.5));
  float echo=echoContour(vUv+velocity*.3)*mix(.06,.17,burst)*peripheral;
  echo+=echoContour(vUv+velocity*.65)*.11*burst*peripheral;
- float visible=step(texture2D(carDepth,vUv).x,depth+.00003)*texture2D(cars,vUv).a;
+ float visible=step(texture2D(carDepth,vUv).x,depth+.00003)*smoothstep(.0,.32,vehicle.a);
  float haze=max(1.-smoothstep(38.,110.,distanceAt(depthSource,vUv)),loopFocus*.65);
  float line=mix(min(1.,environmentEdge*.42*(1.+loopFocus*.6)+echo)*mix(.28,1.,haze),vehicleEdge*.92,visible);
  vec3 background=ink;
  // Uncovered sky receives stars; the dissolving road gradually admits them.
  // Building and vehicle interiors keep their flat ground.
- if(texture2D(cars,vUv).a<.01)background+=skyStars(vUv)*(1.-texture2D(source,vUv).a);
+ if(vehicle.a<.01)background+=skyStars(vUv)*(1.-texture2D(source,vUv).a);
  float core=lantern(vUv),halo=0.;
  for(int i=0;i<4;i++){float a=float(i)*1.570796;halo+=lantern(clamp(vUv+vec2(cos(a),sin(a))*texel*7.,texel,1.-texel))*.25;}
  vec3 color=mix(background,paper,clamp(line,0.,1.));color=mix(color,mix(accent,paper,.15),core*.94);color+=accent*halo*.16;

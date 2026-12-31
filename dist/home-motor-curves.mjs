@@ -1,4 +1,4 @@
-import { T, mesh } from './home-motor-geometry.mjs?rev=20261025-curved-cars';
+import { T, mesh } from './home-motor-geometry.mjs?rev=20261231-coachwork';
 
 // Corner fillets stay inside the source polygon, unlike an overshooting spline.
 export function roundPath(points,radius=.05){
@@ -40,8 +40,8 @@ function sectionValue(geometry,target,z,axis){
 }
 export const skinPoint=(geometry,side,y,z,offset=.010)=>[side*(sectionValue(geometry,y,z,'y')+offset),y,z];
 export function bonnetPoint(geometry,x,z,offset=.009){
-  const {noseRound=0,tailRound=0}=geometry.userData;let base=z;
-  for(let i=0;i<4;i++){const front=Math.max(0,Math.min(1,(base-1.4)/.62)),rear=Math.max(0,Math.min(1,(-base-1.5)/.5));base=z+noseRound*front*front*(x/.9)**2-tailRound*rear*rear*(x/.9)**2;}
+  const {depth}=geometry.userData;let base=z;
+  if(depth)for(let i=0;i<6;i++)base+=z-depth(x,sectionValue(geometry,x,base,'x'),base);
   return [x,sectionValue(geometry,x,base,'x')+offset,z];
 }
 export function surfaceSeam(parent,geometry,side,points,material,r=.0045,closed=false,bonnet=false){

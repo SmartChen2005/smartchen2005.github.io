@@ -1,9 +1,9 @@
 import {T} from './home-motor-geometry.mjs?rev=20261025-cosmic';
-import {createMotorCar} from './home-motor-cars.mjs?rev=20261025-road';
+import {createMotorCar} from './home-motor-cars.mjs?rev=20261231-coachwork';
 import {createMotorCity} from './home-motor-city.mjs?rev=20261025-road';
 import {motorPalette,MOTOR_PALETTES} from './home-motor-palette.mjs?rev=20261025-road';
 import {raceTravel,cameraTravel,driverMotion,raceExposure,createSpeedLines,updateSpeedLines} from './home-motor-speed.mjs?rev=20261025-road';
-import {isMotorLineShot,MOTOR_LINE_FRAGMENT} from './home-motor-line.mjs?rev=20261025-road';
+import {isMotorLineShot,MOTOR_LINE_FRAGMENT} from './home-motor-line.mjs?rev=20261231-coachwork';
 import {createArchitectureBurst} from './home-motor-burst.mjs?rev=20261025-road';
 import {createMotorGuide} from './home-motor-guide.mjs?rev=20261025-road';
 import {guideFrame,guidePoint,cameraRise,laneProgress,prepareGuideRoutes,ease,ROAD_FADE_GLSL,loopViewWeight,LOOP_ENTRY,LOOP_RADIUS,LOOP_SHIFT,LOOP_END,LOOP_FORWARD,LOOP_RIGHT} from './home-motor-path.mjs?rev=20261025-road';
@@ -55,7 +55,12 @@ export function createMotorScene(){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(61,1,.08,180),city=createMotorCity(),circuit=createMotorCity({circuit:true});scene.add(city.root,circuit.root);
  for(const town of [city,circuit]){town.root.updateMatrixWorld(true);town.root.traverse(n=>{n.matrixAutoUpdate=false;n.matrixWorldAutoUpdate=false;});}
  const architectureBurst=createArchitectureBurst([city.architecture,city.bridge,city.lamps],city.root.userData.facades),cars=[createMotorCar('mini'),createMotorCar('z4')],guide=createMotorGuide(),speedLines=createSpeedLines();
- const openingStreet=createOpeningStreet(city);cars.forEach(c=>scene.add(c));scene.add(guide.root,speedLines);scene.matrixWorldAutoUpdate=false;
+ const openingStreet=createOpeningStreet(city);
+ for(const car of cars){
+  car.traverse(n=>{n.layers.set(1);if(n.name==='contact-shadow')n.visible=false;});
+  scene.add(car);
+ }
+ scene.add(guide.root,speedLines);scene.matrixWorldAutoUpdate=false;
  const world={scene,camera,perspective:camera,city,circuit,cars,guide,architectureBurst,openingStreet,speedLines,width:1,height:1,ready:true,shot:MOTOR_SHOTS[0],
   resize(w,h,band){this.width=w;this.height=h;this.sentenceBottom=band?.bottom||0;camera.aspect=w/h;camera.updateProjectionMatrix();},
   update(frame,input=.5){
@@ -64,7 +69,6 @@ export function createMotorScene(){
    this.loopFocus=boost?loopViewWeight(d):0;this.shot=shot;this.lineArt=isMotorLineShot(shot);this.exposure=raceExposure(shot,frame.t,frame.idle);this.palette=motorPalette(shot.palette);
    city.root.visible=shot.mode==='lane'||shot.mode==='tunnel';circuit.root.visible=shot.mode==='circuit';city.road.visible=!boost;architectureBurst.update(local,boost);if(opening)openingStreet.update(true,OPENING_SPEED*frame.openingTime);if(opening)this.exposure={...this.exposure,speed:OPENING_SPEED,baseSpeed:OPENING_SPEED};
    cars.forEach((car,index)=>{const p=racePosition(frame.t,index,opening?frame.openingTime:null),driver=driverMotion(shot,frame.t,index);car.visible=p.visible;car.position.set(p.x,p.y,p.z);if(p.quaternion)car.quaternion.fromArray(p.quaternion);else car.rotation.set(0,p.yaw,0);
-    car.traverse(n=>{n.layers.set(1);if(n.name==='contact-shadow')n.visible=false;});
     car.userData.wheels.forEach(w=>w.rotation.x=(p.distance??(raceTravel(shot,frame.t)+driver.distance))/car.userData.tireRadius);
     car.userData.gaugeNeedles?.forEach((n,i)=>n.rotation.z=-1.25+(this.exposure.baseSpeed+driver.velocity)*.065+i*.2);
     car.userData.flames.forEach((f,i)=>{f.visible=driver.flame;f.scale.z=.8+.3*Math.sin(local*80+i);});
@@ -78,6 +82,14 @@ export function createMotorWorld(canvas,{foreground=null}={}){
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.info.autoReset=false;
  const model=createMotorScene(),target=()=>{const t=new T.WebGLRenderTarget(1,1);t.depthTexture=new T.DepthTexture(1,1,T.UnsignedIntType);return t;},environment=target(),vehicles=target(),lights=target();
  const normal=new T.MeshNormalMaterial({side:T.DoubleSide});normal.toneMapped=false;
+ // A thin tube's normal can match the body behind it at some pixels. Give
+ // fine trim a constant signal outside the range of encoded unit normals.
+ const trim=new T.MeshBasicMaterial({color:0,side:T.DoubleSide});
+ for(const car of model.cars)car.traverse(part=>{
+  if(!part.isMesh)return;
+  const g=part.geometry;
+  part.material=g.type==='TubeGeometry'&&g.parameters.radius<=.014?trim:normal;
+ });
  const roadNormal=new T.MeshNormalMaterial({side:T.DoubleSide});roadNormal.toneMapped=false;roadNormal.blending=T.NoBlending;
  const roadTime={value:0},roadTravel={value:0};
  roadNormal.onBeforeCompile=shader=>{shader.uniforms.roadLocal=roadTime;shader.uniforms.roadTravel=roadTravel;
@@ -95,10 +107,19 @@ export function createMotorWorld(canvas,{foreground=null}={}){
  const previousCamera=new T.PerspectiveCamera(61,1,.08,180),vp=new T.Matrix4();
  function capture(layer,target,override,clear=true){const hidden=[];model.scene.traverse(n=>{if(n.isLine||n.isPoints||n.name==='contact-shadow'){hidden.push([n,n.visible]);n.visible=false;}});const saved=model.scene.overrideMaterial,savedClear=renderer.autoClear;try{renderer.autoClear=clear;model.scene.overrideMaterial=override;model.camera.layers.set(layer);renderer.setClearColor(0,0);renderer.setRenderTarget(target);renderer.render(model.scene,model.camera);}finally{renderer.autoClear=savedClear;model.scene.overrideMaterial=saved;for(const [n,v]of hidden)n.visible=v;}}
  const world={available:true,ready:true,model,renderer,
-  resize(w,h,band){const ratio=Math.min(globalThis.devicePixelRatio||1,1.5,Math.sqrt(2600000/(w*h)));renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);model.resize(w,h,band);const size=renderer.getDrawingBufferSize(new T.Vector2());for(const t of [environment,vehicles,lights])t.setSize(size.x,size.y);uniforms.texel.value.set(1/size.x,1/size.y);},
+  resize(w,h,band){
+   const ratio=Math.min(globalThis.devicePixelRatio||1,1.5,Math.sqrt(2600000/(w*h)));
+   renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);model.resize(w,h,band);
+   const size=renderer.getDrawingBufferSize(new T.Vector2());
+   for(const t of [environment,lights])t.setSize(size.x,size.y);
+   // Resolve narrow trim at a finer pitch without enlarging the city passes.
+   const scale=Math.min(2,Math.sqrt(3400000/(size.x*size.y)),renderer.capabilities.maxTextureSize/Math.max(size.x,size.y));
+   vehicles.setSize(Math.round(size.x*scale),Math.round(size.y*scale));
+   uniforms.texel.value.set(1/size.x,1/size.y);
+  },
   paint(frame,input){renderer.info.reset();model.update(frame,input);for(const key of ['ink','accent','paper'])uniforms[key].value.set(model.palette[key]);const {camera,exposure,shot}=model;
    vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);uniforms.inverseViewProjection.value.copy(vp).invert();previousCamera.aspect=camera.aspect;applyView(previousCamera,raceView(Math.max(shot.travelStart??shot.start,frame.t-exposure.shutter),model.width,model.height,input,model.sentenceBottom,frame.openingTime??null));if(frame.openingTime!==undefined){previousCamera.position.z-=OPENING_SPEED*exposure.shutter;previousCamera.updateMatrixWorld(true);}uniforms.previousViewProjection.value.multiplyMatrices(previousCamera.projectionMatrix,previousCamera.matrixWorldInverse);uniforms.moving.value=exposure.enabled;uniforms.loopFocus.value=model.loopFocus;uniforms.burst.value=['exhaust-exit','grid-guide'].includes(shot.id)?Math.min(1,driverMotion(shot,frame.t,1).velocity/13):0;
-   capture(0,environment,normal);if(model.guide.root.visible&&model.guide.track.visible){roadTime.value=frame.t-shot.travelStart;roadTravel.value=laneProgress(cameraTravel(shot,frame.t));capture(2,environment,roadNormal,false);}capture(1,vehicles,normal);capture(3,lights,null);camera.layers.set(0);renderer.setRenderTarget(null);renderer.render(composite,flatCamera);
+   capture(0,environment,normal);if(model.guide.root.visible&&model.guide.track.visible){roadTime.value=frame.t-shot.travelStart;roadTravel.value=laneProgress(cameraTravel(shot,frame.t));capture(2,environment,roadNormal,false);}capture(1,vehicles,null);capture(3,lights,null);camera.layers.set(0);renderer.setRenderTarget(null);renderer.render(composite,flatCamera);
   }};
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();world.available=world.ready=false;world.onUnavailable?.();});return world;
 }

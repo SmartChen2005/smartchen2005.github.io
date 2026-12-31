@@ -29,11 +29,35 @@ for(const [index,car] of world.cars.entries()){
     assert(tire.geometry.boundingBox.max.x-tire.geometry.boundingBox.min.x>.25,'Tyres keep their real sidewall thickness');
     assert(bounds.max.y-bounds.min.y>.66,'Body flattening must keep tires circular');
     assert(wheel.children.some(m=>m.geometry?.parameters?.openEnded===true));
-    assert(wheel.children.some(m=>m.isInstancedMesh&&m.count>=60));
+    assert(wheel.children.some(m=>m.isInstancedMesh&&m.count===10&&m.material===car.userData.materials.alloy),'Each wheel has five pairs of revolving spokes');
   }
 }
 const lamps=nodes(world.cars[0]).filter(c=>c.name==='recessed-f56-headlamp');assert.equal(lamps.length,2);
-for(const lamp of lamps){assert(lamp.userData.lensRadius<.16);assert(lamp.position.y+lamp.userData.lensRadius*1.13<1.02,'Small lamps stay within the bonnet silhouette');}
+for(const lamp of lamps){
+  const b=new T.Box3().setFromObject(lamp),size=b.getSize(new T.Vector3());
+  assert(size.x<.32&&size.y>size.x&&b.max.y<1.02,'Oval lights fit the raised MINI wings');
+  assert(size.z>.12,'The bezel wraps around the wing rather than lying flat');
+  // From straight ahead the shell must never cover a lamp, including its upper rim.
+  const body=world.cars[0].getObjectByName('curved-body-with-wheel-arches');
+  const ray=new T.Raycaster();ray.layers.enableAll();
+  const rim=lamp.children[0],points=rim.geometry.attributes.position;
+  for(let i=0;i<points.count;i+=12){
+    const vertex=new T.Vector3().fromBufferAttribute(points,i).applyMatrix4(rim.matrixWorld);
+    ray.set(new T.Vector3(vertex.x,vertex.y,3),new T.Vector3(0,0,-1));
+    const hit=ray.intersectObject(body,false)[0];
+    assert(hit&&hit.point.z<vertex.z&&vertex.z-hit.point.z<.045,'The complete lamp rim follows the painted nose');
+  }
+}
+const roof=new T.Box3().setFromObject(world.cars[0].getObjectByName('f56-roof'));
+assert(roof.max.z-roof.min.z>1.9&&roof.min.z< -1.55,'The MINI roof extends over its upright hatch');
+const windscreen=new T.Box3().setFromObject(world.cars[1].getObjectByName('e85-windscreen'));
+assert(windscreen.min.z<0&&windscreen.max.z<.35,'The roadster cockpit sits behind the long bonnet');
+const hoops=nodes(world.cars[1]).filter(n=>n.name==='e85-roll-hoop');
+assert.equal(hoops.length,2);
+for(const hoop of hoops){
+  const b=new T.Box3().setFromObject(hoop);
+  assert(b.max.z< -1&&b.max.y>1.16&&b.max.y<windscreen.max.y,'Roll hoops clear the deck behind the seats');
+}
 const flags=nodes(world.cars[0]).filter(n=>n.name==='f56-union-jack-tail');assert.equal(flags.length,2);assert.deepEqual(flags.map(n=>n.userData.side),[-1,1]);
 for(const flag of flags){assert.equal(flag.children.length,4);for(const n of flag.children){const b=new T.Box3().setFromObject(n);assert(b.min.y>.59&&b.max.y<.94);assert(b.min.z< -1.86);}}
 const roundRear=nodes(world.cars[1]).filter(n=>n.name==='e85-round-rear-light-chamber');assert.equal(roundRear.length,4);assert.equal(roundRear.filter(n=>{const b=new T.Box3().setFromObject(n);return b.max.y-b.min.y>.19;}).length,2,'E85 has a dominant outer round chamber and smaller inner chamber on each side');
@@ -169,4 +193,4 @@ world.update(motorsportFrame(MOTOR_DURATION));assert(!world.exposure.enabled);as
 world.scene.traverse(n=>{if(n.geometry?.attributes?.position)for(const v of n.geometry.attributes.position.array)assert(Number.isFinite(v));});
 const record=()=>{const out=[];return {out,ctx:new Proxy({}, {get:(_,key)=>(...args)=>out.push([key,...args]),set:(_,key,value)=>{out.push([key,value]);return true;}})};};
 const P={fg:'#f2f1ed',fg2:'#eac36b',paper:'#f2f1ed'};for(const effect of [drawGridTunnel,drawWarpStars]){const a=record(),b=record();effect(a.ctx,960,540,0,P);effect(b.ctx,960,540,MOTION_LOOP,P);assert.deepEqual(a.out,b.out);}
-console.log('Passed: six setups and front space flypast; restored second-shot culling; earlier loop camera return; original native heading; graphite/white/amber palette; lowered body with circular thick tires; narrower MINI lamps and subtly raised roof; solo MINI rear and oblique formation; delayed MINI boost with breathing gap; continuous fourth-to-fifth chase and curved Grid guide / rising camera / dissolving ground / no tunnel lamps; rigid flying lanterns / shared emitter transforms; deterministic restart and 360 loop / inverted cars / exit; endless rebased street; six viewports and Scenario motif seams.');
+console.log('Passed: six setups and front space flypast; restored second-shot culling; earlier loop camera return; original native heading; graphite/white/amber palette; lowered body with circular thick tires; MINI lamp clearance and upright hatch, E85 windscreen and roll hoops; solo MINI rear and oblique formation; delayed MINI boost with breathing gap; continuous fourth-to-fifth chase and curved Grid guide / rising camera / dissolving ground / no tunnel lamps; rigid flying lanterns / shared emitter transforms; deterministic restart and 360 loop / inverted cars / exit; endless rebased street; six viewports and Scenario motif seams.');

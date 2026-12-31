@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-31 — Car Enthusiast vehicle silhouettes
+
+- Edit the live Three.js modules in `dist/home-motor-*.mjs` directly. Both cars share a depth function between the body ends and the trim. The MINI has a longer roof and upright hatch. The E85 has a sloped nose, recessed cabin and raised rear deck. The preserved Figures of Speech film remains on its original models.
+- Vehicle normals and narrow trim share a separate render target capped at 3.4 million pixels. The street and lamp passes keep their existing resolution. Keep the six shots and native interaction timing intact.
+- Run `node tools/test-motor-race.mjs` for lamp clearance, proportions, motion and framing. Inspect the hover, both rear views and the final flypast on desktop and narrow screens.
+
 ### 2026-12-31 — Multiverse All-Star Battlefront
 
 - The selected Swiss layout combines an editor palette with a prompt that highlights the knight, wings and shield. The cover, directory card and animated fighters use original pixel drawings in `tools/masb-fighters.mjs` and the preserved description in `tools/masb-source/experience.json`.
