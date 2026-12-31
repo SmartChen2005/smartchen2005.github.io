@@ -1,0 +1,195 @@
+{
+  "edition": "2026-12-31-car-enthusiast",
+  "sourceCommit": "d49c0d147d8638e92dd455ae82b162e5fc542ccf",
+  "preserved": "2026-12-31",
+  "description": "Night lighting and revised F56 and E85 models in the isolated October player.",
+  "studies": [
+    {
+      "slug": "car-enthusiast",
+      "kind": "cars",
+      "title": "Car Enthusiast"
+    }
+  ],
+  "files": [
+    {
+      "path": "runtime/home-motorsport.mjs",
+      "sha256": "91e42d76188c3b2b3beadd3b5f61191c8387196799868ad0d39ee794e5ffed67",
+      "source": {
+        "path": "dist/home-motorsport.mjs",
+        "sha256": "91e42d76188c3b2b3beadd3b5f61191c8387196799868ad0d39ee794e5ffed67"
+      }
+    },
+    {
+      "path": "runtime/home-motor-race.mjs",
+      "sha256": "c4ace3cc74e7184fff0720fab083a336d9cbe62d77741e372789203e26bf01dd",
+      "source": {
+        "path": "dist/home-motor-race.mjs",
+        "sha256": "c4ace3cc74e7184fff0720fab083a336d9cbe62d77741e372789203e26bf01dd"
+      }
+    },
+    {
+      "path": "runtime/home-motor-geometry.mjs",
+      "sha256": "fcfad61bd668410e231297000a02fe4f738b84c7215f07d2d813ca9cd2b11a30",
+      "source": {
+        "path": "dist/home-motor-geometry.mjs",
+        "sha256": "fcfad61bd668410e231297000a02fe4f738b84c7215f07d2d813ca9cd2b11a30"
+      }
+    },
+    {
+      "path": "runtime/vendor/three/three.module.min.js",
+      "sha256": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6",
+      "source": {
+        "path": "dist/vendor/three/three.module.min.js",
+        "sha256": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6"
+      }
+    },
+    {
+      "path": "runtime/vendor/three/three.core.min.js",
+      "sha256": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de",
+      "source": {
+        "path": "dist/vendor/three/three.core.min.js",
+        "sha256": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de"
+      }
+    },
+    {
+      "path": "runtime/home-motor-cars.mjs",
+      "sha256": "2d4e5ae958965747e984652e5b82befabc814207a91d60611e43aea789a84d75",
+      "source": {
+        "path": "dist/home-motor-cars.mjs",
+        "sha256": "2d4e5ae958965747e984652e5b82befabc814207a91d60611e43aea789a84d75"
+      }
+    },
+    {
+      "path": "runtime/home-motor-curves.mjs",
+      "sha256": "3090cc27ffae64ec0d9aea168c336ee06d674b290ec2212a08edd3f296df8ef3",
+      "source": {
+        "path": "dist/home-motor-curves.mjs",
+        "sha256": "3090cc27ffae64ec0d9aea168c336ee06d674b290ec2212a08edd3f296df8ef3"
+      }
+    },
+    {
+      "path": "runtime/home-motor-city.mjs",
+      "sha256": "6f4c07bdac961d780b7e00a8143c0961e1c62d1d8b1559de1a848a778cea0dc2",
+      "source": {
+        "path": "dist/home-motor-city.mjs",
+        "sha256": "6f4c07bdac961d780b7e00a8143c0961e1c62d1d8b1559de1a848a778cea0dc2"
+      }
+    },
+    {
+      "path": "runtime/home-motor-road.mjs",
+      "sha256": "4e9c5c37f9b67451ac38c3b738853192927de309b133c2743fd09b8031fe1312",
+      "source": {
+        "path": "dist/home-motor-road.mjs",
+        "sha256": "4e9c5c37f9b67451ac38c3b738853192927de309b133c2743fd09b8031fe1312"
+      }
+    },
+    {
+      "path": "runtime/home-motor-lanterns.mjs",
+      "sha256": "e25d68d340bf6795457eb0796d07a2ad2159007b9aad3f03a30b2421a81c0f7c",
+      "source": {
+        "path": "dist/home-motor-lanterns.mjs",
+        "sha256": "e25d68d340bf6795457eb0796d07a2ad2159007b9aad3f03a30b2421a81c0f7c"
+      }
+    },
+    {
+      "path": "runtime/home-motor-motion.mjs",
+      "sha256": "05fdde0f51a0c4b761defc9034613c5b5a30b580d4e6f911fb500bec4e406630",
+      "source": {
+        "path": "dist/home-motor-motion.mjs",
+        "sha256": "05fdde0f51a0c4b761defc9034613c5b5a30b580d4e6f911fb500bec4e406630"
+      }
+    },
+    {
+      "path": "runtime/home-motor-architecture.mjs",
+      "sha256": "8829e570d6f8e4b3790f6cb586f97bb1344f71ec781995c70990a90a5e881c89",
+      "source": {
+        "path": "dist/home-motor-architecture.mjs",
+        "sha256": "8829e570d6f8e4b3790f6cb586f97bb1344f71ec781995c70990a90a5e881c89"
+      }
+    },
+    {
+      "path": "runtime/home-motor-palette.mjs",
+      "sha256": "f9a791eb5c06017937051fb5a1e61a0cee033c5a8a1a5c1e028453c015ead4b4",
+      "source": {
+        "path": "dist/home-motor-palette.mjs",
+        "sha256": "f9a791eb5c06017937051fb5a1e61a0cee033c5a8a1a5c1e028453c015ead4b4"
+      }
+    },
+    {
+      "path": "runtime/home-motor-speed.mjs",
+      "sha256": "74a6d4b22aed31eb9b98843c2bea16e22859515c81c5ed77f835954efe5a96ab",
+      "source": {
+        "path": "dist/home-motor-speed.mjs",
+        "sha256": "74a6d4b22aed31eb9b98843c2bea16e22859515c81c5ed77f835954efe5a96ab"
+      }
+    },
+    {
+      "path": "runtime/home-motor-line.mjs",
+      "sha256": "1b4636aab6a5a2c96ed3e5f76fd81584658ea170953ef860e7273ee8661555f7",
+      "source": {
+        "path": "dist/home-motor-line.mjs",
+        "sha256": "1b4636aab6a5a2c96ed3e5f76fd81584658ea170953ef860e7273ee8661555f7"
+      }
+    },
+    {
+      "path": "runtime/home-motor-lights.mjs",
+      "sha256": "5493b1cd3b198fac009ae385ee0b597048b42aa1d8de1d7a52e6f22b9d1e2846",
+      "source": {
+        "path": "dist/home-motor-lights.mjs",
+        "sha256": "5493b1cd3b198fac009ae385ee0b597048b42aa1d8de1d7a52e6f22b9d1e2846"
+      }
+    },
+    {
+      "path": "runtime/home-motor-burst.mjs",
+      "sha256": "09f06c3e23ccc34347a5e0b79897df93e81e401421b0182e755c61ef014aba67",
+      "source": {
+        "path": "dist/home-motor-burst.mjs",
+        "sha256": "09f06c3e23ccc34347a5e0b79897df93e81e401421b0182e755c61ef014aba67"
+      }
+    },
+    {
+      "path": "runtime/home-motor-guide.mjs",
+      "sha256": "ad1c9071396a9e37a2a88fd1f204bb19564bc01c881d60099e032779885c55f3",
+      "source": {
+        "path": "dist/home-motor-guide.mjs",
+        "sha256": "ad1c9071396a9e37a2a88fd1f204bb19564bc01c881d60099e032779885c55f3"
+      }
+    },
+    {
+      "path": "runtime/home-motor-path.mjs",
+      "sha256": "60c1341eadf4a14c5f3214ec01dbd349ff0e579c58efae1e6e46803e00a35470",
+      "source": {
+        "path": "dist/home-motor-path.mjs",
+        "sha256": "60c1341eadf4a14c5f3214ec01dbd349ff0e579c58efae1e6e46803e00a35470"
+      }
+    },
+    {
+      "path": "runtime/home-motor-opening.mjs",
+      "sha256": "30d54c3f80fcdf5524135e9ecc9218c798e17e90a7c654485216851b88833397",
+      "source": {
+        "path": "dist/home-motor-opening.mjs",
+        "sha256": "30d54c3f80fcdf5524135e9ecc9218c798e17e90a7c654485216851b88833397"
+      }
+    },
+    {
+      "path": "runtime/vendor/three/LICENSE",
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+      "source": {
+        "path": "dist/vendor/three/LICENSE",
+        "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+      }
+    },
+    {
+      "path": "car-enthusiast/index.html",
+      "sha256": "2d6bafd3d453cda35aa7d5f4a6a5c359541aabbf88ef4985383c12dc216a9fec"
+    },
+    {
+      "path": "lab.css",
+      "sha256": "563ebdf0b8a3dc0a48fa3b0e36bc26971d35a23e2e0b6f28952a3878b1ddf130"
+    },
+    {
+      "path": "lab.mjs",
+      "sha256": "3260fbe59f0d6cd092c626611be0e15eb4c1bb05255ced2f5ec48b2cc048710f"
+    }
+  ]
+}

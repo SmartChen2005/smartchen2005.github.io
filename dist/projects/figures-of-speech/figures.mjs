@@ -1,10 +1,11 @@
-import { studies, experimentURL, studyEdition, studyImageURL } from './catalogue.mjs?rev=20261206-dome-hover';
+import { studies, experimentURL, studyEdition, studyImageURL, studyVersions } from './catalogue.mjs?rev=20261231-film';
 
 const dialog = document.querySelector('.study-dialog');
 const close = document.querySelector('#close-study');
 const slot = document.querySelector('#frame-slot');
 const stage = document.querySelector('.preview-stage');
 const status = document.querySelector('#preview-status');
+const editionLabel = document.querySelector('#edition-current');
 let current, opener, frame, timeout;
 
 function stopPreview() {
@@ -18,21 +19,41 @@ function stopPreview() {
 }
 
 function openStudy(study, source) {
-  stopPreview(); current = study; opener = source;
+  opener = source;
   stage.dataset.world = study.world;
   document.querySelector('#study-number').textContent = `FIG. ${study.number}`;
   document.querySelector('#study-title').textContent = study.title;
+  for (const picker of dialog.querySelectorAll('[data-editions]')) picker.hidden = picker.dataset.editions !== study.id;
+  for (const panel of document.querySelectorAll('[data-panel]')) panel.hidden = panel.dataset.panel !== study.id;
+  dialog.showModal(); dialog.scrollTop = 0; close.focus({preventScroll:true});
+  const selected = studyVersions(study).find(version => experimentURL(version) === source.getAttribute('href'));
+  startPreview(selected || study);
+}
+
+for (const picker of dialog.querySelectorAll('[data-editions]')) {
+  const versions = studyVersions(studies.find(study => study.id === picker.dataset.editions));
+  for (const button of picker.querySelectorAll('[data-edition]')) {
+    button.addEventListener('click', () => {
+      const version = versions.find(item => item.edition === button.dataset.edition);
+      if (version.edition !== current.edition) startPreview(version);
+      dialog.scrollTop = 0;
+      if (button.matches(':focus-visible')) stage.focus({preventScroll:true});
+    });
+  }
+}
+
+function startPreview(study) {
+  stopPreview();
+  current = study;
   const poster = document.querySelector('#study-poster');
   poster.src = studyImageURL(study); poster.alt = study.alt;
   document.querySelector('#preview-instruction').textContent = study.instruction;
   document.querySelector('#new-page-link').href = experimentURL(study);
-  for (const panel of document.querySelectorAll('[data-panel]')) panel.hidden = panel.dataset.panel !== study.id;
-  dialog.showModal(); dialog.scrollTop = 0; close.focus({preventScroll:true});
-  startPreview();
-}
-
-function startPreview() {
-  stopPreview();
+  editionLabel.hidden = !study.editionLabel;
+  editionLabel.textContent = study.editionLabel ? `${study.editionLabel} · ${study.edition.slice(0,10).replaceAll('-', '.')}` : '';
+  for (const button of dialog.querySelectorAll('[data-edition]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.edition === study.edition));
+  }
   stage.setAttribute('aria-busy', 'true');
   status.textContent = 'Loading interaction…';
   const activeFrame = document.createElement('iframe');

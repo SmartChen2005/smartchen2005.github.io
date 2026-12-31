@@ -105,6 +105,11 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-31 — Figures of Speech, Car Enthusiast
+
+- FIG. 004 defaults to the night film pinned to `d49c0d1`. Verify the two independent archives with `node tools/freeze-figures-edition.mjs --cars-night` and `node tools/freeze-figures-edition.mjs`. Leave the October payloads intact.
+- List earlier editions newest first in `tools/figures-of-speech.mjs`. Rebuild with `node tools/render-figures-of-speech.mjs` and check with `node tools/test-figures-of-speech.mjs`. Check both thumbnails, playback, the separate page link and dated chronology entries on desktop and mobile.
+
 ### 2026-12-31 — Car Enthusiast night lighting
 
 - The live homepage uses `dist/home-motor-lights.mjs` to read the animated lantern and car transforms and batch depth-tested glows, dust and sparks. The existing lamp target carries the additive effects. No new textures, libraries or animation loops are needed.

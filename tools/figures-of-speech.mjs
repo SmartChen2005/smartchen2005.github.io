@@ -51,17 +51,23 @@ export const studies = [
   },
   {
     id: '006', title: 'Car Enthusiast', kind: 'Motion / Film', location: 'Homepage / car enthusiast',
-    image: 'car-enthusiast-isolated.jpg', alt: 'The preserved MINI and BMW Z4 film presented on its own.', experiment: 'car-enthusiast',
-    world: 'cars', action: 'cars', first: '2026-10-24', revised: '2026-10-27',
-    description: 'A wireframe animation of a MINI Cooper and a BMW Z4 chasing each other through a narrow street in Paris.',
+    image: 'car-enthusiast-night.jpg', alt: 'The MINI and Z4 approach under amber lamps, with their headlights reflected on the wet street.', experiment: 'car-enthusiast',
+    world: 'cars', action: 'cars', first: '2026-10-24', revised: '2026-12-31',
+    edition: '2026-12-31-car-enthusiast', editionLabel: 'Night lighting',
+    earlierEditions: [
+      {edition: '2026-10-27', editionLabel: 'Original line art', image: 'car-enthusiast-isolated.jpg', alt: 'The original white outlines of the MINI and Z4 on a graphite street.'},
+    ],
+    description: 'A MINI Cooper and a BMW Z4 chase each other down a narrow Paris street and out into the stars.',
     perspective: 'I bought the MINI Cooper S F55 after my BMW Z4 E85 was totaled in an accident. The two cars had never shared the same frame until this animation.',
-    instruction: 'The street preview is already moving. Click the scene or Play film for the full sequence.',
+    instruction: 'Click the scene or Play film to watch the full chase.',
     history: [
       ['2026-10-24', '0305c56', 'The MINI and Z4 line-art race is introduced.'],
       ['2026-10-25', '313388e', 'Hover preview and full playback become separate states.'],
       ['2026-10-25', '499dbd8', 'The street preview becomes endless; the film gains a full vertical loop.'],
       ['2026-10-27', '0f1dfac', 'A lower second-shot camera is tried.'],
       ['2026-10-27', '4054039', 'The previous second-shot height is restored.'],
+      ['2026-12-31', '0a40ff3', 'The MINI gets a more upright hatch and the Z4 a longer bonnet and lower cockpit.'],
+      ['2026-12-31', 'd49c0d1', 'Streetlamps light the wet road. Exhaust sparks trail the cars as the city gives way to the Milky Way.'],
     ],
   },
   {
@@ -141,5 +147,6 @@ export const studies = [
 
 export const preservedEdition = '2026-10-27';
 export const studyEdition = study => study.edition || preservedEdition;
+export const studyVersions = study => [study, ...(study.earlierEditions || []).map(version => ({...study, ...version}))];
 export const experimentURL = study => `editions/${studyEdition(study)}/${study.experiment}/`;
 export const studyImageURL = study => `${study.editionPoster ? experimentURL(study) : 'assets/'}${study.image}`;

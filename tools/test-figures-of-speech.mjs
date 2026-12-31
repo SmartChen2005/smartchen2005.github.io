@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { studies, experimentURL, studyEdition, studyImageURL } from './figures-of-speech.mjs';
+import { studies, experimentURL, studyEdition, studyImageURL, studyVersions } from './figures-of-speech.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const archive = path.join(root, 'dist/projects/figures-of-speech');
@@ -27,6 +27,34 @@ assert.equal(manifests.find(item=>item.edition==='2026-10-27-gallery-small').sou
 assert.equal(manifests.find(item=>item.edition==='2026-10-28-cursor').sourceCommit,'bb2bac9272ba2244a3e74a1edbd6c0907f2de184');
 assert.equal(manifests.find(item=>item.edition==='2026-10-28-cursor-text').sourceCommit,'24b4a5846e7016fbe8cc6ff4320b615612498a4b');
 assert.equal(manifests.find(item=>item.edition==='2026-10-28-cursor-axis').sourceCommit,'8c39410682ef59d598b8081f96efac20af10cc5d');
+const cars = studies.find(study=>study.experiment==='car-enthusiast');
+const [night, original] = studyVersions(cars);
+assert.equal(cars.number,'004');
+assert.equal(night.edition,'2026-12-31-car-enthusiast');
+assert.equal(original.edition,'2026-10-27');
+assert.notEqual(studyImageURL(night),studyImageURL(original));
+assert(html.includes(`class="specimen" href="${experimentURL(night)}" data-study="${cars.id}"`));
+for(const version of [night,original]){
+  assert(html.includes(`data-edition="${version.edition}"`));
+  assert(html.includes(`src="${studyImageURL(version)}"`));
+  assert(fs.existsSync(path.join(archive,studyImageURL(version))));
+  assert(fs.existsSync(path.join(archive,experimentURL(version),'index.html')));
+}
+for(const [date,,record] of cars.history){
+  const version = date <= original.edition ? original : night;
+  const row = html.split('\n').find(line=>line.includes(`<strong>Car Enthusiast</strong><span>${record}</span>`));
+  assert(row?.includes(`href="${experimentURL(version)}"`),`Wrong film for ${date} in chronology`);
+}
+const nightManifest = manifests.find(item=>item.edition===night.edition);
+assert.equal(nightManifest.sourceCommit,'d49c0d147d8638e92dd455ae82b162e5fc542ccf');
+for(const name of ['cars','lights','line','race']){
+  const payload = nightManifest.files.find(file=>file.path===`runtime/home-motor-${name}.mjs`);
+  assert.equal(payload.sha256,payload.source.sha256);
+  if(!shallow){
+    const pinned = execFileSync('git',['show',`${nightManifest.sourceCommit}:${payload.source.path}`],{cwd:root});
+    assert.equal(crypto.createHash('sha256').update(pinned).digest('hex'),payload.sha256);
+  }
+}
 const flight = studies.find(study=>study.experiment==='opening-flythrough');
 assert.equal(flight.number,'009');
 const flightManifest = manifests.find(item=>item.edition===studyEdition(flight));

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import { figuresPronunciation, figuresDefinition } from './figures-cover.mjs';
 import { normalizeSiteArrows } from './site-icons.mjs';
 import { siteFavicon } from './site-favicon.mjs';
-import { studies, experimentURL, preservedEdition, studyEdition, studyImageURL } from './figures-of-speech.mjs';
+import { studies, experimentURL, preservedEdition, studyEdition, studyImageURL, studyVersions } from './figures-of-speech.mjs';
 import { projectHeader, projectHeaderAssets } from './project-header.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
@@ -18,8 +18,23 @@ const grid = indexStudies.map((study, index) => `<a class="specimen" href="${exp
     </a>`).join('\n');
 
 const records = studies.flatMap(study => study.history.map(item => ({item, study}))).sort((a,b) => a.item[0].localeCompare(b.item[0]) || a.study.id.localeCompare(b.study.id));
-const chronology = records.map(({item,study}) => `<li><time datetime="${item[0]}">${date(item[0])}</time><a href="${experimentURL(study)}" data-study="${study.id}"><span class="record-number">FIG. ${study.number}</span><strong>${escape(study.title)}</strong><span>${escape(item[2])}</span></a></li>`).join('\n');
-const panels = studies.map(study => `<article data-panel="${study.id}" hidden><p class="study-type">${escape(study.kind)} / ${escape(study.location)}</p><p class="study-description">${escape(study.description)}</p><h3>${escape(study.perspectiveHeading || 'Design perspective')}</h3><p>${emphasis(study.perspective)}</p><h3>Recorded development</h3><ol class="revision-list">${study.history.map(item => revision(item,study)).join('')}</ol><p class="record-note">Interactive edition preserved ${date(studyEdition(study).slice(0,10))}. Earlier development records are linked above.</p></article>`).join('\n');
+const chronology = records.map(({item,study}) => {
+  // Link each change to the first preserved edition that includes it.
+  const version = studyVersions(study).reverse().find(v => studyEdition(v).slice(0,10) >= item[0]) || study;
+  return `<li><time datetime="${item[0]}">${date(item[0])}</time><a href="${experimentURL(version)}" data-study="${study.id}"><span class="record-number">FIG. ${study.number}</span><strong>${escape(study.title)}</strong><span>${escape(item[2])}</span></a></li>`;
+}).join('\n');
+const editionPickers = studies.filter(study => study.earlierEditions).map(study =>
+  `<section class="edition-picker" data-editions="${study.id}" aria-label="Film editions" hidden>
+    <h3>Film editions</h3>
+    <div>${studyVersions(study).map(version => `<button type="button" data-edition="${version.edition}" aria-controls="frame-slot" aria-pressed="false">
+      <span class="edition-still"><img src="${studyImageURL(version)}" alt="" width="1280" height="675" loading="lazy"></span>
+      <span class="edition-caption"><span>${escape(version.editionLabel)}</span><time datetime="${version.edition.slice(0,10)}">${date(version.edition.slice(0,10))}</time></span>
+    </button>`).join('')}</div>
+  </section>`).join('');
+const editionNote = study => study.earlierEditions
+  ? `Interactive editions preserved on ${studyVersions(study).reverse().map(v => date(v.edition.slice(0,10))).join(' and ')}.`
+  : `Interactive edition preserved ${date(studyEdition(study).slice(0,10))}. Earlier development records are linked above.`;
+const panels = studies.map(study => `<article data-panel="${study.id}" hidden><p class="study-type">${escape(study.kind)} / ${escape(study.location)}</p><p class="study-description">${escape(study.description)}</p><h3>${escape(study.perspectiveHeading || 'Design perspective')}</h3><p>${emphasis(study.perspective)}</p><h3>Recorded development</h3><ol class="revision-list">${study.history.map(item => revision(item,study)).join('')}</ol><p class="record-note">${editionNote(study)}</p></article>`).join('\n');
 
 const html = `<!doctype html>
 <html lang="en">
@@ -31,8 +46,8 @@ const html = `<!doctype html>
   ${siteFavicon('../../')}
   <title>Figures of Speech — Smart Chen</title>
   ${projectHeaderAssets('../../')}
-  <link rel="stylesheet" href="figures.css?v=20261204-flythrough">
-  <script type="module" src="figures.mjs?v=20261206-dome-hover"></script>
+  <link rel="stylesheet" href="figures.css?v=20261231-film">
+  <script type="module" src="figures.mjs?v=20261231-film"></script>
 </head>
 <body>
   <a class="skip-link" href="#index">Skip to the index</a>
@@ -53,7 +68,7 @@ const html = `<!doctype html>
   </main>
   <dialog class="study-dialog" aria-labelledby="study-title">
     <div class="dialog-header"><p id="study-number"></p><h2 id="study-title"></h2><button type="button" id="close-study" autofocus>Close</button></div>
-    <div class="study-layout"><div class="study-work"><div class="preview-stage" aria-busy="false"><img id="study-poster" alt="" width="1280" height="720"><div id="frame-slot"></div><p id="preview-status" role="status" aria-live="polite"></p></div><div class="preview-controls"><a id="new-page-link" href="editions/${preservedEdition}/personal-card/" target="_blank" rel="noopener noreferrer">Open in New Page</a></div><p id="preview-instruction"></p></div><div class="study-notes">${panels}</div></div>
+    <div class="study-layout"><div class="study-work"><div class="preview-stage" tabindex="-1" role="group" aria-labelledby="study-title" aria-busy="false"><img id="study-poster" alt="" width="1280" height="720"><div id="frame-slot"></div><p id="preview-status" role="status" aria-live="polite"></p></div><div class="preview-controls"><span id="edition-current" aria-live="polite" hidden></span><a id="new-page-link" href="editions/${preservedEdition}/personal-card/" target="_blank" rel="noopener noreferrer">Open in New Page</a></div><p id="preview-instruction"></p>${editionPickers}</div><div class="study-notes">${panels}</div></div>
   </dialog>
 </body>
 </html>

@@ -14,4 +14,18 @@
 .preview-stage[data-world=flight]{aspect-ratio:auto;padding-bottom:calc(56.25% + 52px)}
 .preview-stage[data-world=flight]>img{position:absolute;inset:0;width:100%;height:auto;aspect-ratio:16/9}
 @media(max-width:600px){.specimen{width:100%}}
+#edition-current{margin-right:auto;font-size:12px;font-variant-numeric:tabular-nums}
+.edition-picker{margin-top:26px;border-top:1px solid var(--rule);padding-top:16px}
+.edition-picker h3{font-size:12px;font-weight:500;margin:0 0 14px}
+.edition-picker>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--dialog-gutter)}
+.edition-picker button{display:block;background:none;border:0;padding:0;text-align:left}
+.edition-picker button:hover{color:var(--blue)}
+/* Both plates are 1280 × 675 captures. Show the scene without the lab controls. */
+.edition-still{display:block;position:relative;overflow:hidden;aspect-ratio:1232/587;background:var(--ink)}
+.edition-still img{position:absolute;width:103.8961%;height:auto;left:-1.9481%;top:-4.0886%}
+.edition-caption{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:baseline;border-top:1px solid var(--rule);margin-top:10px;padding-top:9px;font-size:13px}
+.edition-caption time{font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted)}
+.edition-picker [aria-pressed=true] .edition-caption{border-color:currentColor;box-shadow:inset 0 2px currentColor}
+.edition-picker [aria-pressed=true] .edition-caption>span::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin:0 7px 1px 0}
+@media(max-width:600px){.edition-caption{flex-direction:column;font-size:12px}.preview-controls:has(#edition-current:not([hidden])){gap:0 10px;padding:4px 0}}
 @media(forced-colors:active){:root{--paper:Canvas;--ink:CanvasText;--rule:CanvasText;--muted:CanvasText;--blue:LinkText;--hover:Canvas;scrollbar-color:auto}*{scrollbar-color:auto}.specimen-image img,.preview-stage>img{mix-blend-mode:normal}.study-dialog::backdrop{background:Canvas}.specimen:hover{outline:1px solid Highlight;outline-offset:-2px}}

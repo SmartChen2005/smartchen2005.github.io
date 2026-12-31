@@ -10,8 +10,9 @@ const cursorText=cursorAxis||process.argv.includes('--cursor-text');
 const cursorOnly=cursorText||process.argv.includes('--cursor');
 const gallerySmall=process.argv.includes('--gallery-small');
 const galleryOnly=gallerySmall||process.argv.includes('--gallery');
-const edition=cursorAxis?'2026-10-28-cursor-axis':cursorText?'2026-10-28-cursor-text':cursorOnly?'2026-10-28-cursor':gallerySmall?'2026-10-27-gallery-small':galleryOnly?'2026-10-27-gallery':cameraOnly?'2026-10-27-sx70':'2026-10-27';
-const sourceCommit=cursorAxis?'8c39410682ef59d598b8081f96efac20af10cc5d':cursorText?'24b4a5846e7016fbe8cc6ff4320b615612498a4b':cursorOnly?'bb2bac9272ba2244a3e74a1edbd6c0907f2de184':gallerySmall?'b63438bbc2230cf68135f58109e9a2ce840b1ace':galleryOnly?'2d4eba468c170080f4c85943b3e862853c95f9ff':cameraOnly?'1de028bb51c96eebaf8e44bf7cb12f8f1e8d394e':'e6bb1c9aa2798b7ddacddb74840fc948d857c61a';
+const night=process.argv.includes('--cars-night');
+const edition=night?'2026-12-31-car-enthusiast':cursorAxis?'2026-10-28-cursor-axis':cursorText?'2026-10-28-cursor-text':cursorOnly?'2026-10-28-cursor':gallerySmall?'2026-10-27-gallery-small':galleryOnly?'2026-10-27-gallery':cameraOnly?'2026-10-27-sx70':'2026-10-27';
+const sourceCommit=night?'d49c0d147d8638e92dd455ae82b162e5fc542ccf':cursorAxis?'8c39410682ef59d598b8081f96efac20af10cc5d':cursorText?'24b4a5846e7016fbe8cc6ff4320b615612498a4b':cursorOnly?'bb2bac9272ba2244a3e74a1edbd6c0907f2de184':gallerySmall?'b63438bbc2230cf68135f58109e9a2ce840b1ace':galleryOnly?'2d4eba468c170080f4c85943b3e862853c95f9ff':cameraOnly?'1de028bb51c96eebaf8e44bf7cb12f8f1e8d394e':'e6bb1c9aa2798b7ddacddb74840fc948d857c61a';
 const output=`dist/projects/figures-of-speech/editions/${edition}`;
 const digest=buffer=>crypto.createHash('sha256').update(buffer).digest('hex');
 const refreshDraft=process.argv.includes('--refresh-draft');
@@ -43,6 +44,34 @@ function copy(name){
     for(const match of text.matchAll(/url\(['"]?([^)'"?]+\.(?:ttf|otf|woff2?|webp|jpg|png))/g))refs.add(new URL(match[1],`https://edition.local/${name}`).pathname.slice(1));
     content=text;write(`runtime/${name}`,content,{path:`dist/${name}`,sha256:digest(bytes)});for(const ref of refs)copy(ref);
   }else write(`runtime/${name}`,content,{path:`dist/${name}`,sha256:digest(bytes)});
+}
+if(night){
+  copy('home-motorsport.mjs');
+  copy('vendor/three/LICENSE');
+  // Preserve the original exhibit framing and controls, without the other five studies.
+  const base='projects/figures-of-speech/editions/2026-10-27/';
+  const html=tracked(base+'car-enthusiast/index.html').toString('utf8');
+  const lab=tracked(base+'lab.mjs').toString('utf8');
+  const shared=lab.slice(0,lab.indexOf('async function card()'));
+  const cars=lab.slice(lab.indexOf('async function cars()'),lab.indexOf('async function construction()'));
+  if(!shared.includes('function ready()')||!cars.includes('createMotorsport'))throw new Error('Missing car study adapter');
+  write('car-enthusiast/index.html',html.replace('Preserved 2026-10-27','Night lighting · 2026-12-31'));
+  write('lab.css',tracked(base+'lab.css').toString('utf8').replace(/^@font-face[^\n]*\n/,''));
+  write('lab.mjs',shared+cars+`try {
+  await cars();
+  if(document.body.dataset.motorFallback)throw new Error('WebGL unavailable');
+} catch(error) {
+  document.querySelector('#lab-error').hidden=false;
+  document.querySelector('#play-film').hidden=true;
+  console.error('Preserved study failed to load',error);
+  ready();
+}
+`);
+  const manifest={edition,sourceCommit,preserved:'2026-12-31',
+    description:'Night lighting and revised F56 and E85 models in the isolated October player.',
+    studies:[{slug:'car-enthusiast',kind:'cars',title:'Car Enthusiast'}],files};
+  fs.writeFileSync(`${output}/manifest.json`,JSON.stringify(manifest,null,2)+'\n');
+  console.log(`Preserved ${edition} with ${files.length} files.`);process.exit(0);
 }
 if(cursorOnly){
   for(const name of ['site-cursor.css','site-cursor-intents.mjs','projects/polaroid-of-yesterday/photography/assets/the-camera-remembers.webp'])copy(name);
