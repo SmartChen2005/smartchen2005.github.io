@@ -109,7 +109,7 @@ h1,h2,h3,h4 { margin: 0; font-family: var(--display); }
 .fighter-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 16px; margin-top: 32px; align-items: center; }
 .image-link { position: relative; display: block; text-decoration: none; }
 .fighter-grid .image-link { background: var(--white); }
-.fighter-grid img { width: 100%; }
+.fighter-grid img { width: 100%; aspect-ratio: 1; object-fit: contain; }
 .image-hint { position: absolute; right: 8px; bottom: 8px; padding: 2px 7px; background: var(--paper); color: var(--ink); font-size: 12px; line-height: 1.6; opacity: 0; transition: opacity 150ms ease; }
 .image-link:hover .image-hint,.image-link:focus-visible .image-hint { opacity: 1; }
 .image-link:hover img { outline: 1px solid var(--ink); outline-offset: 5px; }

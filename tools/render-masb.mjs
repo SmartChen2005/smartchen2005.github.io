@@ -59,7 +59,7 @@ const html=`<!doctype html>
   <!-- Opt in before Chrome reveals this document through the directory transition. -->
   <style>@media (prefers-reduced-motion: no-preference) and (forced-colors: none) { @view-transition { navigation: auto; } }</style>
   <link rel="stylesheet" href="cover.css?v=syntax-1">
-  <link rel="stylesheet" href="battlefront.css?v=syntax-1">
+  <link rel="stylesheet" href="battlefront.css?v=syntax-2">
   <link rel="stylesheet" href="battle-process.css?v=syntax-1">
   ${projectHeaderAssets('../../')}
   <script type="module" src="battlefront.mjs?v=syntax-1"></script>
