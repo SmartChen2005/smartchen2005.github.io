@@ -7,7 +7,7 @@
   <meta name="description" content="Explore the ruins of a lost home in the Gran Turismo interactive world atlas.">
   <title>Gran Turismo | World Atlas</title>
   <link rel="icon" href="../../favicon.ico">
-  <link rel="stylesheet" href="atlas.css?v=timeline-spotlight">
+  <link rel="stylesheet" href="atlas.css?v=timeline-continue">
   <link rel="stylesheet" href="../../project-header.css?v=20261027-aligned">
   <link rel="stylesheet" href="../../gallery-entry.css?rev=20261206-fixed-sky">
   <script type="module" src="../../gallery-entry.mjs?rev=20261206-gallery-alignment"></script>
@@ -19,7 +19,7 @@
   <script src="field-notes.js" defer></script>
   <script src="render.js" defer></script>
   <script src="throw-avatar.js" defer></script>
-  <script src="atlas.js?v=timeline-spotlight" defer></script>
+  <script src="atlas.js?v=timeline-continue" defer></script>
 </head>
 <body>
   <header class="project-header project-header--dark project-header--overlay" data-project-header>
@@ -71,6 +71,7 @@
           <input id="map-history" type="range" min="0" step="1" aria-describedby="history-summary" list="history-stops">
           <datalist id="history-stops"></datalist>
           <p id="history-summary" aria-live="polite"><strong id="history-title"></strong> <span id="history-note"></span></p>
+          <button type="button" id="timeline-continue" hidden>Click anywhere to continue</button>
         </div>
       </header>
 

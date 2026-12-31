@@ -288,9 +288,8 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
 .atlas-heading .beacon { background: #bb2234; }
 .atlas-heading h1 { margin: 0; font: 760 clamp(2.35rem, 6.2vw, 6.2rem)/.94 var(--display); letter-spacing: -.063em; text-transform: uppercase; }
 .atlas-heading:has(.atlas-timeline[hidden]) { grid-template-columns: 1fr; }
-.atlas-heading > .atlas-timeline { border-left: 3px solid var(--space); align-content: center; background: var(--signal); padding-block: 6px; }
+.atlas-heading > .atlas-timeline { position: relative; border-left: 3px solid var(--space); align-content: center; background: var(--signal); padding-block: 6px; }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .atlas-timeline { position: relative; }
   /* A single shadow follows the panel as the heading stacks on narrow screens. */
   .atlas-timeline::after {
     content: '';
@@ -306,7 +305,31 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
     opacity: 0;
     transition: opacity 320ms cubic-bezier(.22, 1, .36, 1);
   }
-  .atlas-timeline[data-rewinding]::after { opacity: 1; transition-duration: 180ms; }
+  .atlas-timeline[data-spotlight]::after { opacity: 1; transition-duration: 180ms; }
+  #timeline-continue { animation: timeline-prompt 220ms cubic-bezier(.22, 1, .36, 1); }
+  @keyframes timeline-prompt { from { opacity: 0; } }
+}
+#timeline-continue {
+  position: absolute;
+  z-index: 10;
+  inset: calc(100% + 14px) 0 auto;
+  margin-inline: auto;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  background: var(--space);
+  color: var(--ink);
+  font: 600 .875rem/1.35 var(--mono);
+}
+/* Keep the label by the slider, but let the first click anywhere dismiss it. */
+#timeline-continue::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+}
+@media (max-height: 740px), (max-width: 700px) {
+  #timeline-continue { top: calc(100% + 8px); padding-block: 4px; outline-offset: 1px; }
 }
 .timeline-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font: 700 .72rem/1.2 var(--mono); }
 .timeline-head label { text-transform: uppercase; letter-spacing: .08em; }

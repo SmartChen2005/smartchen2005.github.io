@@ -26,6 +26,7 @@
     return { element, start, stop: Number(stop), button };
   });
   const timelinePanel = $('atlas-timeline'), timeline = $('map-history'), history = window.GRAND_TURISMO_HISTORY;
+  const timelineContinue = $('timeline-continue');
   const surveyConsole = $('survey-console');
   const origin = {
     slide: $('origin-slide'), title: $('origin-title').textContent,
@@ -560,7 +561,7 @@
     const start = viewportHeight * .92;
     const finish = clamp(bounds.top - section.getBoundingClientRect().top + 8, viewportHeight * .26, viewportHeight * .64);
     const docking = clamp((start - bounds.top) / (start - finish), 0, 1);
-    if (timelineIntroTimer && !timelineIsVisible()) stopTimelineIntro();
+    if (timelineIntroActive() && !timelineIsVisible()) stopTimelineIntro();
     if (milestoneIndex !== currentIndex && section.getBoundingClientRect().top >= viewportHeight) {
       showMilestone(currentIndex);
       return true;
@@ -839,11 +840,16 @@
     return bounds.height > 0 && bounds.top >= 0 && bounds.bottom <= window.innerHeight;
   }
 
+  function timelineIntroActive() {
+    return timelineIntroTimer !== 0 || !timelineContinue.hidden;
+  }
+
   function stopTimelineIntro() {
     timelineIntroPlayed = true;
     clearTimeout(timelineIntroTimer);
     timelineIntroTimer = 0;
-    timelinePanel.removeAttribute('data-rewinding');
+    timelineContinue.hidden = true;
+    timelinePanel.removeAttribute('data-spotlight');
   }
 
   function startTimelineIntro() {
@@ -854,10 +860,13 @@
     function tick() {
       timelineIntroTimer = 0;
       if (motion.matches || document.hidden || !timelineIsVisible()) return stopTimelineIntro();
-      timelinePanel.toggleAttribute('data-rewinding', true);
+      timelinePanel.toggleAttribute('data-spotlight', true);
       showMilestone(milestoneIndex - 1);
       if (milestoneIndex > 0) timelineIntroTimer = setTimeout(tick, timelineTickMs);
-      else stopTimelineIntro();
+      else {
+        timelineContinue.hidden = false;
+        timelineContinue.focus({ preventScroll: true });
+      }
     }
 
     timelineIntroTimer = setTimeout(tick, timelineTickMs);
@@ -1019,15 +1028,18 @@
   });
   picker.addEventListener('change', () => select(picker.value));
   section.addEventListener('pointerdown', event => {
-    if (event.target.closest('button, input, select, #plot')) stopTimelineIntro();
+    if (event.target !== timelineContinue && event.target.closest('button, input, select, #plot')) stopTimelineIntro();
   });
-  section.addEventListener('keydown', stopTimelineIntro);
+  section.addEventListener('keydown', event => {
+    if (event.target !== timelineContinue || event.key === 'Escape' || event.key === 'Tab') stopTimelineIntro();
+  });
+  timelineContinue.addEventListener('click', stopTimelineIntro);
   timeline.addEventListener('focus', stopTimelineIntro);
   for (const button of resourceToggles) {
     button.addEventListener('click', () => button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') === 'false')));
   }
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && timelineIntroTimer) stopTimelineIntro();
+    if (document.hidden && timelineIntroActive()) stopTimelineIntro();
   });
   timeline.addEventListener('input', () => {
     stopTimelineIntro();
@@ -1110,7 +1122,7 @@
     });
   }
   motion.addEventListener('change', () => {
-    if (motion.matches && timelineIntroTimer) stopTimelineIntro();
+    if (motion.matches && timelineIntroActive()) stopTimelineIntro();
     if (motion.matches) resourcePreviews.forEach(preview => preview.pause());
     update({ fly: true });
   });
