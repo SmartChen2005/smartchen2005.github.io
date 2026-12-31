@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-31 — Multiverse All-Star Battlefront
+
+- The selected Swiss layout combines an editor palette with a prompt that highlights the knight, wings and shield. The cover, directory card and animated fighters use original pixel drawings in `tools/masb-fighters.mjs` and the preserved description in `tools/masb-source/experience.json`.
+- Run `node tools/render-masb.mjs` to regenerate the page, example data and both cover SVGs. Then run `node tools/render-projects.mjs`. The project and directory share `cover.css`. Keep the early transition rule consistent with the shared Gallery stylesheet so Chrome can reveal the destination when arriving from Projects.
+- Validate with `node tools/test-masb.mjs`, `node tools/validate-site.mjs` and `tools/test-masb-browser.cjs` against a local server. Check keyboard and touch selection, the letter-to-pixel divider, responsive card artwork and the existing scroll sequence.
+
 ### 2026-12-25 — Add Studies in Line to Visual
 
 - The artist supplied six JPEGs in exhibition order and identified 02 and 03 as blind contour drawings. Keep the originals in `dist/gallery/assets/works/studies-in-line/`. The cover, captions and image descriptions live in `tools/gallery-studies.mjs`.

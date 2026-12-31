@@ -17,6 +17,23 @@ if (output) fs.mkdirSync(output, { recursive: true });
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(origin + route);
     await page.evaluate(() => document.fonts.ready);
+    const proof = page.locator('#guardian-proof');
+    const reveal = proof.locator('input');
+    for (const part of ['knight','wings','shield']) {
+      const keyword = page.locator('button[data-part="' + part + '"]');
+      await keyword.hover();
+      assert.equal(await proof.getAttribute('data-part'), part);
+      await keyword.click();
+      await page.mouse.move(0,0);
+      assert.equal(await keyword.getAttribute('aria-pressed'), 'true');
+      assert.equal(await proof.getAttribute('data-part'), part);
+      await keyword.press('Escape');
+      assert.equal(await proof.getAttribute('data-part'), '');
+    }
+    for (const [key,value] of [['Home', '0%'], ['End','100%']]) {
+      await reveal.press(key);
+      assert.equal(await proof.evaluate(el=>getComputedStyle(el).getPropertyValue('--reveal')),value);
+    }
     assert.equal(await page.locator('[data-process-button]:disabled').count(), 0);
     for (let i = 0; i < 4; i++) {
       await page.locator(`[data-process-button="${i}"]`).click();
@@ -116,7 +133,11 @@ if (output) fs.mkdirSync(output, { recursive: true });
     await page.keyboard.press('Escape');
     assert.equal(await image.evaluate(e => e === document.activeElement), true);
     await page.goto(origin + '/projects/');
-    await page.locator('a[href="multiverse-all-star-battlefront/"]').click();
+    const card = page.locator('a[href="multiverse-all-star-battlefront/"]');
+    await card.scrollIntoViewIfNeeded();
+    await card.locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+    assert(await card.evaluate(el=>el.querySelector('.fighter-proof').clientWidth > el.clientWidth * .3), 'Readable card artwork');
+    await card.click();
     assert.equal(new URL(page.url()).pathname, route);
     const fallbackContext = await browser.newContext({ javaScriptEnabled: false });
     const fallback = await fallbackContext.newPage();
@@ -126,6 +147,6 @@ if (output) fs.mkdirSync(output, { recursive: true });
     assert.equal(await fallback.locator('[data-preview]').count(), 19);
     await fallbackContext.close();
     assert.deepEqual(errors, []);
-    console.log('Passed: 4 manual/keyboard stages; real wheel progression and reverse at desktop/phone widths; 6 distinct battle exchanges, manual/keyboard beat selection and example HP; sticky canvas; manual override; 6 viewport shapes and all scene bounds; reduced motion; forced colors; original PDF HTTP response; original image viewer/focus restoration; Projects navigation; no-JS content; no page exceptions.');
+    console.log('Passed: cover keywords, range, directory artwork; 4 manual/keyboard stages; real wheel progression and reverse at desktop/phone widths; 6 distinct battle exchanges, manual/keyboard beat selection and example HP; sticky canvas; manual override; 6 viewport shapes and all scene bounds; reduced motion; forced colors; original PDF HTTP response; original image viewer/focus restoration; Projects navigation; no-JS content; no page exceptions.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });

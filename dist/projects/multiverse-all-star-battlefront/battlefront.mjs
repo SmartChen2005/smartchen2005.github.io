@@ -1,4 +1,4 @@
-import './battle-process.mjs?v=process-4';
+import './battle-process.mjs?v=syntax-1';
 
 const viewer = document.querySelector('.image-viewer');
 const preview = viewer.querySelector('.viewer-image');
@@ -43,3 +43,39 @@ if('IntersectionObserver' in window){
   },{rootMargin:'-5% 0px -55% 0px'});
   sections.forEach(section=>observer.observe(section));
 }
+
+// A term can be previewed with the pointer or pinned by click, tap or keyboard.
+const proof = document.querySelector('#guardian-proof');
+const reveal = proof.querySelector('input');
+const keywords = [...document.querySelectorAll('.fighter-prompt button')];
+let pinned = '';
+function highlight(part) {
+  proof.dataset.part = part;
+  for (const button of keywords) {
+    button.setAttribute('aria-pressed', String(button.dataset.part === pinned));
+  }
+}
+for (const button of keywords) {
+  const part = button.dataset.part;
+  button.disabled = false;
+  button.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') highlight(part);
+  });
+  button.addEventListener('pointerleave', () => highlight(pinned));
+  button.addEventListener('click', () => {
+    pinned = pinned === part ? '' : part;
+    highlight(pinned);
+  });
+}
+reveal.disabled = false;
+reveal.addEventListener('input', () => {
+  pinned = '';
+  highlight('');
+  proof.style.setProperty('--reveal', reveal.value + '%');
+});
+document.querySelector('.cover').addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    pinned = '';
+    highlight('');
+  }
+});

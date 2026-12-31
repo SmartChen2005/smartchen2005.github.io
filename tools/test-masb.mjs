@@ -7,10 +7,20 @@ import { execFileSync } from 'node:child_process';
 const root='dist/projects/multiverse-all-star-battlefront';
 const source=JSON.parse(fs.readFileSync('tools/masb-source/content.json','utf8'));
 const html=fs.readFileSync(`${root}/index.html`,'utf8');
+const coverFiles = ['guardian.svg','description.svg'].map(name=>root+'/assets/'+name);
+const covers = coverFiles.map(file=>fs.readFileSync(file,'utf8'));
 const processData=fs.readFileSync(`${root}/process-data.mjs`,'utf8');
 execFileSync(process.execPath,['tools/render-masb.mjs']);
 assert.equal(fs.readFileSync(`${root}/index.html`,'utf8'),html,'Published page must match the renderer');
 assert.equal(fs.readFileSync(`${root}/process-data.mjs`,'utf8'),processData,'Published example must match the maintained source');
+assert.deepEqual(coverFiles.map(file=>fs.readFileSync(file,'utf8')),covers,'Cover assets must match the sprite and prompt');
+const directory=fs.readFileSync('dist/projects/index.html','utf8');
+for (const file of coverFiles) {
+  assert(html.includes('src="'+path.relative(root,file).replaceAll('\\','/')+'"'));
+  assert(directory.includes('src="'+file.slice('dist/projects/'.length)+'"'));
+}
+assert.equal((html.match(/<button type="button" data-part=/g)||[]).length,3);
+assert(html.includes('class="pixel-scarf"') && html.includes('class="pixel-shield"'));
 const guide=JSON.parse(fs.readFileSync('tools/masb-source/user-document.json','utf8'));
 const pdf=fs.readFileSync(`${root}/files/${guide.file}`);
 assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
@@ -22,7 +32,7 @@ const destinationOrder=[...pageNav.matchAll(/href="#([^"]+)"/g)].map(([,id])=>ht
 assert(destinationOrder.every((position,i)=>position>=0&&(i===0||position>destinationOrder[i-1])),'Page directory must follow the actual section order');
 const processSection=html.slice(html.indexOf('id="experience"'),html.indexOf('id="archive"'));
 assert(!/<(?:img|image)\b/i.test(processSection),'The animated sequence uses no game images');
-assert.equal((processSection.match(/data-line-fighter=/g)||[]).length,4,'Generate, both combatants and result use line-drawn characters');
+assert.equal((processSection.match(/data-line-fighter=/g)||[]).length,4,'Generate, both combatants and result use layered pixel characters');
 assert(html.indexOf('id="experience"')<html.indexOf('id="overview"'),'The process leads the preserved project introduction');
 const decode=text=>text.replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"');
 const text=decode(html.replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ');

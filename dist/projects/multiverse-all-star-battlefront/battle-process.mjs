@@ -1,4 +1,4 @@
-import content from './process-data.mjs?v=process-4';
+import content from './process-data.mjs?v=syntax-1';
 
 const root = document.querySelector('[data-battle-process]');
 if (root) {
@@ -88,6 +88,7 @@ if (root) {
       bar.parentElement.setAttribute('aria-valuenow', String(Math.round(health)));
     };
     hp('playerHP', playerHealth); hp('opponentHP', opponentHealth);
+    root.style.setProperty('--fall', (quiet ? 0 : ease(range(local,.54,1))).toFixed(4));
     root.style.setProperty('--motion', motion.toFixed(4));
     root.style.setProperty('--impact', impact.toFixed(4));
     root.style.setProperty('--beat-progress', local.toFixed(4));

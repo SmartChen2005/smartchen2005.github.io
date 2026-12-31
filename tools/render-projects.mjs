@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { projectHeader, projectHeaderAssets } from './project-header.mjs';
 import { siteFavicon } from './site-favicon.mjs';
 import { imageRendition, renditionAttributes } from './gallery-media.mjs';
-import { lineFighter } from './masb-fighters.mjs';
+import { coverArt, coverPrompt } from './masb-fighters.mjs';
 const output = new URL('../dist/projects/index.html', import.meta.url);
 const header = projectHeader({base:'../', current:true});
 const current = fs.readFileSync(output, 'utf8').replace(/\r\n/g, '\n').match(/<header class="project-header\b[\s\S]*?<\/header>/)?.[0];
@@ -39,7 +39,7 @@ const projects = [
   aiGameDesign,
   {href:'driveframe/',title:'DRIVEFRAME',description:'Track &amp; mountain drive tracker.',tone:'dark',layout:'driveframe',previewImage:'driveframe/media/dashboard.webp',previewWidth:1280,previewHeight:600},
   {href:'world-sensing-music-station/',title:'World Sensing Music Station',layout:'music'},
-  {href:'multiverse-all-star-battlefront/',title:'Multiverse All-Star Battlefront',tone:'light',layout:'battlefront'}
+  {href:'multiverse-all-star-battlefront/',title:'Multiverse All-Star Battlefront',layout:'battlefront'}
 ];
 function preview(project) {
   const image = project.image || `<img src="${project.previewImage}" ${coverSources(project.previewImage, project.previewWidth, [480, 768], cardSizes)} width="${project.previewWidth}" height="${project.previewHeight}" alt="" loading="lazy" decoding="async" draggable="false">`;
@@ -63,8 +63,13 @@ function vrCard(project) {
   </picture></div><h2 id="vr-card-title">${project.title}</h2></a></li>`;
 }
 function battlefrontCard(project) {
-  const panels = [matchup.player, matchup.opponent].map(({ drawing, name }) => `<div class="battlefront-panel battlefront-panel--${drawing}">${lineFighter(drawing, name)}</div>`).join('');
-  return `<li class="project-card project-tone--light project-card--battlefront"><a class="directory-link" href="${project.href}" aria-labelledby="battlefront-card-title" draggable="false"><div class="battlefront-matchup" aria-hidden="true">${panels}</div><div class="battlefront-caption"><h2 id="battlefront-card-title">${project.title}</h2></div></a></li>`;
+  return `<li class="project-card project-card--battlefront"><a class="directory-link" href="${project.href}" aria-labelledby="battlefront-card-title" draggable="false">
+    <div class="battlefront-matchup">
+      <h2 id="battlefront-card-title">${project.title.replace(' All-Star','<br>All-Star')}</h2>
+      ${coverArt(project.href)}
+      ${coverPrompt(matchup.prompt)}
+    </div>
+  </a></li>`;
 }
 function musicCard(project) {
   const photo = `${project.href}assets/prototype-in-hand`;
@@ -111,7 +116,8 @@ fs.writeFileSync(output, `<!doctype html>
 <meta name="theme-color" content="#061b62"><meta name="description" content="Games, tools, and experiments in interaction by Smart Chen.">
 <title>Projects — Smart Chen</title>${siteFavicon('../')}
 <link rel="preload" href="../assets/fonts/gotham/gotham-book.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../assets/fonts/gotham/gotham.css"><link rel="stylesheet" href="projects.css?rev=20261206-reverse-sky">
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../assets/fonts/gotham/gotham.css"><link rel="stylesheet" href="projects.css?rev=20261231-syntax">
+<link rel="stylesheet" href="multiverse-all-star-battlefront/cover.css?v=syntax-1">
 ${projectHeaderAssets('../')}
 <link rel="stylesheet" href="polaroid-entry.css?rev=20261125-return">
 <script type="module" blocking="render" src="polaroid-entry.mjs?rev=20261125-return"></script>

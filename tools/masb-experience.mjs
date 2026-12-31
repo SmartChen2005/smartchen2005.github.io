@@ -17,7 +17,7 @@ export function renderExperience(content) {
             <div class="prompt-traits"><span>Appearance</span><span>Personality</span><span>Abilities</span></div>
           </div>
           <div class="process-scene generate-scene" data-process-scene="1" aria-hidden="true" inert>
-            <div class="portrait-sheet">${fighter(example.player)}<span class="portrait-name">${e(example.player.name)}</span><span class="portrait-scan" aria-hidden="true"></span></div>
+            <div class="portrait-sheet"><div class="assembly"><span aria-hidden="true"></span>${fighter(example.player)}</div><span class="portrait-name">${e(example.player.name)}</span></div>
             <div class="stat-sheet"><p class="label">Character generated</p><h3>${e(example.player.name)}</h3><div class="example-stats">${example.stats.map(([name,value])=>`<div><span>${name}</span><strong data-stat-value="${value}">${value}</strong><span class="stat-rule" aria-hidden="true"><i style="--stat-size:${Math.min(value/120,1)}"></i></span></div>`).join('')}</div><p class="skill-label">Skillset</p><p class="example-skill">${e(example.skill)}</p><p class="sample-label">Example attributes</p></div>
           </div>
           <div class="process-scene battle-scene" data-process-scene="2" aria-hidden="true" inert>
@@ -36,7 +36,7 @@ export function renderExperience(content) {
           </div>
           <div class="process-scene result-scene" data-process-scene="3" aria-hidden="true" inert>
             <div class="result-heading"><span class="label">The encounter ends</span><span class="label">Win / Loss / Draw</span></div>
-            <div class="result-composition"><svg class="result-rays" viewBox="0 0 600 400" aria-hidden="true"><path d="M0 0L210 140M100 0L240 120M300 0V100M500 0L360 120M600 0L390 140M0 400L210 260M100 400L240 280M300 400V300M500 400L360 280M600 400L390 260"/></svg>${fighter(example.player)}<div class="result-type"><p class="result-word">${e(example.outcome)}</p><p class="result-winner">${e(example.player.name)}</p><p class="result-summary">${e(example.summary)}</p></div></div>
+            <div class="result-composition">${fighter(example.player)}<div class="result-type"><p class="result-word">${e(example.outcome)}</p><p class="result-winner">${e(example.player.name)}</p><p class="result-summary">${e(example.summary)}</p></div></div>
             <p class="result-end">Another description. Another possible battle.</p>
           </div>
         </div>
@@ -44,6 +44,6 @@ export function renderExperience(content) {
       </div>
       <div class="process-stops" role="group" aria-label="Explore the game process">${steps.map((step,i)=>`<div class="process-stop" data-process-stop><button type="button" disabled data-process-button="${i}" aria-pressed="${i===0}" aria-controls="process-current"><span>${String(i+1).padStart(2,'0')}</span><strong>${e(step.title)}</strong></button><p>${e(step.description)}</p>${i===2?`<div class="battle-beats" role="group" aria-label="Battle exchanges">${example.turns.map((turn,j)=>`<div class="battle-beat" data-battle-beat><button type="button" disabled data-beat-button="${j}" aria-pressed="false" aria-controls="process-current"><span>${String(j+1).padStart(2,'0')}</span><strong>${e(turn.title)}</strong></button><p>${e(turn.description)}</p></div>`).join('')}</div>`:''}</div>`).join('')}</div>
     </div>
-    <p class="process-footnote" id="experience-caption">Line-drawn illustration of the game flow. Stats, actions, and outcome are a scripted example.</p>
+    <p class="process-footnote" id="experience-caption">Pixel-art illustration of the game flow. Stats, actions, and outcome are a scripted example.</p>
   </section>`;
 }

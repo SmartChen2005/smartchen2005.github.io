@@ -376,73 +376,52 @@ html:has(.projects-directory)::-webkit-scrollbar-track { background: var(--proje
   }
 }
 .projects-main .project-card--battlefront {
-  --battlefront-paper: #f1f0ea;
-  --battlefront-ink: #181916;
-  --battlefront-vermilion: #f13d24;
-  --projects-surface: var(--battlefront-paper);
+  --projects-ink: #f1f1f1;
+  --projects-surface: #1e1e1e;
+  --projects-surface-hover: #232323;
+  --projects-surface-pressed: #171717;
+  --projects-line: #4c4c4c;
+  --projects-hover-line: #75baff;
 }
-.projects-main .project-card--battlefront .directory-link { gap: 0; padding: 0; }
+.projects-main .project-card--battlefront .directory-link {
+  justify-content: center;
+  padding: 0;
+  container-type: inline-size;
+}
 .battlefront-matchup {
   position: relative;
-  flex: 1;
-  min-height: clamp(12rem, 21vw, 16rem);
-  overflow: hidden;
-  border-radius: var(--projects-preview-radius) var(--projects-preview-radius) 0 0;
-  border-bottom: 2px solid var(--battlefront-ink);
-  background: var(--battlefront-ink);
+  padding: 5cqw;
+  min-height: 54cqw;
+  display: grid;
+  align-content: center;
+  gap: 7cqw;
 }
-.battlefront-panel {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background-color: var(--battlefront-paper);
-  background-image: radial-gradient(#18191627 .7px, transparent .9px);
-  background-size: 5px 5px;
-}
-.battlefront-panel--guardian { clip-path: polygon(0 0, 60% 0, 43% 100%, 0 100%); }
-.battlefront-panel--duelist {
-  clip-path: polygon(61% 0, 100% 0, 100% 100%, 44% 100%);
-  background-color: var(--battlefront-vermilion);
-}
-.battlefront-panel svg {
-  position: absolute;
-  top: 1%;
-  left: 0;
-  width: 49%;
-  height: 135%;
-  color: var(--battlefront-ink);
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 360ms cubic-bezier(.2,.7,.2,1);
-}
-.battlefront-panel--duelist svg { right: 0; left: auto; }
-.battlefront-panel .fighter-line { stroke-width: 1.5; }
-.battlefront-panel .fighter-contour { fill: var(--battlefront-paper); stroke-width: 3; }
-.battlefront-panel .fighter-shadow { fill: currentColor; stroke: none; }
-.battlefront-panel--guardian .fighter-accent .fighter-contour { fill: var(--battlefront-vermilion); }
-.battlefront-panel--duelist .fighter-accent .fighter-contour { fill: var(--battlefront-ink); }
-.battlefront-panel--duelist .fighter-accent .fighter-detail { stroke: var(--battlefront-paper); }
-.battlefront-panel .fighter-accent-line { stroke: var(--battlefront-vermilion); }
-.project-card--battlefront .directory-link:is(:hover, :focus-visible) .battlefront-panel--guardian svg { transform: translate(5px, 3px) scale(1.05); }
-.project-card--battlefront .directory-link:is(:hover, :focus-visible) .battlefront-panel--duelist svg { transform: translate(-5px, 3px) scale(1.05); }
-.battlefront-caption {
-  padding: 14px clamp(14px, 2.1vw, 22px);
-}
-.battlefront-caption h2 {
+.battlefront-matchup h2 {
   margin: 0;
-  font: 750 clamp(1.25rem, 2.5vw, 1.875rem)/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
-  letter-spacing: -.045em;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
+  font: 625 7.1cqw/.98 "Battlefront Archivo", Arial, sans-serif;
+  letter-spacing: -.056em;
+}
+.battlefront-matchup .fighter-proof {
+  position: absolute;
+  width: 35%;
+  right: 2%;
+  top: 8%;
+}
+.battlefront-matchup .fighter-prompt { font-size: max(11px,2.6cqw); max-width: 63%; }
+@media (max-width: 850px) and (min-width: 601px), (max-width: 420px) {
+  .battlefront-matchup { align-content: start; gap: 19cqw; }
+  .battlefront-matchup .fighter-prompt { max-width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .battlefront-matchup img { transition: clip-path .42s ease; }
+  .battlefront-matchup .fighter-proof::after { transition: right .42s ease; }
+  .project-card--battlefront .directory-link:is(:hover,:focus-visible) .fighter-proof { --reveal: 94%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .projects-main .directory-link { transition: none; transform: none !important; }
   .projects-main .photo-print { transform: translate(-50%, -50%) !important; }
   .projects-main .photo-emulsion, .projects-main .photo-sheen { opacity: 0 !important; }
-  .project-card--battlefront .battlefront-panel svg { transition: none; transform: none !important; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .projects-main .photo-sheen { display: none; }
@@ -464,7 +443,7 @@ html:has(.projects-directory)::-webkit-scrollbar-track { background: var(--proje
   .projects-main .project-theme--polaroid { --project-title-ink: LinkText; }
   .projects-main .photo-print { transform: translate(-50%, -50%) !important; border-color: CanvasText; box-shadow: none; }
   .projects-main .photo-emulsion, .projects-main .photo-sheen { display: none !important; }
-  .battlefront-matchup, .vr-card-stage { display: none; }
+  .battlefront-matchup .fighter-proof, .battlefront-matchup .fighter-prompt, .vr-card-stage { display: none; }
 }
 @media print {
   html:has(.projects-directory), .projects-directory { background: #fff; }
@@ -477,7 +456,7 @@ html:has(.projects-directory)::-webkit-scrollbar-track { background: var(--proje
   .projects-footer a, .projects-skip { display: none; }
   .projects-main .photo-print { transform: translate(-50%, -50%) !important; box-shadow: none; }
   .projects-main .photo-emulsion, .projects-main .photo-sheen { display: none !important; }
-  .battlefront-matchup, .vr-card-stage { display: none; }
+  .battlefront-matchup .fighter-proof, .battlefront-matchup .fighter-prompt, .vr-card-stage { display: none; }
 }
 @media (forced-colors: active), print {
   .gran-turismo-cover, .project-feature--gran-turismo .directory-link::before { display: none; }

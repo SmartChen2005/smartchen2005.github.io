@@ -1,173 +1,258 @@
-// Original ink illustrations, independent of the archived game artwork.
-// Back-to-front paper silhouettes hide construction lines behind armor and cloth.
-const path = (d, kind = 'detail') => `<path class="fighter-line fighter-${kind}" pathLength="1" d="${d}"/>`;
-const lines = (...items) => items.map(d => path(d)).join('');
-const part = (outline, ...details) => path(outline, 'contour') + lines(...details);
-const ink = d => path(d, 'shadow');
-const red = (outline, ...details) => `<g class="fighter-accent">${part(outline, ...details)}</g>`;
+// Original 96-cell sprites. Each movable part is a separate ink layer.
+// Coordinates describe the art in pixels, independent of the display size.
+const palette = {
+  k:'#0e121b', n:'#263348', s:'#486585', b:'#75baff', l:'#a5d6ff',
+  g:'#94a9c2', w:'#e4eff9', h:'#fff', t:'#135a64', e:'#36c7b2', m:'#a7ffea',
+  o:'#ffae7c', a:'#ffe4ad', v:'#504472', p:'#bb9dda'
+};
 
-function guardian() {
+function layer(name, draw, silhouette) {
+  const grid = Array.from({length:96}, () => Array(96).fill(' '));
+  function line(color, ...xy) {
+    for (let i=2; i<xy.length; i+=2) {
+      const x=xy[i-2], y=xy[i-1], dx=xy[i]-x, dy=xy[i+1]-y;
+      const steps=Math.max(Math.abs(dx),Math.abs(dy),1);
+      for (let j=0; j<=steps; j++) grid[Math.round(y+dy*j/steps)][Math.round(x+dx*j/steps)]=color;
+    }
+  }
+  function fill(color, ...xy) {
+    const closed=xy.concat(xy.slice(0,2));
+    for (let y=0; y<96; y++) {
+      const hits=[];
+      for (let i=2; i<closed.length; i+=2) {
+        const [x1,y1,x2,y2]=closed.slice(i-2,i+2);
+        if ((y1>y)!==(y2>y)) hits.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+      }
+      hits.sort((a,b)=>a-b);
+      for (let i=0; i<hits.length; i+=2) grid[y].fill(color,hits[i],hits[i+1]+1);
+    }
+    line(color,...closed);
+  }
+  function shape(color,...xy) {
+    fill(color,...xy);
+    line('k',...xy,...xy.slice(0,2));
+  }
+  draw(shape,fill,line);
+  // Combine identical horizontal runs, including repeated rows.
+  if (silhouette) grid.forEach((row,y)=>row.forEach((c,x)=>{if(c!==' ')silhouette[y][x]=c;}));
+  const paths = {};
+  grid.forEach((row,y)=>{
+    for (const match of row.join('').matchAll(/(\S)\1*/g)) {
+      const run=match[0], x=match.index, end=x+run.length;
+      let height=1;
+      while (y+height<96 && grid[y+height].slice(x,end).join('')===run) {
+        grid[y+height].fill(' ',x,end);
+        height++;
+      }
+      paths[run[0]]=(paths[run[0]]??'')+`M${x} ${y}h${run.length}v${height}H${x}Z`;
+    }
+  });
+  return `<g class="pixel-${name}">`+Object.entries(paths).map(([c,d])=>`<path fill="${palette[c]}" d="${d}"/>`).join('')+'</g>';
+}
+
+function guardian(silhouette) {
+  const part = (name,draw) => layer(name,draw,silhouette);
   return [
-    // Swept bat wings: membranes stretch between jointed supporting fingers.
-    part('M164 197C139 171 114 158 85 161C87 145 82 135 66 132C73 111 64 94 47 88C57 59 50 35 38 19C86 32 133 81 153 132L177 180Z',
-      'M40 22C83 64 101 113 164 187M48 87C94 96 127 133 158 179M67 132C104 133 134 155 162 185',
-      'M45 30C71 43 99 65 118 91M82 108C90 119 94 133 95 145'),
-    part('M202 185C227 125 246 65 304 22C293 52 295 78 316 95C297 105 291 121 297 143C276 141 262 152 258 172C237 164 226 183 215 208Z',
-      'M302 25C264 81 243 130 210 190M314 95C268 105 241 141 215 185M295 143C260 139 236 164 216 192',
-      'M289 43C275 52 263 63 253 78M283 113C270 121 263 133 262 147'),
-    // Soft, split cloth behind the legs contrasts with the armor plates.
-    part('M160 239C146 281 119 321 101 359C127 353 151 359 161 380C174 341 191 306 201 269L193 242Z',
-      'M162 266C151 300 132 323 119 347M163 298L147 347M155 355L161 367'),
-    part('M190 254C196 288 218 315 242 346L222 348L224 369C197 345 180 311 176 276Z',
-      'M194 283C201 307 209 325 220 340'),
-    // Far thigh, knee, greave and articulated boot.
-    part('M181 270C199 268 212 284 216 303L228 335L218 351L201 343L185 312L174 289Z',
-      'M194 282C201 296 208 315 212 330M203 336L218 341'),
-    part('M216 332C227 329 237 335 237 346C236 354 230 360 220 359L208 350Z',
-      'M219 340L230 342L228 351L218 352'),
-    part('M220 357L234 354C240 373 245 394 254 416L244 429L228 424C227 397 221 381 215 368Z',
-      'M228 369C233 387 237 404 242 415M232 418L247 419'),
-    part('M230 418L249 416L260 431C269 435 279 437 280 444L278 449L239 447L228 440Z',
-      'M240 429L254 429M246 437L264 438M231 441L277 445'),
-    // Near leg is planted; the bent rear leg reads as a ready stance.
-    part('M159 269C146 288 141 309 138 333L146 346L163 341C170 320 184 301 187 277Z',
-      'M164 286C156 300 152 316 151 330M145 327L161 332'),
-    part('M140 330C129 333 126 346 135 354C144 361 158 357 166 347L161 336Z',
-      'M137 341L148 337L158 343L149 351L138 349'),
-    part('M135 355C130 377 128 401 126 422L138 434L155 426C151 403 156 379 160 357L148 363Z',
-      'M144 371C139 389 138 405 139 419M131 415L151 417M133 424L149 426'),
-    part('M128 421L151 423L154 444C145 449 132 450 120 450L98 450C94 447 98 442 105 439L122 434Z',
-      'M125 435L141 436M116 441L133 443M99 446L150 446'),
-    // Neck, cuirass and overlapping waist plates.
-    part('M171 143L192 144L202 171L190 186L166 173Z',
-      'M172 154L190 159M170 161L193 166'),
-    part('M151 174C163 170 173 175 180 182C190 175 201 174 211 181L219 216C214 233 205 242 200 254L162 254C156 235 145 218 141 199Z',
-      'M151 191C158 185 167 185 178 194C188 185 199 183 207 189',
-      'M178 194L183 225L197 237M183 225L162 237M153 217L164 228M204 215L198 227'),
-    ink('M151 200C153 219 157 229 163 238L172 241L162 222Z'),
-    part('M161 244C174 250 188 250 202 244L207 255C191 263 174 265 157 258Z',
-      'M161 251C173 256 190 257 203 251'),
-    part('M159 257L179 263L176 286L152 296L151 282ZM181 263L202 257L211 282L192 291L180 282Z',
-      'M157 269L173 274M155 280L171 284M187 272L202 269M190 282L205 279'),
-    red('M176 260L186 260L192 309L180 303L168 314Z', 'M181 269L180 298'),
-    // Sword arm: rounded shoulder, bent elbow, wrist and a closed grip.
-    part('M204 179C218 178 229 187 233 199L223 216L207 210L199 191Z',
-      'M210 185C218 185 225 192 226 199M208 202L223 207'),
-    part('M224 209L233 205C239 214 245 219 252 216L270 201L281 211C270 228 259 236 247 237C237 236 227 229 220 221Z',
-      'M233 215L244 227M251 227L268 213'),
-    part('M265 201L275 195L287 207L281 219L273 219Z',
-      'M270 201L281 213M274 198L285 209'),
-    // Blade behind the fingers, with a guard, ricasso and grip.
-    part('M281 193L295 161L331 85L337 73L338 90L304 168L290 199Z',
-      'M288 189L331 93M295 161L304 166'),
-    part('M275 188C283 193 291 197 302 198L300 204C288 202 280 198 272 193Z'),
-    part('M280 200L287 203L277 224L271 221Z', 'M280 204L285 207M278 209L282 213M275 215L279 218'),
-    part('M271 218C276 219 279 224 275 228C271 230 266 226 267 222Z'),
-    part('M273 201C273 197 277 195 280 198L286 202C290 203 290 208 286 209L280 207C282 211 281 215 278 216L272 211Z',
-      'M275 202L282 205M274 207L279 210'),
-    // Dragon profile: long muzzle, brow and swept horns remain readable small.
-    part('M166 97C152 88 147 75 146 60C152 68 161 76 177 78L185 93Z',
-      'M151 69C156 80 164 85 172 87'),
-    part('M185 88C188 71 198 55 211 47C206 62 207 76 212 91L201 103Z',
-      'M206 57C199 72 201 82 202 91'),
-    part('M158 105C158 86 173 78 191 84C207 88 215 100 213 112L229 120L231 131L218 138L208 148L183 155L166 143L160 126Z',
-      'M161 105C178 97 195 98 208 109M177 86L179 99M165 113L178 118L185 139L203 145',
-      'M198 117L211 114L222 124L228 125M197 130L216 133L222 130M189 142L206 138',
-      'M165 127L175 131M169 138L179 140'),
-    ink('M187 111L207 108L202 116L193 118ZM218 121L224 123L223 126L218 125Z'),
-    path('M193 113L201 112', 'accent-line'),
-    part('M169 145L183 153L201 149L204 160L190 173L167 161Z',
-      'M172 154L189 163L198 156'),
-    // Near shoulder and arm sit in front of the torso, behind the shield.
-    part('M151 175C137 172 126 180 123 194L128 211L151 210L163 195Z',
-      'M148 182C138 180 131 187 130 195L135 203L151 202M126 195L135 194'),
-    part('M129 208L143 212L136 231L119 242L107 234L113 222Z', 'M127 216L123 228'),
-    // Convex kite shield: raised rim, rivets and a wing-shaped heraldic mark.
-    part('M112 215C128 226 142 233 160 236L155 296C150 325 134 350 111 366C89 348 74 327 69 300L63 237C81 234 96 227 112 215Z',
-      'M112 226C125 235 138 241 149 244L145 295C141 318 129 339 111 353C94 338 82 319 79 297L74 245C88 241 101 234 112 226Z',
-      'M112 233L111 345M84 250L86 260M139 252L138 262M89 311L94 320M130 321L135 312'),
-    red('M110 269C100 253 86 251 85 250C89 263 97 273 106 280L93 285L105 290L111 309L117 289L132 282L119 278C130 266 133 258 136 249C123 252 116 260 110 269Z'),
-    ink('M111 357L115 353L113 359ZM72 244L75 244L76 248L73 249ZM149 242L152 243L151 247L148 246Z'),
+    part('wing',(shape,fill,line)=>{
+      shape('n',49,32,58,21,62,8,59,4,66,5,75,16,80,33,81,48,72,39,66,42);
+      fill('s',61,22,64,10,72,21,75,32,68,28,69,35);
+      line('g',61,5,65,6,74,17,78,29);
+      line('l',60,6,63,6,67,10);
+      line('k',66,12,69,29);
+      shape('n',41,32,31,25,28,13,31,7,36,5,31,3,25,5,13,16,5,30,2,48,4,66,10,56,14,55,21,45,24,48,28,42,37,40);
+      fill('s',4,57,5,38,10,24,21,12,25,11,17,25,10,52);
+      fill('s',14,49,18,31,25,14,21,42);
+      fill('s',24,41,26,17,31,29,35,34,28,37);
+      line('k',10,55,13,37,18,23,26,10);
+      line('g',5,58,5,40,9,26,16,16,27,6,33,5);
+      line('w',8,28,14,18,26,6,31,4,34,5);
+      line('b',12,53,15,37,18,27,25,13);
+      line('g',23,45,25,26,27,15,30,25,35,30);
+      line('b',4,60,8,54,11,54);
+    }),
+    part('tail',(shape,fill,line)=>{
+      shape('s',45,50,35,63,26,71,17,72,12,69,12,64,16,61,21,61,17,58,14,59,9,64,9,70,14,76,25,78,35,74,48,63);
+      line('g',11,65,11,69,15,73,24,74,33,70,38,64);
+      line('b',14,75,23,77,32,74);
+      fill('w',13,61,16,59,19,60);
+      for(let x=19;x<33;x+=4)line('k',x,74-Math.floor((x-19)/4),x+1,76-Math.floor((x-19)/4));
+    }),
+    part('armor',(shape,fill,line)=>{
+      // Greaves and offset, planted feet.
+      shape('n',48,51,57,50,64,65,60,80,64,85,70,87,70,90,56,90,54,85,55,72,48,65);
+      fill('s',53,56,59,55,63,65,59,70,55,68);
+      fill('w',60,61,63,66,60,69,58,67);
+      fill('g',56,72,60,70,58,81,56,84);
+      line('w',58,73,57,80);
+      line('g',57,86,61,84,64,87,68,88);
+      shape('s',40,53,51,57,47,66,42,72,37,83,40,88,40,91,28,91,28,86,32,81,33,69,32,64);
+      fill('g',39,58,46,61,42,67,35,65);
+      shape('w',33,65,41,64,43,69,37,73,32,70);
+      fill('g',34,68,39,69,41,68,37,72);
+      fill('w',34,73,38,74,34,82,31,85);
+      line('n',32,82,37,84,31,86,39,88);
+      line('w',29,89,32,86,36,87,38,89);
+      shape('n',37,31,47,24,59,29,66,40,57,52,41,54,34,43);
+      fill('g',39,34,50,38,60,32,60,43,52,49,41,46);
+      fill('w',40,35,49,38,54,38,59,35,57,41,48,42,41,39);
+      line('s',40,40,51,44,59,41);
+      line('w',42,44,51,47,56,45);
+      fill('b',48,36,53,36,51,41);
+      line('h',50,37,51,38);
+      shape('s',39,48,50,51,58,48,60,57,54,60,49,56,44,61,35,58);
+      line('g',39,51,49,54,58,51);
+      line('w',37,56,40,52,46,54);
+      fill('b',46,51,53,51,50,63,46,65);
+      fill('l',48,53,50,54,48,61);
+      shape('g',29,37,30,31,35,26,42,27,46,34,40,39);
+      fill('w',31,34,34,29,40,28,43,32,38,31,35,35);
+      line('b',31,36,40,37,44,34);
+      shape('g',56,31,61,26,67,28,70,36,62,39);
+      line('w',60,30,63,28,67,31);
+      // Brow, muzzle, fangs, crest and twin horns.
+      shape('s',41,26,39,19,43,12,52,11,59,16,59,19,65,21,64,26,59,26,57,33,49,34);
+      fill('g',42,22,44,15,52,12,58,17,58,21,64,22,63,24,53,22,48,28);
+      fill('w',43,18,48,13,53,14,57,19,51,17);
+      fill('k',47,19,56,20,57,22,49,24);
+      line('b',49,20,54,21,52,22);
+      line('h',53,21,54,21);
+      fill('k',51,25,59,24,56,31,51,31);
+      line('w',52,26,52,29);line('g',55,26,55,28);
+      line('w',58,22,63,22);line('k',62,23,63,23);
+      line('l',44,24,47,30,53,33,56,32);
+      shape('o',48,16,38,12,33,5,34,14,43,20);
+      line('a',35,10,39,14,45,16);
+      shape('o',53,12,55,5,57,12,56,15);
+      fill('b',40,18,32,17,38,21,31,23,39,25,43,22);
+      line('l',34,18,40,20);
+    }),
+    part('shield',(shape,fill,line)=>{
+      shape('s',62,36,73,33,84,35,83,50,79,58,73,63,66,58,62,49);
+      line('w',63,46,63,37,73,34,83,36,82,46);
+      line('g',64,50,68,57,73,61,78,57,81,50);
+      shape('t',65,39,73,36,81,38,80,50,77,56,73,59,68,55,65,48);
+      fill('e',74,38,79,39,79,49,76,55,73,57);
+      line('m',67,40,73,38,78,39);
+      fill('m',72,41,74,45,78,46,74,48,72,54,71,48,67,46,71,45);
+      line('t',76,51,80,47);line('e',66,47,69,44);
+    }),
+    part('sword',(shape,fill,line)=>{
+      shape('s',30,38,38,40,34,47,40,55,36,62,30,59,25,48);
+      line('w',31,40,27,47,32,54);
+      fill('g',28,48,34,49,37,54,33,56);
+      line('n',28,51,35,52);
+      shape('t',25,56,44,57,46,54,45,58,83,61,93,66,44,64,41,68,40,62,25,60);
+      fill('e',45,59,81,62,90,65,45,63);
+      line('h',46,59,81,62,87,64);
+      line('m',48,62,65,63);
+      line('o',41,56,42,65);line('a',26,57,40,58);
+      shape('s',31,55,37,54,40,58,37,62,31,61);
+      line('w',32,56,36,55,38,57);line('g',34,58,37,58);
+    })
   ].join('');
 }
 
 function duelist() {
   return [
-    // Scarf and loose clothing create a lighter, forward-leaning silhouette.
-    red('M205 132C242 120 269 133 296 109C289 129 270 143 250 146C276 151 297 145 321 139C300 163 269 169 244 155L209 151Z',
-      'M222 136C248 131 271 136 286 125M244 149C263 156 282 157 302 150'),
-    part('M207 154C241 165 259 192 278 204L259 208L266 224C238 213 221 188 202 177Z',
-      'M218 169C231 182 239 192 252 202'),
-    // Rear leg and wrapped ankle, visible behind the forward leg.
-    part('M209 262C225 274 232 294 232 312L246 350L237 365L220 358L203 319L186 286Z',
-      'M211 285C221 299 215 317 228 342M222 304L222 315'),
-    part('M222 349L241 347L249 367C252 383 254 394 259 406L250 421L235 417C230 399 229 382 219 367Z',
-      'M225 359L244 357M227 367L246 365M230 375L249 373M233 384L251 382M234 393L252 392M236 402L255 401'),
-    part('M237 411L255 409L265 426L283 436C288 439 289 444 285 447L259 445L239 434Z',
-      'M249 421L260 429M259 438L279 441M240 430L260 439'),
-    // Crouched front leg: baggy fabric tapers into a fitted shin wrap.
-    part('M163 260C144 280 137 302 126 323L119 344C127 354 139 357 151 352L170 328L199 291L194 270Z',
-      'M169 277C157 288 160 303 146 319M181 289L158 325M133 330L141 339M123 342L137 346'),
-    part('M124 349L146 355C141 372 132 389 123 408L106 414L95 403C106 386 116 369 118 356Z',
-      'M116 363L139 369M112 372L135 378M107 381L131 387M103 390L126 397M99 399L121 406'),
-    part('M99 402L120 409L114 429C107 434 99 436 88 439L70 439C66 435 69 430 76 427L93 419Z',
-      'M95 417L108 422M85 429L101 430M71 435L92 435'),
-    // Cross-body tunic folds and a layered tied sash.
-    part('M161 161C178 155 197 156 210 166C224 184 224 206 215 225L209 253L163 264L144 238L146 197Z',
-      'M160 181L182 201L198 183M182 201L175 231M155 209L169 220M207 204L198 224',
-      'M161 230L180 237L201 229'),
-    ink('M153 194C148 210 151 225 159 235L164 230L158 213Z'),
-    part('M162 244C175 247 196 243 211 238L214 251C197 261 177 266 161 260Z',
-      'M166 251C179 254 196 250 208 246'),
-    part('M171 262L198 255L215 271L207 293L190 283L172 305L155 295L154 278Z',
-      'M169 271L162 288M198 265L202 279'),
-    red('M171 247L183 252L178 265L167 261Z'),
-    red('M173 260C171 275 174 287 169 303L157 310L161 290L161 263Z', 'M167 269L165 292'),
-    // Far arm and the hand balancing behind the body.
-    part('M207 166C223 170 231 188 235 201L232 213L218 215L208 195L197 183Z',
-      'M215 178C225 186 224 195 229 202'),
-    part('M231 209C231 228 219 243 203 254L192 244L211 223L216 208Z',
-      'M221 217L225 222M216 223L220 228M211 229L215 234M206 235L211 240'),
-    part('M195 240L205 250C202 257 195 265 187 267L180 265L181 259L191 250C186 253 183 251 186 247Z',
-      'M189 257L185 263M195 256L191 263M200 253L196 260'),
-    // Hood: curved skull, brow/eyes/nose, then a wrapped lower face.
-    part('M156 142C145 132 145 115 150 99C157 79 173 67 189 69C209 72 222 94 221 115L215 143L197 158L170 157Z',
-      'M157 111C160 91 177 78 188 80C202 85 210 99 211 116',
-      'M154 126C160 139 173 148 184 151M216 100L216 119'),
-    ink('M160 106C165 91 177 82 188 83C176 91 172 100 170 112L160 127L155 121Z'),
-    part('M165 108C179 100 196 100 207 112L205 132L189 145L173 139L159 126Z',
-      'M168 113L180 111M187 111L198 115M180 118L176 127L182 129'),
-    ink('M168 116L178 115L174 119L169 119ZM188 115L197 118L192 120L188 118Z'),
-    part('M159 125C174 131 187 135 206 126L208 139C197 151 181 154 168 145L156 136Z',
-      'M164 134C177 141 191 140 202 135M171 143L187 146'),
-    red('M165 145C178 151 196 151 211 139L218 150C207 165 179 174 161 159Z',
-      'M171 155C186 160 202 154 211 149'),
-    // Forward shoulder, rolled sleeve, wrist bindings and a closed grip.
-    part('M158 164C145 161 134 170 131 183C129 194 135 206 146 210L159 199L167 177Z',
-      'M152 171C143 170 136 179 138 188M137 196L148 200'),
-    part('M136 197L149 209C138 222 127 228 116 227L91 216L91 202L103 199L119 211Z',
-      'M130 211L119 219L103 211'),
-    part('M91 197L105 200L101 218L88 216L82 208Z',
-      'M91 201L102 205M88 206L101 211M88 212L99 217'),
-    // Curved blade, broad guard and wrapped handle, aimed toward the foe.
-    part('M87 204C64 182 42 154 25 121L17 97L19 122C32 160 54 190 78 215Z',
-      'M80 207C55 184 35 155 23 120'),
-    part('M74 215C78 207 84 201 91 197L95 201C87 207 83 213 79 220Z'),
-    part('M84 216L91 210L109 226L103 233Z',
-      'M88 217L91 224M92 220L95 228M96 223L99 231'),
-    part('M102 229C106 225 110 229 111 233C110 238 106 239 103 236Z'),
-    part('M88 208C90 205 94 206 97 209L104 215C109 218 108 222 105 224L100 222C103 225 102 230 98 229L88 220L85 215Z',
-      'M91 212L102 221M89 216L97 224'),
-    // Sparse contour hatching describes fabric without a dense texture.
-    lines('M189 175L195 180M193 172L200 178M195 232L201 234M193 236L199 238',
-      'M173 291L177 284M177 293L181 286M204 315L210 323'),
+    layer('scarf',(shape,fill,line)=>{
+      shape('v',48,36,57,26,68,25,77,17,88,17,94,10,92,21,78,30,73,31,86,32,94,29,88,37,78,39,59,35);
+      fill('p',57,30,68,28,79,19,89,18,92,15,89,20,77,25,71,30);
+      line('p',68,32,82,35,88,34);
+      line('o',80,18,89,18,93,13);
+    }),
+    layer('tunic',(shape,fill,line)=>{
+      shape('n',47,55,62,49,74,63,77,80,85,87,83,90,71,90,66,76,55,68);
+      fill('v',59,56,68,59,73,67,62,63);
+      line('p',70,63,73,67,75,77);
+      line('s',67,75,74,72,69,78,75,76,71,81,76,80);
+      line('g',73,87,76,84,82,88);
+      shape('n',55,57,48,67,38,73,34,88,15,88,15,85,24,81,27,67,39,55);
+      fill('v',30,66,40,57,50,60,42,62,34,69);
+      line('p',29,66,37,60,42,60);
+      line('s',28,72,35,74,27,75,34,78,26,78,33,81);
+      line('g',18,85,25,82,31,83);
+      shape('n',35,35,48,27,59,28,68,39,61,47,74,60,57,58,51,65,43,59,32,60,38,50);
+      fill('v',39,39,48,33,58,33,49,44,44,48);
+      line('p',42,47,53,36,59,34);
+      line('s',53,46,60,39,61,42,56,45);
+      shape('v',36,50,59,47,63,51,49,54,37,54);
+      line('o',38,52,59,49);
+      fill('p',48,50,46,56,39,61,44,56,44,52);
+      shape('n',60,31,67,32,72,41,80,48,77,55,66,47,58,44,56,38);
+      line('p',61,32,66,33,70,41);
+      fill('v',58,39,64,36,69,43,64,41,61,43);
+      line('g',70,45,73,43,72,48,76,46,74,50);
+      shape('n',77,49,84,50,88,54,83,53,85,57,80,55,80,59,75,54);
+      line('o',77,52,80,50,83,51);
+      // Shadow under a folded hood with a narrow slit of amber.
+      shape('n',31,31,28,22,32,15,42,10,58,11,63,14,57,16,56,27,48,35,37,37);
+      fill('v',30,23,33,16,43,11,58,12,48,16,42,21,37,19);
+      line('p',31,20,35,15,43,11,55,12);
+      line('s',45,20,52,15,56,15,52,19,54,24,49,30);
+      shape('k',30,24,36,21,44,23,48,26,44,32,37,35,32,32);
+      fill('o',31,25,35,27,33,28,31,28);
+      fill('o',38,27,44,25,42,28,39,28);
+      line('a',39,27,41,27);
+      fill('s',33,30,38,29,44,30,37,32);
+      line('v',34,34,40,35,50,30);
+      shape('v',35,36,44,34,53,27,59,27,51,36,38,40);
+      line('p',39,38,47,35,55,29);
+    }),
+    layer('sword',(shape,fill,line)=>{
+      shape('n',38,37,45,41,41,51,29,57,24,52,31,47,34,40);
+      fill('v',34,46,36,40,41,39,38,47);
+      line('p',31,48,35,40,39,38);
+      line('g',30,50,34,53,32,48,37,51);
+      shape('s',2,23,14,38,26,49,29,48,25,54,36,63,33,65,22,56,18,57,20,53,8,39);
+      fill('w',4,28,13,40,24,50,22,52,10,39);
+      line('o',6,32,12,41,21,51);line('a',21,55,26,49);
+      shape('v',25,53,29,53,32,57,29,61,23,57);
+      line('o',25,55,29,54,30,56);
+    })
   ].join('');
 }
 
-const drawings = { guardian, duelist };
-export function lineFighter(drawing, name) {
-  const figure = drawings[drawing];
-  if (!figure) throw new Error(`Unknown illustrative fighter: ${drawing}`);
-  const label = String(name).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
-  return `<svg class="process-fighter line-fighter" data-line-fighter="${drawing}" viewBox="0 0 360 480" width="360" height="480" role="img" aria-label="${label} — illustrative ink drawing" xmlns="http://www.w3.org/2000/svg">${figure()}</svg>`;
+const size = 'viewBox="0 0 96 96" width="480" height="480"';
+const silhouette = Array.from({length:96}, () => Array(96).fill(' '));
+const drawings = {guardian:guardian(silhouette), duelist:duelist()};
+
+export function lineFighter(drawing,name) {
+  if (!Object.hasOwn(drawings,drawing)) throw new Error('Unknown fighter');
+  return `<svg class="process-fighter" data-line-fighter="${drawing}" ${size} role="img" aria-label="${name.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')} — pixel illustration" shape-rendering="crispEdges">${drawings[drawing]}</svg>`;
+}
+
+// Typeset the actual prompt onto the same cells as the armor. No image decoding,
+// external fonts or animation loop is required for either cover.
+export function coverAssets(prompt) {
+  const letters=prompt.replace(/\s/g,'').replace(/[^a-zA-Z.,-]/g,'');
+  let index=0;
+  const rows=silhouette.map((row,y)=>{
+    const line=row.map(c=>c===' '?' ':letters[index++%letters.length]).join('');
+    return [...line.matchAll(/\S+/g)].map(m=>`<text x="${m.index}" y="${y+.93}" textLength="${m[0].length}" lengthAdjust="spacingAndGlyphs">${m[0]}</text>`).join('');
+  }).join('\n');
+  const svg=body=>`<svg xmlns="http://www.w3.org/2000/svg" ${size}>${body}</svg>\n`;
+  return {
+    'guardian.svg': svg(`<g shape-rendering="crispEdges">${drawings.guardian}</g>`),
+    'description.svg': svg(`<g font-family="monospace" font-size="1.25" fill="#75baff">${rows}</g>`)
+  };
+}
+
+const terms = ['dragon knight','weathered wings','emerald shield'];
+export function coverPrompt(prompt,interactive=false) {
+  let sentence=prompt.slice(0,prompt.indexOf('.')+1).replaceAll('&','&amp;').replaceAll('<','&lt;');
+  for (const [i,term] of terms.entries()) {
+    const part=['knight','wings','shield'][i];
+    sentence=sentence.replace(term,interactive
+      ? `<button type="button" data-part="${part}" aria-pressed="false" aria-controls="guardian-proof" disabled>${term}</button>`
+      : `<span data-part="${part}">${term}</span>`);
+  }
+  return `<p class="fighter-prompt">${sentence}</p>`;
+}
+
+export function coverArt(base='',interactive=false) {
+  const image=(file,alt)=>`<img src="${base}assets/${file}.svg" width="480" height="480" alt="${alt}" draggable="false"${interactive?'':' loading="lazy"'}>`;
+  return `<div class="fighter-proof"${interactive?' id="guardian-proof"':''}>
+    ${image('description','')}${image('guardian',interactive?'A dragon knight assembled from the character description, with silver armor, wings and an emerald shield.':'')}
+${interactive?'    <input type="range" aria-label="Reveal the pixel fighter" min="0" max="100" value="60" disabled>':''}
+  </div>`;
 }
