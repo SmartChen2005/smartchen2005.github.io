@@ -25,7 +25,7 @@
     const stop = element.dataset.stop ?? (element === atlasTitle ? 1 : start === 0 ? 0 : (start + end) / 2);
     return { element, start, stop: Number(stop), button };
   });
-  const timeline = $('map-history'), history = window.GRAND_TURISMO_HISTORY;
+  const timelinePanel = $('atlas-timeline'), timeline = $('map-history'), history = window.GRAND_TURISMO_HISTORY;
   const surveyConsole = $('survey-console');
   const origin = {
     slide: $('origin-slide'), title: $('origin-title').textContent,
@@ -843,6 +843,7 @@
     timelineIntroPlayed = true;
     clearTimeout(timelineIntroTimer);
     timelineIntroTimer = 0;
+    timelinePanel.removeAttribute('data-rewinding');
   }
 
   function startTimelineIntro() {
@@ -852,9 +853,11 @@
 
     function tick() {
       timelineIntroTimer = 0;
-      if (motion.matches || document.hidden || !timelineIsVisible()) return;
+      if (motion.matches || document.hidden || !timelineIsVisible()) return stopTimelineIntro();
+      timelinePanel.toggleAttribute('data-rewinding', true);
       showMilestone(milestoneIndex - 1);
       if (milestoneIndex > 0) timelineIntroTimer = setTimeout(tick, timelineTickMs);
+      else stopTimelineIntro();
     }
 
     timelineIntroTimer = setTimeout(tick, timelineTickMs);
@@ -1107,6 +1110,7 @@
     });
   }
   motion.addEventListener('change', () => {
+    if (motion.matches && timelineIntroTimer) stopTimelineIntro();
     if (motion.matches) resourcePreviews.forEach(preview => preview.pause());
     update({ fly: true });
   });
@@ -1119,7 +1123,7 @@
       timeline.max = currentIndex;
       $('history-stops').append(...milestones.map((entry, index) => new Option(entry.title, index)));
       describeMilestone(currentIndex, latest);
-      $('atlas-timeline').hidden = false;
+      timelinePanel.hidden = false;
     }
   }
   catch { status('The survey data could not be opened. Reload the atlas to retry.'); }

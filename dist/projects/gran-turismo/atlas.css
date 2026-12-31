@@ -289,6 +289,25 @@ body[data-atlas-music-hidden] > .music-toggle { display: none; }
 .atlas-heading h1 { margin: 0; font: 760 clamp(2.35rem, 6.2vw, 6.2rem)/.94 var(--display); letter-spacing: -.063em; text-transform: uppercase; }
 .atlas-heading:has(.atlas-timeline[hidden]) { grid-template-columns: 1fr; }
 .atlas-heading > .atlas-timeline { border-left: 3px solid var(--space); align-content: center; background: var(--signal); padding-block: 6px; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .atlas-timeline { position: relative; }
+  /* A single shadow follows the panel as the heading stacks on narrow screens. */
+  .atlas-timeline::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 9;
+    pointer-events: none;
+    box-shadow:
+      0 0 0 2px #fff5ee,
+      0 0 16px #ffb3afaa,
+      0 0 60px #ff586580,
+      0 0 0 100vmax rgb(4 3 7 / 70%);
+    opacity: 0;
+    transition: opacity 320ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .atlas-timeline[data-rewinding]::after { opacity: 1; transition-duration: 180ms; }
+}
 .timeline-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font: 700 .72rem/1.2 var(--mono); }
 .timeline-head label { text-transform: uppercase; letter-spacing: .08em; }
 .atlas-timeline input { display: block; width: 100%; height: 28px; margin: 0; color-scheme: light; accent-color: var(--space); cursor: ew-resize; }
