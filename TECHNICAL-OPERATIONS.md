@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2026-12-31 — Car Enthusiast night lighting
+
+- The live homepage uses `dist/home-motor-lights.mjs` to read the animated lantern and car transforms and batch depth-tested glows, dust and sparks. The existing lamp target carries the additive effects. No new textures, libraries or animation loops are needed.
+- `dist/home-motor-line.mjs` reconstructs positions from depth for diffuse and specular lighting, approximate wet-road reflections and underbody shadows. The shader builds the stars and Milky Way from world directions.
+- Run `node tools/test-motor-race.mjs` for light attachment during flight, preview continuity, replay and static idle behavior. Inspect the street, exhaust, loop and flypast in WebGL.
+
 ### 2026-12-31 — Car Enthusiast vehicle silhouettes
 
 - Edit the live Three.js modules in `dist/home-motor-*.mjs` directly. Both cars share a depth function between the body ends and the trim. The MINI has a longer roof and upright hatch. The E85 has a sloped nose, recessed cabin and raised rear deck. The preserved Figures of Speech film remains on its original models.

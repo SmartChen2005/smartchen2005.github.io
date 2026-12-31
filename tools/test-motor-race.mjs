@@ -8,6 +8,7 @@ import {drawGridTunnel,drawWarpStars,MOTION_LOOP} from '../dist/home-motor-motio
 import {guideReveal} from '../dist/home-motor-guide.mjs';
 import {guideFrame,guideCenter,guidePoint,groundOpacity,cameraRise,laneProgress,laneDistance,laneMetric,LOOP_START,LOOP_END,LOOP_RADIUS,LOOP_SHIFT,LOOP_RIGHT,GUIDE_EXIT,loopViewWeight} from '../dist/home-motor-path.mjs';
 import {roundPath} from '../dist/home-motor-curves.mjs';
+import {createMotorLighting} from '../dist/home-motor-lights.mjs';
 const world=createMotorScene(),nodes=root=>{const a=[];root.traverse(n=>a.push(n));return a;};
 assert.equal(MOTOR_DURATION,19.85);assert.equal(MOTOR_CLICK_LEAD,MOTOR_SHOTS[0].end);assert.equal(MOTOR_SHOTS.length,6);
 assert.deepEqual(MOTOR_SHOTS.map(s=>s.id),['starlit-lead','bumper-train','city-circuit','exhaust-exit','grid-guide','space-pass']);
@@ -159,6 +160,36 @@ const pavementState=()=>({surfaces:world.guide.strips.map(s=>[...s.mesh.geometry
 world.update(motorsportFrame(boostTime(6.1)));const pavement=pavementState();world.update(motorsportFrame(17));world.update(motorsportFrame(8));world.update(motorsportFrame(boostTime(6.1)));assert.deepEqual(pavementState(),pavement,'Curved paving and kerb morphs are deterministic when frames are requested out of order');
 world.update(motorsportFrame(1));for(const [i,b]of burst.batches.entries()){assert.deepEqual(b.mesh.instanceMatrix.array,rest[i]);assert.equal(b.mesh.frustumCulled,b.culled);}
 for(const shot of MOTOR_SHOTS){const t=(shot.start+shot.end)/2;assert(Math.abs((cameraTravel(shot,t+.0001)-cameraTravel(shot,t-.0001))/.0002-raceExposure(shot,t).speed)<.00001);assert.equal(raceExposure(shot,t,true).shutter,0);}
+// Check actual lamp transforms, deterministic particle buffers and idle behavior.
+const lighting=createMotorLighting(world),fx=lighting.geometry,light=lighting.uniforms;
+function sampleLights(frame){
+ world.update(frame);lighting.update(frame);
+ assert(fx.instanceCount<=fx.attributes.center.count);
+ const panes=nodes(world.shot.mode==='circuit'?world.circuit.lamps:world.city.lamps).find(n=>n.geometry?.name==='amber-lantern-glass');
+ for(const point of light.streetLights.value.slice(0,light.lightCount.value)){
+  assert(Array.from({length:panes.count},(_,i)=>{
+    panes.getMatrixAt(i,matrix);
+    return new T.Vector3().setFromMatrixPosition(matrix).applyMatrix4(panes.matrixWorld);
+  }).some(p=>p.distanceTo(point)<.0001),'Light follows actual moving lantern glass');
+ }
+ return ['center','trail','tint','params'].map(key=>{
+  const data=fx.attributes[key].array.slice(0,3*fx.instanceCount);
+  assert(data.every(Number.isFinite));return data;
+ });
+}
+const hoverLights=sampleLights(openingFrame(123));
+assert(light.lightCount.value>0&&fx.instanceCount>500);
+assert.deepEqual(sampleLights({...motorsportFrame(0),openingTime:123}),hoverLights,'Click keeps all motes in place');
+const parked=sampleLights(openingFrame(123,true));
+assert(parked[1].every(v=>v===0)&&fx.instanceCount<50,'Reduced motion retains lights without moving dust');
+sampleLights(motorsportFrame(2));assert.deepEqual(light.carActive.value.toArray(),[1,0],'Hidden car casts no light');
+sampleLights(motorsportFrame(3));assert(light.lightCount.value>0);
+const sparks=sampleLights(motorsportFrame(boostTime(.68)));
+assert(sparks[1].some(v=>v<-.06),'Backfire sends sparks behind the car');
+sampleLights(motorsportFrame(boostTime(1.48)));
+assert(light.streetLights.value.slice(0,light.lightCount.value).some(p=>p.y>4),'The shock wave lifts light sources');
+sampleLights(motorsportFrame(19));assert.equal(light.lightCount.value,0,'No street lighting leaks into space');
+assert.deepEqual(sampleLights(motorsportFrame(boostTime(.68))),sparks,'Replaying a boost restores its particles exactly');
 const introSnapshot=()=>({matrices:world.openingStreet.batches.map(b=>b.mesh.instanceMatrix.array.slice()),cars:world.cars.map(c=>c.matrixWorld.elements.slice()),camera:world.camera.matrixWorld.elements.slice()});
 for(const time of [0,8,120,100000]){world.update(openingFrame(time));assert.equal(world.shot.id,'starlit-lead');assert(world.cars.every(c=>Math.abs(c.position.z)<10));for(const b of world.openingStreet.batches){const m=new T.Matrix4(),v=new T.Vector3();b.mesh.geometry.computeBoundingBox();const c=b.mesh.geometry.boundingBox.getCenter(new T.Vector3());for(let i=0;i<b.mesh.count;i++){b.mesh.getMatrixAt(i,m);v.copy(c).applyMatrix4(m);assert(Math.abs(v.z)<240,'Endless preview remains rebased close to the camera');}}}
 world.update(openingFrame(123));const handoff=introSnapshot();world.update({...motorsportFrame(0),openingTime:123});assert.deepEqual(introSnapshot(),handoff,'Click preserves actual street geometry, cars and camera without restarting');

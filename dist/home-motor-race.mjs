@@ -3,7 +3,8 @@ import {createMotorCar} from './home-motor-cars.mjs?rev=20261231-coachwork';
 import {createMotorCity} from './home-motor-city.mjs?rev=20261025-road';
 import {motorPalette,MOTOR_PALETTES} from './home-motor-palette.mjs?rev=20261025-road';
 import {raceTravel,cameraTravel,driverMotion,raceExposure,createSpeedLines,updateSpeedLines} from './home-motor-speed.mjs?rev=20261025-road';
-import {isMotorLineShot,MOTOR_LINE_FRAGMENT} from './home-motor-line.mjs?rev=20261231-coachwork';
+import {isMotorLineShot,MOTOR_LINE_FRAGMENT} from './home-motor-line.mjs?rev=20261231-night';
+import {createMotorLighting} from './home-motor-lights.mjs?rev=20261231-night';
 import {createArchitectureBurst} from './home-motor-burst.mjs?rev=20261025-road';
 import {createMotorGuide} from './home-motor-guide.mjs?rev=20261025-road';
 import {guideFrame,guidePoint,cameraRise,laneProgress,prepareGuideRoutes,ease,ROAD_FADE_GLSL,loopViewWeight,LOOP_ENTRY,LOOP_RADIUS,LOOP_SHIFT,LOOP_END,LOOP_FORWARD,LOOP_RIGHT} from './home-motor-path.mjs?rev=20261025-road';
@@ -102,6 +103,8 @@ export function createMotorWorld(canvas,{foreground=null}={}){
   shader.fragmentShader=ROAD_FADE_GLSL+'\n'+shader.fragmentShader.replace('opacity );','opacity * roadVisibility() );');};
  const composite=new T.Scene(),flatCamera=new T.Camera(),quad=new T.Mesh(new T.PlaneGeometry(2,2));composite.add(quad);
  const uniforms={source:{value:environment.texture},depthSource:{value:environment.depthTexture},cars:{value:vehicles.texture},carDepth:{value:vehicles.depthTexture},lampSource:{value:lights.texture},lampDepth:{value:lights.depthTexture},texel:{value:new T.Vector2()},ink:{value:new T.Color()},accent:{value:new T.Color()},paper:{value:new T.Color()},inverseViewProjection:{value:new T.Matrix4()},previousViewProjection:{value:new T.Matrix4()},burst:{value:0},loopFocus:{value:0},moving:{value:true}};
+ const lighting=createMotorLighting(model,uniforms.depthSource,uniforms.carDepth,uniforms.texel);
+ Object.assign(uniforms,lighting.uniforms);
  const finish=new T.ShaderMaterial({uniforms,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:MOTOR_LINE_FRAGMENT,depthTest:false,depthWrite:false,blending:T.NoBlending});quad.material=finish;
  if(foreground)foreground.hidden=true;
  const previousCamera=new T.PerspectiveCamera(61,1,.08,180),vp=new T.Matrix4();
@@ -119,7 +122,12 @@ export function createMotorWorld(canvas,{foreground=null}={}){
   },
   paint(frame,input){renderer.info.reset();model.update(frame,input);for(const key of ['ink','accent','paper'])uniforms[key].value.set(model.palette[key]);const {camera,exposure,shot}=model;
    vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);uniforms.inverseViewProjection.value.copy(vp).invert();previousCamera.aspect=camera.aspect;applyView(previousCamera,raceView(Math.max(shot.travelStart??shot.start,frame.t-exposure.shutter),model.width,model.height,input,model.sentenceBottom,frame.openingTime??null));if(frame.openingTime!==undefined){previousCamera.position.z-=OPENING_SPEED*exposure.shutter;previousCamera.updateMatrixWorld(true);}uniforms.previousViewProjection.value.multiplyMatrices(previousCamera.projectionMatrix,previousCamera.matrixWorldInverse);uniforms.moving.value=exposure.enabled;uniforms.loopFocus.value=model.loopFocus;uniforms.burst.value=['exhaust-exit','grid-guide'].includes(shot.id)?Math.min(1,driverMotion(shot,frame.t,1).velocity/13):0;
-   capture(0,environment,normal);if(model.guide.root.visible&&model.guide.track.visible){roadTime.value=frame.t-shot.travelStart;roadTravel.value=laneProgress(cameraTravel(shot,frame.t));capture(2,environment,roadNormal,false);}capture(1,vehicles,null);capture(3,lights,null);camera.layers.set(0);renderer.setRenderTarget(null);renderer.render(composite,flatCamera);
+   capture(0,environment,normal);if(model.guide.root.visible&&model.guide.track.visible){roadTime.value=frame.t-shot.travelStart;roadTravel.value=laneProgress(cameraTravel(shot,frame.t));capture(2,environment,roadNormal,false);}capture(1,vehicles,null);capture(3,lights,null);camera.layers.set(0);
+   // Accumulate glows in the pane target, preserving its glass depth and alpha.
+   lighting.update(frame);
+   renderer.autoClear=false;
+   try{renderer.render(lighting.scene,camera);}finally{renderer.autoClear=true;}
+   renderer.setRenderTarget(null);renderer.render(composite,flatCamera);
   }};
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();world.available=world.ready=false;world.onUnavailable?.();});return world;
 }
