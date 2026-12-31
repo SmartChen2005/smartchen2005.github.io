@@ -18,7 +18,7 @@ The user supplied `Multiverse User Document.pdf` and explicitly reported that th
 
 ## Expanded encounter and archive continuity — 2026-10-20
 
-The user requested richer descriptions, more expressive battle motion, and a continuous story before the technical document. The example now includes a detailed character prompt and six scripted exchanges: approach, dash, shield block, aerial counter, blade clash, and finish. Their prose and final health values are owned by `experience.json`. The visual effects illustrate those events, not recorded application animation. The archive groups the same original media into character creation, attributes/comic/result evidence and exhibition use. All source introduction blocks remain verbatim inside the native “Original project introduction” disclosure; the full technical document is unchanged. The guide remains byte-for-byte original.
+The user requested richer descriptions, more expressive battle motion, and a continuous story before the technical document. The example now includes a detailed character prompt and six scripted exchanges: approach, dash, shield block, aerial counter, blade clash, and finish. Their prose and final health values are owned by `experience.json`. The visual effects illustrate those events, not recorded application animation. The archive groups the same original media into character creation, attributes/comic/result evidence and exhibition use. The three introduction paragraphs now appear directly below the hero. The original welcome heading remains in the archive. The full technical document is unchanged. The guide remains byte-for-byte original.
 
 ## Line-drawn sequence and directory correction — 2026-10-20
 

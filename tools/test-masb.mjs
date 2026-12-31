@@ -33,18 +33,17 @@ assert(destinationOrder.every((position,i)=>position>=0&&(i===0||position>destin
 const processSection=html.slice(html.indexOf('id="experience"'),html.indexOf('id="archive"'));
 assert(!/<(?:img|image)\b/i.test(processSection),'The animated sequence uses no game images');
 assert.equal((processSection.match(/data-line-fighter=/g)||[]).length,4,'Generate, both combatants and result use layered pixel characters');
-assert(html.indexOf('id="experience"')<html.indexOf('id="overview"'),'The process leads the preserved project introduction');
 const decode=text=>text.replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"');
-const text=decode(html.replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ');
-let cursor=0;
-for(const paragraph of source.intro){
-  const index=text.indexOf(paragraph,cursor);
-  assert(index>=cursor,`Introduction paragraph is missing or out of order: ${paragraph.slice(0,50)}`);
-  cursor=index+paragraph.length;
+const opening=html.slice(html.indexOf('<main>'),html.indexOf('id="experience"'));
+assert(opening.includes('id="overview"') && !html.includes('Original project introduction'));
+assert.deepEqual([...opening.matchAll(/<p>(.*?)<\/p>/g)].map(m=>decode(m[1])),source.intro.slice(1),
+  'Show the three introduction paragraphs before How it plays');
+for (const paragraph of source.intro.slice(1)) {
+  assert.equal(decode(html).split(paragraph).length,2,'Each introduction paragraph appears only once');
 }
 // Compare the document itself, excluding the duplicate navigation labels.
 const article=decode(html.match(/<article[^>]*>([\s\S]*?)<\/article>/)[1].replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ');
-cursor=0;
+let cursor=0;
 for(const block of source.blocks.slice(2).filter(b=>b.text)){
   const index=article.indexOf(block.text,cursor);
   assert(index>=cursor,`Document block is missing or out of order: ${block.text.slice(0,50)}`);

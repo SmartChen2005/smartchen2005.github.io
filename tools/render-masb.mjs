@@ -16,6 +16,7 @@ const people = ['Smart Chen', 'Sam Liu', 'Neko Jin', 'Nathan Ren'];
 const descriptions = ['A crowned serpent fighter with multiple arms', 'A lion-haired fighter in purple holding two swords', 'A winged armored dragon fighter with a shield', 'A black-clad ninja carrying swords', 'A green armored fighter carrying an axe', 'A crowned basketball fighter with glowing energy'];
 const photoDescriptions = ['Character statistics displayed on a laptop', 'The battle results screen showing defeat', 'A visitor trying the game at the project exhibition', 'A player reading the generated comic panels', 'A generated battle comic displayed on a laptop', 'Two laptops running the project at the exhibition', 'A generated character and its statistics', 'The team beside the project exhibition', 'Sequential comic panels on the simulation screen', 'A visitor playing the game at the exhibition'];
 const diagrams = ['Technical workflow diagram connecting user input, character creation, battle simulation, and image generation', 'Recurrent generation workflow passing the previous image into each new frame', 'Frontend architecture linking user input, data processing, display, and server assets'];
+const introduction = source.intro.slice(1); // The archived welcome heading repeats the page title.
 const characters = source.media.filter(m=>m.kind==='character');
 const photos = source.media.filter(m=>m.kind==='battle');
 const image = (m, alt, lazy=true) => `<img src="assets/${m.file.replace(/\.png$/,'.webp')}" width="${m.width}" height="${m.height}" alt="${escape(alt)}"${lazy?' loading="lazy"':''} decoding="async">`;
@@ -60,12 +61,12 @@ const html=`<!doctype html>
   <style>@media (prefers-reduced-motion: no-preference) and (forced-colors: none) { @view-transition { navigation: auto; } }</style>
   <link rel="stylesheet" href="cover.css?v=syntax-1">
   <link rel="stylesheet" href="battlefront.css?v=syntax-2">
-  <link rel="stylesheet" href="battle-process.css?v=syntax-1">
+  <link rel="stylesheet" href="battle-process.css?v=syntax-2">
   ${projectHeaderAssets('../../')}
   <script type="module" src="battlefront.mjs?v=syntax-1"></script>
 </head>
 <body>
-  <a class="skip-link" href="#experience">Skip to content</a>
+  <a class="skip-link" href="#overview">Skip to content</a>
   <div class="poster" id="top">
     ${projectHeader()}
     <div class="hero wrap">
@@ -85,6 +86,9 @@ const html=`<!doctype html>
     </div>
   </div>
   <main>
+    <div class="project-intro wrap" id="overview">
+      ${introduction.map(p=>`<p>${escape(p)}</p>`).join('\n      ')}
+    </div>
     ${renderExperience(experience)}
     <section class="archive wrap" id="archive" aria-labelledby="archive-title">
       <header class="archive-intro"><p class="label">From the example to the project</p><h2 id="archive-title">The same journey.<br>Many possible worlds.</h2><p>The encounter above is an illustration. These original characters, application screens, and exhibition photographs show the project itself: an open-ended description becomes a fighter, a sequence of comic pages, and a story to share.</p></header>
@@ -97,7 +101,7 @@ const html=`<!doctype html>
         ].map(group=>`<div class="evidence-group"><p class="label">${group.label}</p><h4>${group.title}</h4><p>${group.copy}</p><div class="evidence-photos">${group.indices.map(i=>`<figure>${imageLink(photos[i],photoDescriptions[i])}<figcaption>${escape(photoDescriptions[i])}</figcaption></figure>`).join('')}</div></div>`).join('')}</div>
       </section>
       <section class="archive-chapter exhibition" id="gallery" aria-labelledby="gallery-title"><div class="archive-heading"><p class="label">From screen to exhibition</p><h3 id="gallery-title">A world worth<br>passing around.</h3><p>At the exhibition, visitors could try their own characters, watch the encounter unfold, and compare the stories that emerged. The project moved from a private prompt to a shared experience around the screen.</p></div><div class="exhibition-grid">${[7,2,3,5,9].map(i=>`<figure>${imageLink(photos[i],photoDescriptions[i])}<figcaption>${escape(photoDescriptions[i])}</figcaption></figure>`).join('')}</div></section>
-      <div class="archive-references"><div class="user-guide" id="user-guide"><div><p class="label">Continue into the details</p><p>The original user guide explains the application flow. The technical document below records how the team built it.</p></div><a href="files/${experience.guide.file}" target="_blank" rel="noopener noreferrer"><span>User guide ↗</span><small>PDF · ${experience.guide.pages} pages · opens in a new tab</small></a></div><details class="original-intro" id="overview"><summary>Original project introduction</summary><div><h3>${escape(source.intro[0])}</h3>${source.intro.slice(1).map(p=>`<p>${escape(p)}</p>`).join('')}</div></details></div>
+      <div class="archive-references"><div class="user-guide" id="user-guide"><div><p class="label">Continue into the details</p><p>The original user guide explains the application flow. The technical document below records how the team built it.</p></div><a href="files/${experience.guide.file}" target="_blank" rel="noopener noreferrer"><span>User guide ↗</span><small>PDF · ${experience.guide.pages} pages · opens in a new tab</small></a></div></div>
     </section>
     <section class="technical wrap" id="technical-document" aria-labelledby="technical-title">
       <header class="technical-heading"><p class="label">${escape(source.blocks[0].text)}</p><h2 id="technical-title">Behind<br>the battle.</h2><p>${escape(source.blocks[1].text)}</p></header>
@@ -120,4 +124,4 @@ for (const [file,svg] of Object.entries(coverAssets(experience.example.prompt)))
 }
 fs.writeFileSync(path.join(route,'index.html'),normalizeSiteArrows(html));
 fs.writeFileSync(path.join(route,'process-data.mjs'), `// Generated by tools/render-masb.mjs.\nexport default ${JSON.stringify(experience, null, 2)};\n`);
-console.log(`Rendered MASB: ${source.intro.length} introduction blocks, ${source.blocks.length} document blocks, ${characters.length} characters, ${photos.length} exhibition images, ${diagramIndex} diagrams.`);
+console.log(`Rendered MASB: ${introduction.length} introduction paragraphs, ${source.blocks.length} document blocks, ${characters.length} characters, ${photos.length} exhibition images, ${diagramIndex} diagrams.`);
