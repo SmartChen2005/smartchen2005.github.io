@@ -1,0 +1,20 @@
+html { background: #080107; scrollbar-width: none; overscroll-behavior: none }
+html::-webkit-scrollbar { display: none }
+body { margin: 0 }
+main { position: fixed; inset: 0; overflow: clip; user-select: none; isolation: isolate }
+#stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 640px;
+  height: 480px;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#stage > * { position: absolute; inset: 0; pointer-events: none }
+#type, #registration { white-space: nowrap; font-size: 0 }
+#registration { font: 7.4px/1.04 'Courier New', monospace; letter-spacing: -.25px }
+.label { position: absolute; white-space: pre; transform-origin: 50% 50% }
+.rail { position: absolute; height: 100px; font-size: 100px; width: max-content; letter-spacing: -.074em; line-height: 1 }
+noscript { position: absolute; bottom: 2em; left: 2em }

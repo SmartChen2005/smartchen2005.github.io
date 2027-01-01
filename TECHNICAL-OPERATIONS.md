@@ -105,6 +105,13 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2027-01-01 — Rebuild the first five seconds as a native scroll study
+
+- The unlisted `/scroll-study/` now covers just the opening clock through the first repeating STUDIO pattern. The initial video implementation, its poster and its decoder remain in Git at `bb0be41` and were removed from the deployment. There is no media timeline in the new page.
+- Maintain the labels and type in `layers.mjs`, clock and construction lines in `draft.mjs`, instanced cubes and wave in `sculptures.mjs`, shared mark and three-dimensional geometry in `emblem.mjs`. The scroll coordinate runs from 0 to 300 and can be fractional. WebGL 2 uses the existing local Three.js distribution.
+- On 2027-01-01 two static luminance grids were sampled from poses 46 and 180 in the supplied first recording. To rebuild, run `node tools/sample-scroll-sculptures.mjs <path-to-b133436f4571fc2f851c1a37abeefe29_raw.mp4>` with FFmpeg installed. Each nonzero byte describes one surface sample. The browser estimates depth, lighting and occlusion. Neither grid contains a sequence.
+- Validate with `node tools/validate-site.mjs`, shared cursor, icons and analytics tests. Serve dist on port 4174 and run `node tools/test-scroll-study.cjs` with Chrome and Playwright. Set `STUDY_ORIGIN` to use another server and `STUDY_QA` for optional captures.
+
 ### 2027-01-01 — Unlisted Kreativa Studio scroll study
 
 - Maintain `dist/scroll-study/` directly. Keep it out of the site navigation, project lists and archive. The route is public to anyone with the URL and requests no indexing.
