@@ -26,5 +26,19 @@ export function palette(f) {
   if (f < 258) return green;
   if (f < 271) return ink;
   if (f < 298) return paper;
-  return ink;
+  if (f < 324) return ink;
+  if (f < 338) return green;
+  if (f < 364) return paper;
+  if (f < 377) return ink;
+  if (f < 391) return paper;
+  if (f < 404) return green;
+  if (f < 430) return ink;
+  if (f < 457) return green;
+  if (f < 470) return ink;
+  if (f < 483) return green;
+  if (f < 510) return paper;
+  if (f < 536) return ink;
+  if (f < 549) return green;
+  if (f < 589) return '#cdcecf';
+  return green;
 }

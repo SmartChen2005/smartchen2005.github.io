@@ -194,13 +194,16 @@ export function emblems() {
     const [angle,tilt,roll,d]=pose(f,[
       [245,23,-7,-4,1],[253,32,-8,-2,1.05],[261,53,-8,0,1.12],
       [268,77,-6,0,1.18],[272,91,-4,-2,1.21],[280,124,9,-10,1.22],
-      [288,151,12,-14,1.20],[300,165,14,-17,1.26]
+      [288,151,12,-14,1.20],[300,165,14,-17,1.26],
+      [306,171,13,-19,1.29],[312,192,10,-15,1.28],[317,216,8,-9,1.26],
+      [322,250,5,-3,1.25],[325,270,3,0,1.25],[331,296,1,5,1.22],
+      [338,322,-4,8,1.31],[345,349,-3,2,1.36],[351,360,0,0,1.48]
     ]);
     disk.scale.set(d*.94,d*1.035,d);
     disk.rotation.set(tilt*rad,angle*rad,roll*rad,'ZXY');
     const uniforms=disk.material.uniforms;
     uniforms.time.value=f;
-    uniforms.tear.value=Math.max(0,1-Math.min(...[256,284,297].map(c=>Math.abs(f-c)))/2.5);
+    uniforms.tear.value=Math.max(0,1-Math.min(...[256,284,297,310,336,341].map(c=>Math.abs(f-c)))/2.5)*(f<=300?1:.46);
     return disk;
   };
 }

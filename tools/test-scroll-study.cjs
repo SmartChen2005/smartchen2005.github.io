@@ -30,7 +30,7 @@ assert(!fs.readdirSync('dist/scroll-study').some(name => /\.(mp4|webm|gif|mov)$/
       assert.match(await page.locator('meta[name="robots"]').getAttribute('content'),/noindex/);
       const at=async f=>page.waitForFunction(f=>Number(document.querySelector('main').dataset.frame)===f,f,{timeout:6000});
       const jump=async f=>{
-        await page.evaluate(f=>scrollTo(0,f*(document.documentElement.scrollHeight-innerHeight)/300),f);
+        await page.evaluate(f=>scrollTo(0,f*(document.documentElement.scrollHeight-innerHeight)/600),f);
         await at(f);
       };
       await at(0);
@@ -54,12 +54,43 @@ assert(!fs.readdirSync('dist/scroll-study').some(name => /\.(mp4|webm|gif|mov)$/
         await page.keyboard.press('ArrowLeft');
         await at(9);
       }
-      for (const f of [46,95,139,180,205,227,248,272,289,300,289,180,46,0]) {
+      const checkpoints = new Map();
+      for (const f of [46,95,139,180,205,227,248,272,289,300,325,345,351,365,386,418,
+        439,468,480,486,504,518,529,541,561,580,600,580,518,504,418,351,300,289,180,46,0]) {
         await jump(f);
         const visible=await page.locator('#space').isVisible();
-        assert.equal(visible,f>=21 && (f<192 || f>=218));
+        assert.equal(visible,f>=21 && (f<192 || (f>=218 && f<351)));
         if(f===300) assert((await page.locator('.rail').count())>6);
         if(f===289) assert.equal(await page.locator('.rail').count(),2);
+        if(f===345) assert.match(await page.locator('.rail').first().textContent(),/MOTION/);
+        if(f>=483 && f<536) {
+          assert(await page.locator('.tile svg path').count()>=35);
+          if(f===504) assert(await page.locator('.tile[style*="brightness"]').count()>0);
+        } else assert.equal(await page.locator('.tile').count(),0);
+        if(f===561) {
+          const n=await page.locator('.letter:visible').count();
+          assert(n>0 && n<13);
+        }
+        if(f===580 || f===600) {
+          const titles=await page.locator('.headline').allTextContents();
+          assert.deepEqual(titles,f===580?['HUMAN','INSTINCT']:Array(7).fill('HUMAN INSTINCT'));
+          const fits=await page.locator('.letter').evaluateAll(nodes=>nodes.every(node=>{
+            const box=node.getBoundingClientRect();
+            return box.left>=0 && box.right<=innerWidth && box.top>=0 && box.bottom<=innerHeight;
+          }));
+          assert(fits,'Headline clipped at '+f);
+        }
+        // The same scroll position must reproduce both the paths and the layout
+        // after leaving a scene and returning from the opposite direction.
+        if([300,351,418,504,518,580].includes(f)) {
+          const state=await page.evaluate(()=>[
+            document.querySelector('#draft').toDataURL(),
+            document.querySelector('#type').innerHTML,
+            [...document.querySelectorAll('.label:not([hidden])')].map(node=>node.outerHTML)
+          ]);
+          if(checkpoints.has(f)) assert(JSON.stringify(state)===checkpoints.get(f),'Reverse mismatch at '+f);
+          else checkpoints.set(f,JSON.stringify(state));
+        }
         if(process.env.STUDY_QA) {
           await page.screenshot({path:process.env.STUDY_QA+'/'+(mobile?'mobile':'wide')+f+'.png'});
         }

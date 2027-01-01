@@ -11,7 +11,7 @@ const field=document.querySelector('#space');
 const sheet=document.querySelector('#draft');
 const pen=sheet.getContext('2d');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const end=300;
+const end=600;
 const camera=new T.OrthographicCamera(-320,320,240,-240,1,2500);
 camera.position.z=1000;
 const scene=new T.Scene();
@@ -24,8 +24,8 @@ function paint() {
   sheet.style.zIndex=f>=135 && f<162 ? '1' : 'auto';
   field.style.filter = f>=64 && f<83 ? 'drop-shadow(0 0 3px #00ef5055)' : '';
   draft(pen,f,width,height);
-  typography(f,width,height);
-  const mesh=f>=21 && f<192 ? figures?.(f,density) : f>=218 ? rings?.(f) : null;
+  typography(f,width,height,pen);
+  const mesh=f>=21 && f<192 ? figures?.(f,density) : f>=218 && f<351 ? rings?.(f) : null;
   if (active!==mesh) {
     scene.clear();
     if(mesh) scene.add(mesh);

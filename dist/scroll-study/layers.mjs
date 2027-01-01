@@ -1,15 +1,20 @@
 import { green, ink, paper, ease, pose, palette } from './motion.mjs';
+import { drum } from './drum.mjs';
+import { closeup, makeGrid } from './alphabet.mjs';
+import { makeHeadline, makeEcho } from './finale.mjs';
 
 export const copy = {
   studio: 'KREATIVA STUDIO', since: 'EST. 2007',
   city: 'SISAK, HR', zone: 'CET  /  UTC+1',
   location: ['45.488935° N', '16.372564° E'],
-  clock: 'LOCAL TIME', words: ['DESIGN','STUDIO']
+  clock: 'LOCAL TIME', words: ['DESIGN','STUDIO','MOTION'],
+  services: ['DESIGN','DEVELOPMENT','MOTION'],
+  headline: ['HUMAN','INSTINCT']
 };
 
 const labels=document.querySelector('#registration');
 const type=document.querySelector('#type');
-const slots = Array.from({length:6},()=>{
+const slots = Array.from({length:12},()=>{
   const item=document.createElement('span');
   item.className='label';
   labels.append(item);
@@ -46,7 +51,7 @@ function registration(f,w,h) {
       slots[i].style.textAlign=i%2?'right':'left';
       label(i,scramble(text[i],f,i*5),i%2?640-left:left,i<2?top:480-top,i%2?'-100%':'0%');
     }
-  } else if (f>=245 && f<298) {
+  } else if ((f>=245 && f<298) || (f>=358 && f<369) || (f>=430 && f<457)) {
     const dark=palette(f)===ink;
     labels.style.cssText=`color:${dark?paper:ink};font-size:${h>720?10:7}px`;
     for(let i=0;i<2;i++){
@@ -54,8 +59,26 @@ function registration(f,w,h) {
       label(i*3,copy.city,x,120,'-50%',90);
       label(i*3+1,copy.since,x,360,'-50%',90);
       label(i*3+2,'■',x,240,'-50%');
-      slots[i*3+2].style.color=f<258?ink:green;
+      slots[i*3+2].style.color=f<258 || f>=430?ink:green;
       slots[i*3+2].style.fontSize='12px';
+    }
+  } else if ((f>=457 && f<483) || f>=536) {
+    labels.style.cssText=`color:${palette(f)===ink?paper:ink};font-size:${h>720?10:7.4}px`;
+    const top=[copy.studio,...copy.services,copy.city];
+    const bottom=[copy.since,...copy.location,'CET','WORLDWIDE'];
+    for(let i=0;i<5;i++){
+      const origin=i===0?'0%':i===4?'-100%':'-50%';
+      const x=320+(i-2)*(i===0 || i===4 ? .236 : .264)*w;
+      const glitch=f>=536 && f<546 && i===1;
+      label(i,glitch?scramble(top[i],f-535,2):top[i],x,240-h*.465,origin);
+      label(i+5,bottom[i],x,240+h*.465,origin);
+    }
+    if(f>=536 && f<589){
+      for(let i=0;i<2;i++){
+        label(i+10,'■',320+(i?1:-1)*(w/2-15),240,'-50%');
+        slots[i+10].style.color=f>=549?green:ink;
+        slots[i+10].style.fontSize='17px';
+      }
     }
   }
 }
@@ -80,13 +103,14 @@ function vertical(word){
 
 function rails(f,w,h) {
   const multiple=f>=298;
-  const layout=f<245?'empty':multiple?'repeat':'pair';
+  const layout=f<245?'empty':f>=338?'motion':multiple?'repeat':'pair';
   if(mode!==layout || w!==lastWidth || h!==lastHeight) {
     lastWidth=w; lastHeight=h;
     mode=layout;
     type.replaceChildren();
     lines.length=0;
-    if(mode==='pair') for(const word of copy.words) vertical((word+' ').repeat(3));
+    if(mode==='pair') for(const word of copy.words.slice(0,2)) vertical((word+' ').repeat(3));
+    if(mode==='motion') for(let i=0;i<2;i++) vertical(copy.words[2].repeat(Math.ceil(h/300)+2));
     if(mode==='repeat') {
       const n=Math.ceil(w/118)+2;
       for(let i=-n;i<=n;i++) vertical(copy.words[1].repeat(Math.ceil(h/220)+3));
@@ -95,14 +119,25 @@ function rails(f,w,h) {
   if(f<245) return;
   const bg=palette(f);
   type.style.color=bg===ink?paper:ink;
+  if(mode==='motion'){
+    lines.forEach((node,i)=>{
+      const x=320+(i?1:-1)*w*(.372+.031*ease(f,338,348));
+      const y=240+(i?1:-1)*(36+4*(f-338));
+      const scale=1.35-.75*ease(f,338,350);
+      node.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) rotate(90deg) scale(${scale},${scale*1.04})`;
+      for(const letter of node.children) letter.style.color=letter.textContent==='I'?green:ink;
+    });
+    return;
+  }
   if(multiple){
     const center=(lines.length-1)/2;
+    const spacing=pose(f,[[300,63],[311,51],[324,58],[337,63]])[0];
     lines.forEach((node,i)=>{
       const k=i-center;
-      const x=320+k*63;
+      const x=320+k*spacing;
       const y=240+(i%2?69:-53)+(f-298)*(i%2?10:-9);
-      node.style.color=Math.abs(k)%5===0?green:paper;
-      node.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) rotate(90deg) scale(.78)`;
+      node.style.color=bg===green?ink:Math.abs(k)%5===0?green:paper;
+      node.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) rotate(90deg) scale(${spacing/81})`;
     });
     return;
   }
@@ -127,7 +162,26 @@ function rails(f,w,h) {
   });
 }
 
-export function typography(f,w,h) {
+let render;
+export function typography(f,w,h,pen) {
   registration(f,w,h);
-  rails(f,w,h);
+  if(f<351) {
+    rails(f,w,h);
+    return;
+  }
+  const scene=f<430?'drum':f<483?'mark':f<536?'tiles':f<589?'title':'echo';
+  if(scene!==mode || w!==lastWidth || h!==lastHeight) {
+    type.replaceChildren();
+    lastWidth=w; lastHeight=h;
+    mode=scene;
+    if(scene==='drum') render=(p,t)=>drum(p,t,w,h,copy.words);
+    if(scene==='mark') render=closeup;
+    if(scene==='tiles') {
+      const update=makeGrid(type,w,h);
+      render=(_p,t)=>update(t);
+    }
+    if(scene==='title') render=makeHeadline(type,copy.headline);
+    if(scene==='echo') render=makeEcho(type,copy.headline);
+  }
+  render(pen,f,w,h);
 }

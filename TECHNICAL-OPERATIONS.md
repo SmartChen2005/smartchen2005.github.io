@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2027-01-01 — Extend the native scroll study to ten seconds
+
+- Keep `/scroll-study/` unlisted. Continue the stone turn at coordinate 300 and hold the seven-line title at 600. Coordinates use 60 units per second of reference motion and follow scroll position in either direction.
+- `emblem.mjs` controls the relief rotation. `drum.mjs` controls the transition from the O to rotating columns. `alphabet.mjs` shares vector paths across the close-ups, tilting SVG cards and moving symbols. Edit the words in `layers.mjs` and their spacing and timing in `finale.mjs`. The only new assets are code. The first recording supplied for the opening five seconds also provided the visual reference for this extension.
+- Run the site, icon, cursor and analytics checks and `node tools/test-scroll-study.cjs` against a server rooted at dist. The browser test covers the five-second handoff, forward and reverse checkpoints, the seven-line endpoint, keyboard, touch emulation and reduced motion. It also checks that the study has no video or media requests.
+
 ### 2027-01-01 — Rebuild the first five seconds as a native scroll study
 
 - The unlisted `/scroll-study/` now covers just the opening clock through the first repeating STUDIO pattern. The initial video implementation, its poster and its decoder remain in Git at `bb0be41` and were removed from the deployment. There is no media timeline in the new page.
