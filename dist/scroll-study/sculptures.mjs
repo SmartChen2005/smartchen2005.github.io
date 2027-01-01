@@ -92,12 +92,20 @@ void main() {
   vec3 pos = vec3(x*(1.+.28*depth), y-z*.54, z);
   pos.xy = spin(mix(.55,-.12,t)) * pos.xy;
   pos.y += mix(-55.,70.,t);
+  if(cameraPose.y>0.) {
+    float side=cameraPose.y==1.?1.:-1.;
+    pos.xy=spin(side*.15-.09)*vec2(x,y*1.2-z*.51);
+    pos.y+=side*mix(41.,-70.,t)+46.*sin(x*.01+side*t*4.);
+    crest=exp(-.00008*pow(abs(z-80.*sin(x*.015+3.*t)),2.));
+  }
   gl_Position = projectionMatrix * modelViewMatrix * vec4(pos,1.);
   gl_PointSize = (2.5+2.*depth+23.*blur+fleck*3.)*cameraPose.x;
+  if(cameraPose.y>0.) gl_PointSize*=1.35;
   float light = .14+.15*sin(s*2.)+.23*abs(cos(.024*x+z*.04-4.*t))+.16*sparkle;
   tint = mix(vec3(max(.04,light)),vec3(.08,1.,.36)*(sparkle+.9),crest);
   tint *= .55+smoothstep(-40.,80.,y)*.52;
   tint *= 1./(1.+26.*blur+21.*blur*blur);
+  if(cameraPose.y>0.) tint*=vec3(.49,.72,.52);
   softness = blur;
 }`;
 
@@ -159,7 +167,7 @@ export async function sculptures() {
   field.setAttribute('position',new T.Float32BufferAttribute(particles,3));
   const cloth = new T.Points(field,material(wave,uniforms,{},true));
   for (const mesh of [man, woman, cloth]) mesh.frustumCulled = false;
-  return (f, resolution) => {
+  return (f, resolution, variant=0) => {
     uniforms.tick.value = f;
     if (f < 83) {
       uniforms.cameraPose.value.set(...pose(f,[
@@ -168,7 +176,7 @@ export async function sculptures() {
       return man;
     }
     if (f < 112) {
-      uniforms.cameraPose.value.set(resolution,0,0);
+      uniforms.cameraPose.value.set(resolution,variant,0);
       return cloth;
     }
     uniforms.cameraPose.value.set(...pose(f,[

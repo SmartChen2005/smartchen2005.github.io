@@ -4,6 +4,8 @@ import { typography } from './layers.mjs';
 import { draft } from './draft.mjs';
 import { sculptures } from './sculptures.mjs';
 import { emblems } from './emblem.mjs';
+import { exhibits } from './exhibits.mjs';
+import { tilesReady } from './archive.mjs';
 
 const main=document.querySelector('main');
 const stage=document.querySelector('#stage');
@@ -11,12 +13,25 @@ const field=document.querySelector('#space');
 const sheet=document.querySelector('#draft');
 const pen=sheet.getContext('2d');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const end=600;
+const end=1436;
 const camera=new T.OrthographicCamera(-320,320,240,-240,1,2500);
 camera.position.z=1000;
 const scene=new T.Scene();
-let renderer, figures, rings, active, width, height, density;
+let renderer, figures, rings, objects, active, width, height, density;
 let tick=0, target=0, raf=0, previous=0;
+
+function meshAt(f) {
+  if(f>=21 && f<192) return figures?.(f,density);
+  if(f>=218 && f<351) return rings?.(f);
+  const t=f-600;
+  if(t>=147 && t<174 || t>=279 && t<294) {
+    const first=t<174;
+    const cloud=figures?.(83+28*(first?(t-147)/27:(t-279)/15),density,first?1:2);
+    if(cloud) cloud.scale.setScalar(Math.max(1.14,height/570,width/1250));
+    return cloud;
+  }
+  return objects?.(t,width,height);
+}
 
 function paint() {
   const f=tick;
@@ -25,7 +40,7 @@ function paint() {
   field.style.filter = f>=64 && f<83 ? 'drop-shadow(0 0 3px #00ef5055)' : '';
   draft(pen,f,width,height);
   typography(f,width,height,pen);
-  const mesh=f>=21 && f<192 ? figures?.(f,density) : f>=218 && f<351 ? rings?.(f) : null;
+  const mesh=meshAt(f);
   if (active!==mesh) {
     scene.clear();
     if(mesh) scene.add(mesh);
@@ -93,11 +108,11 @@ addEventListener('pageshow',sync);
 layout();
 
 async function build() {
-  const loading=sculptures();
+  const loading=Promise.all([sculptures(),exhibits(),tilesReady]);
   renderer=new T.WebGLRenderer({canvas:field,alpha:true,antialias:true});
   renderer.setClearColor(0,0);
   rings=emblems();
-  figures=await loading;
+  [figures,objects]=await loading;
   layout();
   main.dataset.ready='true';
 }
@@ -105,6 +120,6 @@ build().catch(error=>{
   console.error(error);
   main.dataset.ready='error';
   const note=document.createElement('p');
-  note.textContent='The sculpture scenes need WebGL 2 and both relief files. Please reload in a graphics-enabled browser.';
+  note.textContent='The sculpture scenes need WebGL 2 and the relief files. Please reload in a graphics-enabled browser.';
   main.append(note);
 });

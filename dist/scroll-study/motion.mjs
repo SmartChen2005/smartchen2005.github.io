@@ -17,6 +17,17 @@ export function pose(frame, keys) {
 }
 
 export function palette(f) {
+  if (f>=617) {
+    const t=f-600;
+    if(t<41) return ink;
+    if(t<122) return paper;
+    if(t<224) return ink;
+    if(t<262) return paper;
+    if(t<268 || t>=833) return green;
+    if(t>=573 && t<612) return '#dadad8';
+    if(t>=414 && t<573) return '#020106';
+    return ink;
+  }
   if (f < 46) return green;
   if (f < 72) {
     const value=Math.round(mix(85,6,ease(f,54,72)));

@@ -2,6 +2,7 @@ import { green, ink, paper, ease, pose, palette } from './motion.mjs';
 import { drum } from './drum.mjs';
 import { closeup, makeGrid } from './alphabet.mjs';
 import { makeHeadline, makeEcho } from './finale.mjs';
+import { continuation } from './sequence.mjs';
 
 export const copy = {
   studio: 'KREATIVA STUDIO', since: 'EST. 2007',
@@ -41,15 +42,17 @@ function registration(f,w,h) {
   for(const node of slots) {
     if(!node.hidden) { node.hidden=true; node.removeAttribute('style'); }
   }
-  if(f<29) {
-    const color=1-ease(f,18,29);
+  if(f<29 || f>=1390) {
+    const closing=f>=1390;
+    const color=closing?ease(f,1390,1406):1-ease(f,18,29);
     const left=320-w*.45, top=240-h*.41;
-    labels.style.cssText=`opacity:${color};color:${ink};font-size:${h>720?14:9}px`;
+    labels.style.cssText=`opacity:${color};color:${closing&&f<1433?paper:ink};font-size:${h>720?14:9}px`;
     const text=[copy.studio+'\n'+copy.since,copy.city+'\n'+copy.zone,
-      copy.location.join('\n'),copy.clock+'\n10:08:31.'+String((26+Math.floor(f*1.67))%100).padStart(2,'0')];
+      copy.location.join('\n'),copy.clock+'\n10:08:'+(closing?(31.26+(f-1436)/60).toFixed(2):
+        '31.'+String((26+Math.floor(f*1.67))%100).padStart(2,'0'))];
     for(let i=0;i<4;i++) {
       slots[i].style.textAlign=i%2?'right':'left';
-      label(i,scramble(text[i],f,i*5),i%2?640-left:left,i<2?top:480-top,i%2?'-100%':'0%');
+      label(i,scramble(text[i],closing?1436-f:f,i*5),i%2?640-left:left,i<2?top:480-top,i%2?'-100%':'0%');
     }
   } else if ((f>=245 && f<298) || (f>=358 && f<369) || (f>=430 && f<457)) {
     const dark=palette(f)===ink;
@@ -62,7 +65,7 @@ function registration(f,w,h) {
       slots[i*3+2].style.color=f<258 || f>=430?ink:green;
       slots[i*3+2].style.fontSize='12px';
     }
-  } else if ((f>=457 && f<483) || f>=536) {
+  } else if ((f>=457 && f<483) || (f>=536 && f<683) || (f>=1173 && f<1260)) {
     labels.style.cssText=`color:${palette(f)===ink?paper:ink};font-size:${h>720?10:7.4}px`;
     const top=[copy.studio,...copy.services,copy.city];
     const bottom=[copy.since,...copy.location,'CET','WORLDWIDE'];
@@ -73,7 +76,7 @@ function registration(f,w,h) {
       label(i,glitch?scramble(top[i],f-535,2):top[i],x,240-h*.465,origin);
       label(i+5,bottom[i],x,240+h*.465,origin);
     }
-    if(f>=536 && f<589){
+    if((f>=536 && f<589) || (f>=617 && f<641) || (f>=1173 && f<1212)){
       for(let i=0;i<2;i++){
         label(i+10,'■',320+(i?1:-1)*(w/2-15),240,'-50%');
         slots[i+10].style.color=f>=549?green:ink;
@@ -169,7 +172,7 @@ export function typography(f,w,h,pen) {
     rails(f,w,h);
     return;
   }
-  const scene=f<430?'drum':f<483?'mark':f<536?'tiles':f<589?'title':'echo';
+  const scene=f<430?'drum':f<483?'mark':f<536?'tiles':f<589?'title':f<617?'echo':'continuation';
   if(scene!==mode || w!==lastWidth || h!==lastHeight) {
     type.replaceChildren();
     lastWidth=w; lastHeight=h;
@@ -182,6 +185,7 @@ export function typography(f,w,h,pen) {
     }
     if(scene==='title') render=makeHeadline(type,copy.headline);
     if(scene==='echo') render=makeEcho(type,copy.headline);
+    if(scene==='continuation') render=continuation;
   }
   render(pen,f,w,h);
 }

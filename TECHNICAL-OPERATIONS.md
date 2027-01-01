@@ -105,6 +105,13 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2027-01-01 — Complete the unlisted scroll study
+
+- The two supplied recordings run continuously through HUMAN INSTINCT. The 600 opening samples lead into the next 837 samples on the same scroll scale. The final position is 1436. Keep this study off index pages and menus.
+- Edit the second half in `dist/scroll-study/`. The second recording starts at local time zero in `sequence.mjs`. Edit the lettering and copy there, the work cards, awards and principles in `archive.mjs`, and the closing titles and clock in `closing.mjs`. The drawing helpers are in `typekit.mjs`.
+- The second user-supplied recording provided the reference and the individual project thumbnails on 2027-01-01. Each WebP contains one piece of portfolio artwork. Each binary contains a single row-major 8-bit relief sampled from one object, with zero representing empty space. The capital measures 112 × 128 cells, the hand 88 × 184 and each of the five busts 128 × 128. `exhibits.mjs` builds geometry and animates these objects. The particle fields share the shader in `sculptures.mjs`. Keep recordings and reference sheets out of deployment.
+- Serve `dist/` locally and run `node tools/test-scroll-study.cjs` with Playwright on NODE_PATH and STUDY_ORIGIN set to the server origin. The test checks scroll distance, desktop and touch input, the join, the final green clock, scene changes and reverse rendering. Also run the standard site validation.
+
 ### 2027-01-01 — Extend the native scroll study to ten seconds
 
 - Keep `/scroll-study/` unlisted. Continue the stone turn at coordinate 300 and hold the seven-line title at 600. Coordinates use 60 units per second of reference motion and follow scroll position in either direction.
