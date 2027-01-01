@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2027-01-01 — Unlisted Battlefront typography study
+
+- Keep `/projects/multiverse-all-star-battlefront-kinetic/` out of navigation. The Projects card still opens the original page. The test URL is public and carries a noindex directive.
+- Run `node tools/render-masb-kinetic.mjs` after regenerating the main Battlefront project. It reads the original HTML and writes only the study HTML. The study shares the original assets, battle controls and PDF. Its own styles and motion live in `kinetic.css` and `kinetic.mjs` beside the generated page.
+- Check synchronization with `node tools/render-masb-kinetic.mjs --check`. Scroll the cover in both directions, drag the fighter reveal to override it, and check chapter links and the six battle beats at desktop and phone sizes. Reduced motion and short viewports skip the sticky cover.
+
 ### 2027-01-01 — Complete the unlisted scroll study
 
 - The two supplied recordings run continuously through HUMAN INSTINCT. The 600 opening samples lead into the next 837 samples on the same scroll scale. The final position is 1436. Keep this study off index pages and menus.
