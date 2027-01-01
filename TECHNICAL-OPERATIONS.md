@@ -105,6 +105,12 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2027-01-01 — Promote Battlefront and add a separate DRIVEFRAME preview
+
+- The main Battlefront page now owns `kinetic.css` and `kinetic.mjs`. Run `node tools/render-masb.mjs` then `node tools/render-masb-kinetic.mjs` to refresh the original preview URL with shared resources. The project directory still links to the main page.
+- Keep `/projects/driveframe-kinetic/` unlisted and noindex. It is a public test link. Run `node tools/render-driveframe-kinetic.mjs` after changes to the published DRIVEFRAME page. Add `--check` to check synchronization. The generator writes only the study HTML. Its sibling CSS and JS own the layout and scroll-driven instrument.
+- The tachometer and 18 shift lights are an illustration. Keep the original dashboard video, playback controls and six full-size image links independent of the scroll position. Verify scrolling in both directions, touch and keyboard navigation, media controls and direct links to all three headings on narrow and wide screens.
+
 ### 2027-01-01 — Unlisted Battlefront typography study
 
 - Keep `/projects/multiverse-all-star-battlefront-kinetic/` out of navigation. The Projects card still opens the original page. The test URL is public and carries a noindex directive.

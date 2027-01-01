@@ -3,10 +3,12 @@ import {lineFighter} from './masb-fighters.mjs';
 export function renderExperience(content) {
   const e = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const { example, steps } = content;
+  const words = content.title.split(' ');
+  const title = `<span>${e(words.slice(0,-2).join(' '))}</span> <span class="showdown">${e(words.slice(-2).join(' '))}</span>`;
   const fighter = who => lineFighter(who.drawing,who.name);
   const impact = `<svg class="battle-impact" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 2L112 67L166 22L135 80L198 100L134 113L173 177L115 136L99 199L83 137L24 174L67 115L2 98L66 82L23 24L84 65Z"/><path d="M53 143L138 50L105 103L154 77L62 160L91 111Z"/></svg>`;
   return `<section class="process wrap" id="experience" aria-labelledby="experience-title">
-    <div class="process-heading"><div><p class="label">How it plays</p><p class="process-availability">Application currently unavailable.<a href="#user-guide">Read the user guide ↗</a></p></div><h2 id="experience-title">${e(content.title)}</h2></div>
+    <div class="process-heading"><div><p class="label">How it plays</p><p class="process-availability">Application currently unavailable.<a href="#user-guide">Read the user guide ↗</a></p></div><h2 id="experience-title">${title}</h2></div>
     <div class="process-layout" data-battle-process data-stage="0">
       <div class="process-sticky">
         <div class="process-screen" aria-label="Illustrative game sequence" aria-describedby="experience-caption">

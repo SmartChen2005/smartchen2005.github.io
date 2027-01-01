@@ -64,6 +64,8 @@ const html=`<!doctype html>
   <link rel="stylesheet" href="battle-process.css?v=syntax-2">
   ${projectHeaderAssets('../../')}
   <script type="module" src="battlefront.mjs?v=syntax-1"></script>
+  <link rel="stylesheet" href="kinetic.css">
+  <script type="module" src="kinetic.mjs"></script>
 </head>
 <body>
   <a class="skip-link" href="#overview">Skip to content</a>
@@ -73,7 +75,7 @@ const html=`<!doctype html>
       <div class="cover">
         <div class="cover-copy">
           <p class="project-type">A generative AI battle simulation</p>
-          <h1>Multiverse<br>All-Star Battlefront</h1>
+          <h1><span>Multiverse</span> <span class="star-line">All<span class="hyphen">-<i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>Star</span> <span>Battlefront</span></h1>
           ${coverPrompt(experience.example.prompt,true)}
         </div>
         ${coverArt('',true)}
@@ -91,7 +93,7 @@ const html=`<!doctype html>
     </div>
     ${renderExperience(experience)}
     <section class="archive wrap" id="archive" aria-labelledby="archive-title">
-      <header class="archive-intro"><p class="label">From the example to the project</p><h2 id="archive-title">The same journey.<br>Many possible worlds.</h2><p>The encounter above is an illustration. These original characters, application screens, and exhibition photographs show the project itself: an open-ended description becomes a fighter, a sequence of comic pages, and a story to share.</p></header>
+      <header class="archive-intro"><p class="label">From the example to the project</p><h2 id="archive-title"><span>The same journey.</span> <span>Many possible worlds.</span></h2><p>The encounter above is an illustration. These original characters, application screens, and exhibition photographs show the project itself: an open-ended description becomes a fighter, a sequence of comic pages, and a story to share.</p></header>
       <section class="archive-chapter" aria-labelledby="fighters-title"><div class="archive-heading"><p class="label">Describe → Generate</p><h3 id="fighters-title">No fixed roster.</h3><p>A crowned serpent, a winged knight, a basketball champion. The character pipeline lets different ideas take a visual form, rather than asking every player to choose from the same cast.</p></div><div class="fighter-grid">${characters.map((m,i)=>`<figure>${imageLink(m,descriptions[i])}</figure>`).join('')}</div></section>
       <section class="archive-chapter" aria-labelledby="screens-title"><div class="archive-heading"><p class="label">Generate → Battle → Result</p><h3 id="screens-title">An idea becomes<br>a playable story.</h3><p>The original interface carries the same progression: inspect the generated character, follow its battle through comic panels, then read the outcome. These photographs capture that flow running on exhibition laptops.</p></div>
         <div class="evidence-grid">${[
@@ -104,7 +106,7 @@ const html=`<!doctype html>
       <div class="archive-references"><div class="user-guide" id="user-guide"><div><p class="label">Continue into the details</p><p>The original user guide explains the application flow. The technical document below records how the team built it.</p></div><a href="files/${experience.guide.file}" target="_blank" rel="noopener noreferrer"><span>User guide ↗</span><small>PDF · ${experience.guide.pages} pages · opens in a new tab</small></a></div></div>
     </section>
     <section class="technical wrap" id="technical-document" aria-labelledby="technical-title">
-      <header class="technical-heading"><p class="label">${escape(source.blocks[0].text)}</p><h2 id="technical-title">Behind<br>the battle.</h2><p>${escape(source.blocks[1].text)}</p></header>
+      <header class="technical-heading"><p class="label">${escape(source.blocks[0].text)}</p><h2 id="technical-title"><span>Behind</span> <span>the battle.</span></h2><p>${escape(source.blocks[1].text)}</p></header>
       <div class="document-layout">
         <aside><nav class="contents" aria-label="Technical document contents"><p class="label">Contents</p>${headings.map(h=>`<a href="#${h.id}"${h.number.startsWith('2.')&&h.number!=='2.0'?' class="subsection"':''}><span>${h.number}</span>${escape(h.title)}</a>`).join('')}<a class="top-link" href="#top">Back to top ↑</a></nav></aside>
         <article class="document" aria-label="The Game Company technical document">${document}</article>

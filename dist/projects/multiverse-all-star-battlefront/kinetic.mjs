@@ -1,4 +1,4 @@
-// Only the study uses this timeline. Battle simulation keeps its own controls.
+// The battle simulation keeps its own timeline and controls.
 const poster = document.querySelector('.poster');
 const hero = poster.querySelector('.hero');
 const title = hero.querySelector('h1');
