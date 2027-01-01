@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-page-cursor="native">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Kreativa Studio — Scroll study</title>
+  <link rel="icon" href="../favicon.ico">
+  <style>
+    html { background: #19e542; scrollbar-width: none; overscroll-behavior: none }
+    html::-webkit-scrollbar { display: none }
+    body { margin: 0 }
+    main { position: fixed; inset: 0; display: grid; place-items: center }
+    canvas {
+      display: block;
+      width: min(100vw, 133.333333vh);
+      width: min(100vw, 133.333333dvh);
+      height: auto;
+      aspect-ratio: 4 / 3;
+      background: url(opening.png) center / contain no-repeat;
+    }
+    output {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      padding: .5em .8em;
+      background: #080006;
+      color: #fff;
+      font: 12px monospace;
+    }
+    output:empty { display: none }
+    a { color: inherit }
+  </style>
+  <script type="module" src="scroll.mjs"></script>
+</head>
+<body>
+  <main aria-label="Kreativa Studio motion study. Scroll down to advance or up to rewind. Step one frame with the left and right arrows.">
+    <canvas width="1760" height="1320" role="img" aria-label="A clock unfolds into particle sculptures, rotating emblems, kinetic type and a portfolio montage before returning to the clock."></canvas>
+    <output aria-live="polite"></output>
+    <noscript><a href="study.mp4">View the silent motion study</a></noscript>
+  </main>
+</body>
+</html>

@@ -105,6 +105,20 @@ At the time this standard was added, the repository contains the complete curren
 
 ## Change log
 
+### 2027-01-01 — Unlisted Kreativa Studio scroll study
+
+- Maintain `dist/scroll-study/` directly. Keep it out of the site navigation, project lists and archive. The route is public to anyone with the URL and requests no indexing.
+- The two supplied recordings were joined in order (`b133436f4571fc2f851c1a37abeefe29_raw.mp4` then `2e2c73ce97a19d145a757ea3a820a1ae_raw.mp4`). The second starts on frame 600. Only the silent browser encode and first-frame poster are published. The system gesture bar is interpolated on frames 21–111.
+- Preserve the 1760 × 1320 picture, 1,437 frames at 60 fps and six-frame closed groups without B frames. The range decoder reads this specific MP4 layout. To rebuild in the route directory with FFmpeg, assign the two source paths to `$first` and `$second` in PowerShell.
+
+```powershell
+ffmpeg -i $first -i $second -filter_complex "[0:v]delogo=x=506:y=1278:w=748:h=22:enable='between(n,21,111)'[first];[first][1:v]concat=n=2:v=1:a=0,settb=1/60,setpts=N,scale=in_range=full:out_range=tv:in_color_matrix=bt709:out_color_matrix=bt709,format=yuv420p[v]" -map '[v]' -map_metadata -1 -an -r 60 -fps_mode cfr -c:v libx264 -preset veryfast -crf 17 -bf 0 -g 6 -sc_threshold 0 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart study.mp4
+ffmpeg -i study.mp4 -frames:v 1 -update 1 opening.png
+```
+
+- Change `edits` in `layers.mjs` to override selected artwork. Null fields preserve the recorded pixels. The seven HUMAN INSTINCT rows span frames 589–616, the moving green pixel 648–677, and the closing WE MAKE THE NEW title and rule 1173–1211. Replacement type follows sampled poses with system fonts. Use the optional paint callback for additional overlays. Other imagery remains flattened.
+- Run `node tools/validate-site.mjs`, `node tools/test-site-icons.mjs` and `node tools/test-site-cursor.mjs`. Check wheel, touch, one-frame arrow steps, reverse through frames 599–600, both endpoints, and native video seeking with WebCodecs unavailable.
+
 ### 2026-12-31 — Figures of Speech, Car Enthusiast
 
 - FIG. 004 defaults to the night film pinned to `d49c0d1`. Verify the two independent archives with `node tools/freeze-figures-edition.mjs --cars-night` and `node tools/freeze-figures-edition.mjs`. Leave the October payloads intact.
